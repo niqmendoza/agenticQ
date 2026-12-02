@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#001F23">
+  <meta name="description" content="Comparación de creación y consumo del segundo cerebro de QA Agentizada V10, con resultados del piloto de PappU.">
+  <title>Segundo cerebro funcional · QA Agentizada</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --black: #000;
+      --deep: #001f23;
+      --surface: #00363b;
+      --line: #004f56;
+      --mid: #006972;
+      --bright: #00848f;
+      --cyan: #00a0ad;
+      --pink: #e11f8f;
+      --text: #e8f6f6;
+      --muted: #a1c4c8;
+      --highlight: #a5f1f2;
+      --panel: #021518;
+      --before: #62878b;
+      --warning: #e3c978;
+      background: var(--black);
+      color: var(--text);
+      font-family: "Avenir Next", Avenir, system-ui, sans-serif;
+      font-synthesis: none;
+      -webkit-font-smoothing: antialiased;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; line-height: 1.55; position: relative; }
+    a { color: var(--highlight); text-decoration-color: var(--mid); text-underline-offset: 4px; }
+    a:hover { color: #fff; text-decoration-color: var(--cyan); }
+    button { color: inherit; font: inherit; }
+    :focus-visible { outline: 2px solid var(--pink); outline-offset: 4px; }
+    h1, h2, h3, p, figure { margin: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    strong { font-weight: 650; }
+    code { font-family: ui-monospace, "SF Mono", Menlo, monospace; overflow-wrap: anywhere; }
+    .honeycomb {
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background: var(--hex-tile, none), radial-gradient(at 48% 15%, #001f2350, transparent 68%), #000;
+      background-size: var(--tile-size, auto), auto;
+      background-repeat: repeat, no-repeat;
+    }
+    .skip { position: absolute; top: -100px; left: 16px; z-index: 3; background: var(--deep); padding: 10px 14px; }
+    .skip:focus { top: 10px; }
+    .topbar {
+      background: #031417ef;
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1400px;
+      min-height: 68px;
+      margin: auto;
+      padding: 12px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .brand { color: var(--text); font-size: 19px; font-weight: 750; letter-spacing: .13em; text-decoration: none; white-space: nowrap; }
+    .brand span { color: var(--pink); }
+    .topbar nav { display: flex; flex-wrap: wrap; gap: 9px 24px; align-items: center; font-size: 13px; }
+    .topbar nav a { color: var(--muted); text-decoration: none; }
+    .topbar nav a:hover { color: var(--text); }
+    .print-button {
+      background: var(--deep);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 8px 13px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .print-button:hover { border-color: var(--cyan); }
+    main, .footer-content { max-width: 1160px; margin: auto; padding-inline: 28px; }
+    main { padding-top: 34px; padding-bottom: 52px; }
+    .hero, .panel, .token-panel, .scripts {
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--panel);
+    }
+    .hero {
+      padding: clamp(24px, 4.5vw, 56px);
+      background: radial-gradient(at 82% 15%, #00363b70, transparent 60%), #021518f5;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(215px, 275px);
+      gap: 30px 46px;
+      align-items: center;
+    }
+    .eyebrow { color: var(--muted); text-transform: uppercase; letter-spacing: .15em; font-size: 11px; font-weight: 700; }
+    h1 { margin: 13px 0 15px; font-size: clamp(36px, 5.2vw, 70px); font-weight: 660; letter-spacing: -.063em; line-height: 1.01; }
+    h1 span { color: var(--pink); }
+    .hero-copy { color: var(--muted); max-width: 54ch; font-size: clamp(15px, 1.6vw, 18px); }
+    .hero-meta {
+      display: flex;
+      gap: 8px 19px;
+      flex-wrap: wrap;
+      padding-top: 20px;
+      border-top: 1px solid var(--line);
+      grid-column: 1 / -1;
+      color: var(--muted);
+      font-size: 12px;
+    }
+    .hero-meta strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .route { list-style: none; padding: 0; margin: 0; position: relative; display: grid; gap: 18px; }
+    .route::before { content: ""; position: absolute; left: 17px; top: 22px; bottom: 21px; border-left: 1px dashed var(--cyan); }
+    .route li { position: relative; display: flex; align-items: center; gap: 13px; font-size: 14px; }
+    .route b, .route small { display: block; }
+    .route small { color: var(--muted); margin-top: 2px; }
+    .hex {
+      width: 35px;
+      height: 35px;
+      flex: 0 0 35px;
+      background: var(--cyan);
+      clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0 50%);
+      display: grid;
+      place-items: center;
+    }
+    .hex::before {
+      content: "";
+      width: 32px;
+      height: 32px;
+      background: var(--surface);
+      clip-path: inherit;
+      grid-area: 1 / 1;
+    }
+    .hex::after { content: ""; width: 7px; height: 7px; border: 1px solid var(--highlight); border-radius: 2px; grid-area: 1 / 1; transform: rotate(45deg); }
+    .route li:nth-child(2) .hex { background: var(--pink); }
+    .route li:nth-child(2) .hex::after { border-color: #ffaed7; }
+    section { margin-top: 47px; scroll-margin-top: 17px; }
+    .section-heading {
+      margin-bottom: 15px;
+      padding: 0 0 10px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px 22px;
+      flex-wrap: wrap;
+    }
+    h2 { font-size: clamp(25px, 3.2vw, 36px); letter-spacing: -.04em; font-weight: 650; }
+    h3 { font-size: 19px; letter-spacing: -.018em; }
+    .section-subtitle { flex-basis: 100%; color: var(--muted); font-size: 14px; max-width: 83ch; }
+    .legend { display: flex; gap: 16px; font-size: 12px; color: var(--muted); }
+    .legend span { display: flex; align-items: center; gap: 7px; }
+    .legend span::before { content: ""; width: 9px; height: 9px; border-radius: 2px; background: var(--before); }
+    .legend span:last-child::before { background: var(--cyan); }
+    .comparison, .outputs { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 17px; }
+    .panel { padding: clamp(18px, 3vw, 30px); background: linear-gradient(150deg, #00363b43, transparent 63%), var(--panel); }
+    .chart-title { display: flex; align-items: baseline; justify-content: space-between; gap: 6px 15px; flex-wrap: wrap; margin-bottom: 16px; }
+    .chart-subtitle { flex-basis: 100%; color: var(--muted); font-size: 13px; }
+    .delta { color: var(--highlight); font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .plot { display: grid; gap: 10px; font-size: 13px; }
+    .bar-row { display: grid; grid-template-columns: 64px minmax(0, 1fr) max-content; align-items: center; gap: 11px; }
+    .bar-row span:first-child { color: var(--muted); }
+    .bar-row strong { min-width: 9ch; text-align: right; font-variant-numeric: tabular-nums; }
+    .track { height: 9px; background: #000b; border: 1px solid var(--surface); border-radius: 20px; display: block; overflow: hidden; }
+    .track i { display: block; height: 100%; width: var(--length); background: var(--before); border-radius: inherit; }
+    .bar-row.new .track i { background: linear-gradient(90deg, var(--bright), var(--cyan)); }
+    .submetrics { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 18px; }
+    .submetrics span { display: block; color: var(--muted); font-size: 12px; }
+    .submetrics b { display: block; margin-bottom: 3px; font-size: clamp(16px, 2vw, 22px); letter-spacing: -.035em; }
+    .mini-pair { display: grid; grid-template-columns: 1fr; gap: 3px; margin-top: 9px; }
+    .mini-pair .track { height: 5px; }
+    .mini-pair .track:last-child i { background: var(--cyan); }
+    .context-line { color: var(--muted); margin-top: 12px; font-size: 12px; }
+    .term { color: var(--muted); font-size: 13px; }
+    .token-panel { padding: 0 clamp(16px, 3vw, 28px) 20px; }
+    .token-chart { padding: 17px 0; border-bottom: 1px solid var(--line); }
+    .token-chart .chart-title { margin-bottom: 10px; }
+    .token-chart h3 { font-size: 16px; }
+    .native {
+      margin-top: 15px;
+      padding-left: 12px;
+      border-left: 2px solid var(--pink);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .native strong { color: var(--text); }
+    details { color: var(--muted); font-size: 12px; line-height: 1.6; margin-top: 14px; }
+    summary { cursor: pointer; color: var(--highlight); width: fit-content; }
+    details p { max-width: 82ch; margin-top: 8px; }
+    .output {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      min-width: 0;
+    }
+    .output.qa { border-top-color: var(--pink); }
+    .output .eyebrow { margin-bottom: 9px; }
+    .output h3 { margin-bottom: 12px; }
+    .output .story { color: var(--muted); font-size: 15px; }
+    .criterion { background: #001f239e; border-left: 2px solid var(--cyan); margin-top: 16px; padding: 10px 13px; font-size: 13px; }
+    .criterion b { display: block; color: var(--highlight); margin-bottom: 3px; }
+    .output ol { padding-inline-start: 19px; margin: 0; font-size: 14px; }
+    .output li { padding-left: 3px; margin-bottom: 6px; }
+    .source-link { margin-top: auto; padding-top: 17px; font-size: 12px; }
+    .source-link a + a { margin-inline-start: 13px; }
+    .result-line {
+      margin-top: 15px;
+      background: #001f23f1;
+      border: 1px solid var(--line);
+      border-radius: 9px;
+      padding: 13px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 19px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .result-line strong { color: var(--text); }
+    .result-line .pending { color: var(--warning); }
+    .publish-chart { margin-top: 15px; }
+    .scripts { overflow: hidden; }
+    .script-row {
+      display: grid;
+      grid-template-columns: 105px minmax(190px, .85fr) minmax(0, 1.3fr);
+      align-items: baseline;
+      column-gap: 18px;
+      padding: 13px 20px;
+      font-size: 13px;
+    }
+    .script-row + .script-row { border-top: 1px solid #004f5685; }
+    .script-row span { color: var(--muted); }
+    .script-row a { font-size: 12px; font-weight: 650; }
+    footer { border-top: 1px solid var(--line); background: #031417f7; }
+    .footer-content { padding-block: 22px; display: flex; justify-content: space-between; gap: 8px 18px; flex-wrap: wrap; font-size: 12px; }
+    .footer-content div { display: flex; flex-wrap: wrap; gap: 8px 18px; }
+    .footer-content span { color: var(--muted); }
+    @media (max-width: 740px) {
+      .topbar-inner { padding-inline: 18px; gap: 10px 20px; }
+      .topbar nav { order: 3; flex: 0 0 100%; column-gap: 17px; }
+      main, .footer-content { padding-inline: 16px; }
+      main { padding-top: 21px; }
+      .hero { grid-template-columns: 1fr; gap: 22px; }
+      .hero-meta { padding-top: 13px; }
+      .route { gap: 10px; }
+      .route small { font-size: 11px; }
+      .comparison, .outputs { grid-template-columns: 1fr; }
+      section { margin-top: 32px; }
+    }
+    @media (max-width: 455px) {
+      .bar-row { gap: 7px; grid-template-columns: 54px minmax(0, 1fr) max-content; }
+      .script-row { grid-template-columns: minmax(0, 1fr); gap: 3px; padding: 11px 12px; }
+      .script-row > span:first-child { font-size: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+    @media print {
+      :root { color-scheme: light; --text: #142628; --muted: #39565a; --highlight: #006972; --line: #b3c7c9; --warning: #73500b; --panel: #fff; background: white; }
+      .honeycomb, .topbar nav, .print-button, .skip, .route { display: none; }
+      .topbar, footer, .hero, .panel, .result-line, .criterion { background: #fff; }
+      main, .footer-content, .topbar-inner { padding-inline: 0; }
+      .hero { display: block; padding: 16px; }
+      .hero-meta { margin-top: 12px; }
+      h1 { font-size: 37px; }
+      section { margin-top: 24px; }
+      .panel, .token-chart, .script-row { break-inside: avoid; }
+      .track { background: #e3ecec; print-color-adjust: exact; }
+      a { color: #006972; }
+    }
+  </style>
+</head>
+<body>
+  <div class="honeycomb" aria-hidden="true"></div>
+  <a class="skip" href="#inicio">Saltar al reporte</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#inicio">QA <span>/</span> ATI</a>
+      <nav aria-label="Secciones del reporte">
+        <a href="#comparacion">Comparación</a>
+        <a href="#tokens">Tokens</a>
+        <a href="#entregables">Entregables</a>
+        <a href="#scripts">Scripts</a>
+      </nav>
+      <button class="print-button" type="button">Imprimir o guardar PDF</button>
+    </div>
+  </header>
+  <main id="inicio">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">QA agentizada · Piloto PappU · V10</p>
+        <h1>Segundo cerebro<br>funcional<span>.</span></h1>
+        <p class="hero-copy">El segundo cerebro es una biblioteca que ayuda al equipo de pruebas y a la IA a entender el producto, consultar sus reglas y preparar casos de prueba.</p>
+      </div>
+      <ol class="route" aria-label="Flujo del criterio al caso">
+        <li><i class="hex" aria-hidden="true"></i><div><b>Fuentes del producto</b><small>Documentos y decisiones que se pueden consultar</small></div></li>
+        <li><i class="hex" aria-hidden="true"></i><div><b>Criterios de aceptación</b><small>Resultados que debería cumplir el producto</small></div></li>
+        <li><i class="hex" aria-hidden="true"></i><div><b>Casos de prueba</b><small>Pasos concretos para comprobar las reglas</small></div></li>
+      </ol>
+      <div class="hero-meta">
+        <span><strong>5</strong> repeticiones aisladas por versión</span>
+        <span>Mismo commit e insumos</span>
+        <span><strong>16.000</strong> caracteres de límite por pedido al consultar la biblioteca</span>
+        <span>Piloto del 2 de diciembre de 2026</span>
+      </div>
+    </header>
+
+    <section id="comparacion" aria-labelledby="comparacion-titulo">
+      <div class="section-heading">
+        <h2 id="comparacion-titulo">Creación y consumo</h2>
+        <div class="legend" aria-label="Versiones comparadas"><span>Antes</span><span>Después</span></div>
+        <p class="section-subtitle">Crear la biblioteca significa organizar las fuentes del producto. Consumirla significa buscar en ella las reglas necesarias para diseñar una prueba.</p>
+      </div>
+      <div class="comparison">
+        <figure class="panel">
+          <figcaption class="chart-title"><h3>Tiempo para armar la biblioteca</h3><span class="delta">−49,8%</span><p class="chart-subtitle">Tiempo típico de las cinco corridas, desde la lectura de las fuentes hasta la publicación.</p></figcaption>
+          <div class="plot">
+            <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:100%"></i></span><strong>1.110 ms</strong></div>
+            <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:50.2%"></i></span><strong>557 ms</strong></div>
+          </div>
+          <div class="submetrics">
+            <div><b>12 → 1</b><span>consultas a las fuentes para obtener los mismos 12 fragmentos</span>
+              <div class="mini-pair" aria-hidden="true"><span class="track"><i style="--length:100%"></i></span><span class="track"><i style="--length:8.33%"></i></span></div>
+            </div>
+            <div><b>52.190 → 10.967</b><span>caracteres del material de consulta, al agrupar esos fragmentos</span>
+              <div class="mini-pair" aria-hidden="true"><span class="track"><i style="--length:100%"></i></span><span class="track"><i style="--length:21.01%"></i></span></div>
+            </div>
+          </div>
+        </figure>
+        <figure class="panel">
+          <figcaption class="chart-title"><h3>Información encontrada en un pedido grande</h3><span class="delta">+44 pedidos resueltos</span><p class="chart-subtitle">Repetimos tres tipos de recorrido hasta completar 24. En total se hicieron 64 pedidos de información sobre ocho reglas, con repeticiones.</p></figcaption>
+          <div class="plot">
+            <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:18.75%"></i></span><strong>12 de 64</strong></div>
+            <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:87.5%"></i></span><strong>56 de 64</strong></div>
+          </div>
+          <div class="submetrics">
+            <div><b>8 de 8</b><span>reglas encontradas en el pedido habitual, antes y después</span>
+              <div class="mini-pair" aria-hidden="true"><span class="track"><i style="--length:100%"></i></span><span class="track"><i style="--length:100%"></i></span></div>
+            </div>
+            <div><b>12.640 → 11.718</b><span>caracteres del material de lectura del pedido habitual · −7,3%</span>
+              <div class="mini-pair" aria-hidden="true"><span class="track"><i style="--length:100%"></i></span><span class="track"><i style="--length:92.7%"></i></span></div>
+            </div>
+          </div>
+        </figure>
+      </div>
+      <p class="context-line">Ambas versiones tuvieron el mismo límite de lectura. En el pedido grande quedaron ocho pedidos sin resolver con la nueva versión. El pedido habitual tardó prácticamente lo mismo, 62 ms antes y 63 ms después.</p>
+    </section>
+
+    <section id="tokens" aria-labelledby="tokens-titulo">
+      <div class="section-heading">
+        <h2 id="tokens-titulo">Cuánto texto se preparó para la IA</h2>
+        <p class="section-subtitle">Un token es una unidad en que la IA divide el texto. Las barras muestran los tokens del material preparado en cada prueba. Cada gráfico tiene su propia escala.</p>
+      </div>
+      <div class="token-panel">
+        <figure class="token-chart">
+          <figcaption class="chart-title"><h3>Material para armar la biblioteca</h3><span class="delta">−82,4%</span><p class="chart-subtitle">El mismo contenido de 12 fragmentos, reunido en menos consultas.</p></figcaption>
+          <div class="plot">
+            <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:100%"></i></span><strong>17.900 tokens</strong></div>
+            <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:17.6%"></i></span><strong>3.150 tokens</strong></div>
+          </div>
+        </figure>
+        <figure class="token-chart">
+          <figcaption class="chart-title"><h3>Consulta habitual a la biblioteca</h3><span class="delta">−4,2%</span><p class="chart-subtitle">El material permitió recuperar las ocho reglas antes y después.</p></figcaption>
+          <div class="plot">
+            <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:100%"></i></span><strong>3.643 tokens</strong></div>
+            <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:95.8%"></i></span><strong>3.489 tokens</strong></div>
+          </div>
+        </figure>
+        <figure class="token-chart">
+          <figcaption class="chart-title"><h3>Consulta de 64 pedidos</h3><span class="delta">−1,1%</span><p class="chart-subtitle">Con un tamaño de lectura similar, los pedidos atendidos subieron de 12 a 56.</p></figcaption>
+          <div class="plot">
+            <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:100%"></i></span><strong>4.463 tokens</strong></div>
+            <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:98.9%"></i></span><strong>4.412 tokens</strong></div>
+          </div>
+        </figure>
+        <p class="native"><strong>Gasto real de tokens</strong> · Ambas versiones quedaron sin registro del consumo real del modelo.</p>
+        <details>
+          <summary>Método del conteo</summary>
+          <p>El conteo tokeniza los JSON de fuentes reproducidos con cada ZIP y los extractos con sus metadatos de análisis preservados en el piloto. Se usó <code>tiktoken 0.14.0</code> y el mismo vocabulario para ambos lados. El conteo cubre el contexto publicado. El prompt, las respuestas del modelo y la caché requieren telemetría del cliente. Los dos encargos de consumo son escenarios alternativos.</p>
+        </details>
+      </div>
+    </section>
+
+    <section id="entregables" aria-labelledby="entregables-titulo">
+      <div class="section-heading">
+        <h2 id="entregables-titulo">Del criterio al caso de prueba</h2>
+        <span class="term">Ejemplo de PappU · Exportación HTML</span>
+        <p class="section-subtitle">La documentación funcional explica qué necesita la persona y qué debería ocurrir. El caso de prueba describe los pasos para comprobarlo.</p>
+      </div>
+      <div class="outputs">
+        <article class="panel output">
+          <p class="eyebrow">Documentación funcional</p>
+          <h3>Descargar el estado visible</h3>
+          <p class="story">Como persona que prepara una presentación, quiero descargarla en HTML para compartir el estado que elegí.</p>
+          <div class="criterion">
+            <b>DOC-EXP-01 · Criterio respaldado</b>
+            Con una presentación abierta, al elegir «Exportar HTML», el navegador descarga un archivo con el estado visible al solicitarlo.
+          </div>
+          <a class="source-link" href="piloto-pappu-funcional/ahora/consumo/documentacion-funcional.md">Ver la documentación funcional</a>
+        </article>
+        <article class="panel output qa">
+          <p class="eyebrow">Caso de prueba</p>
+          <h3>Exportar explícitamente a HTML</h3>
+          <ol>
+            <li>Abrir una presentación de prueba con dos textos fáciles de identificar.</li>
+            <li>Accionar «Exportar HTML» desde el editor.</li>
+            <li>Comprobar que el archivo descargado contiene ambos textos.</li>
+          </ol>
+          <div class="criterion">
+            <b>Prueba preparada para automatizar</b>
+            El diseño reutiliza cómo ubicar el botón de descarga, qué pasos seguir y qué datos preparar. El caso quedó vinculado a la regla aprobada.
+          </div>
+          <p class="source-link"><a href="piloto-pappu-funcional/ahora/consumo/casos.md">Ver los casos diseñados</a><a href="piloto-pappu-funcional/ronda2/medicion/despues/casos/casos-qa.csv">Ver la planilla de casos (CSV)</a></p>
+        </article>
+      </div>
+      <figure class="panel publish-chart">
+        <figcaption class="chart-title"><h3>Veces que quedó listo el caso HTML</h3><p class="chart-subtitle">El mismo diseño se preparó cinco veces en cada versión. El gráfico mide cuántas veces se pudo publicar el caso para ejecutarlo luego.</p></figcaption>
+        <div class="plot">
+          <div class="bar-row"><span>Antes</span><span class="track" aria-hidden="true"><i style="--length:0%"></i></span><strong>0 de 5</strong></div>
+          <div class="bar-row new"><span>Después</span><span class="track" aria-hidden="true"><i style="--length:100%"></i></span><strong>5 de 5</strong></div>
+        </div>
+      </figure>
+      <div class="result-line">
+        <span><strong>3</strong> historias</span>
+        <span><strong>8</strong> casos diseñados en el piloto</span>
+        <span class="pending">Ejecución contra PappU pendiente</span>
+      </div>
+    </section>
+
+    <section id="scripts" aria-labelledby="scripts-titulo">
+      <div class="section-heading">
+        <h2 id="scripts-titulo">Herramientas incorporadas</h2>
+        <p class="section-subtitle">Estos programas automatizan la lectura de fuentes, la preparación de pruebas y la medición de cada mejora.</p>
+      </div>
+      <div class="scripts" role="list" aria-label="Scripts incorporados a V10">
+        <div class="script-row" role="listitem"><span>00 · Creación</span><a href="../v10/00-creacion-segundo-cerebro/scripts/funcional.py"><code>funcional.py</code></a><span>Ordena las historias y conserva la versión de las fuentes que las respaldan.</span></div>
+        <div class="script-row" role="listitem"><span>00 · Creación</span><a href="../v10/00-creacion-segundo-cerebro/scripts/recuperar_funcional.py"><code>recuperar_funcional.py</code></a><span>Agrupa citas y devuelve únicamente los rangos pedidos.</span></div>
+        <div class="script-row" role="listitem"><span>00 · Creación</span><a href="../v10/00-creacion-segundo-cerebro/scripts/vinculos.py"><code>vinculos.py</code></a><span>Verifica la evidencia técnica y publica el vínculo al criterio.</span></div>
+        <div class="script-row" role="listitem"><span>01 · Consumo</span><a href="../v10/01-analisis/scripts/analisis_funcional.py"><code>analisis_funcional.py</code></a><span>Encuentra las reglas por nombre y las reutiliza entre recorridos.</span></div>
+        <div class="script-row" role="listitem"><span>02 · Diseño</span><a href="../v10/02-casos/scripts/trazabilidad_funcional.py"><code>trazabilidad_funcional.py</code></a><span>Reutiliza los vínculos de ejecución y traza el caso al criterio.</span></div>
+        <div class="script-row" role="listitem"><span>Compartido</span><a href="../v10/scripts/contrato_funcional.py"><code>contrato_funcional.py</code></a><span>Reconoce nombres alternativos y permite detectar cambios en las reglas.</span></div>
+        <div class="script-row" role="listitem"><span>Medición</span><a href="../v10/scripts/medir_piloto_funcional.py"><code>medir_piloto_funcional.py</code></a><span>Repite el piloto y guarda las mediciones de cada etapa.</span></div>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <span>PappU · Commit <code>d6e4b02ee823</code></span>
+      <div>
+        <a href="Informe-PappU-Segundo-Cerebro-Ronda-2.md">Informe técnico</a>
+        <a href="piloto-pappu-funcional/ronda2/medicion/medicion.json">Mediciones del piloto</a>
+        <a href="../v10/Agentic-QC-V10.zip">Descargar V10</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    function drawHoneycomb() {
+      const canvas = document.createElement("canvas");
+      const context = canvas.getContext("2d");
+      if (!context) return;
+      const side = 33;
+      const rowHeight = Math.sqrt(3) * side;
+      const tileWidth = side * 3;
+      canvas.width = Math.round(tileWidth * 2);
+      canvas.height = Math.round(rowHeight * 2);
+      context.setTransform(canvas.width / tileWidth, 0, 0, canvas.height / rowHeight, 0, 0);
+      context.strokeStyle = "rgba(0, 105, 114, .53)";
+      context.lineWidth = .65;
+      for (let column = -1; column <= 3; column++) {
+        for (let row = -1; row <= 2; row++) {
+          const x = column * side * 1.5;
+          const y = row * rowHeight + (column % 2 ? rowHeight / 2 : 0);
+          context.beginPath();
+          for (let vertex = 0; vertex < 6; vertex++) {
+            const angle = vertex * Math.PI / 3;
+            const px = x + side * Math.cos(angle);
+            const py = y + side * Math.sin(angle);
+            if (vertex === 0) context.moveTo(px, py);
+            else context.lineTo(px, py);
+          }
+          context.closePath();
+          context.stroke();
+        }
+      }
+      const background = document.querySelector(".honeycomb");
+      background.style.setProperty("--hex-tile", "url(" + canvas.toDataURL() + ")");
+      background.style.setProperty("--tile-size", tileWidth + "px " + rowHeight + "px");
+    }
+
+    drawHoneycomb();
+    document.querySelector(".print-button").addEventListener("click", () => window.print());
+  </script>
+</body>
+</html>

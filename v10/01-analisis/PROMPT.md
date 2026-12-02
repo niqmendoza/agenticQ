@@ -14,6 +14,7 @@ AREA_QA = [ruta de área confirmada para el CSV, si ya está disponible]
 ENTREGA_CEREBRO = [carpeta publicada por 00, con manifiesto.json y entrega.json]
 CORPUS = [carpeta del segundo cerebro si ya existe en otro formato Markdown]
 RECORRIDOS = [tareas que QA quiere comprobar]
+HISTORIAS_FUNCIONALES = [IDs o alias de recorridos de negocio y criterios incluidos, si existen]
 RECORRIDOS_PRIORIZADOS = [IDs que deben quedar listos en esta corrida]
 ```
 
@@ -30,6 +31,14 @@ python v10/01-analisis/scripts/analizar.py procesar --id ID-encargo --validar-en
 ```
 
 ## Recuperar y cerrar reglas
+
+Cuando el segundo cerebro tenga historias, agregá `historia_funcional` a cada recorrido aplicable e indicá `criterios_funcionales` si el alcance es parcial. Preferí la ruta directa por ID o alias del negocio. Dejá que `analizar.py` recupere cada criterio y su cita. Los criterios propuestos o pendientes mantienen su estado. Revisá `analisis.json` para ver los que quedaron fuera del presupuesto y recuperalos en un lote más chico cuando sean necesarios.
+
+~~~sh
+python v10/01-analisis/scripts/analizar.py procesar --id ID-analisis --encargo "ENCARGO" --cerebro "ENTREGA_CEREBRO" --cerrar-funcional
+~~~
+
+Para un encargo mixto, cerrá con `--revision` y escribí reglas de revisión solo para los recorridos sin historia vinculada. La entrega deriva las reglas de los recorridos vinculados desde el corpus. [Contrato de historias funcionales](../00-creacion-segundo-cerebro/FUNCIONAL.md)
 
 Agrupá consultas por objetivo. Conservá el índice si vas a consultar secciones adicionales. Revisá `analisis.json` y los extractos pertinentes de `fuentes/`.
 

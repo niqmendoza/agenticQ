@@ -1,0 +1,11 @@
+## Criterio html-offline
+
+**Estado del esperado** · propuesto
+**Dado** · La persona dispone de la descarga HTML y de una diapositiva de referencia.
+**Cuando** · Abre la descarga sin conexión y compara la misma diapositiva.
+**Entonces** · El contenido y la geometría coinciden con la referencia, la navegación está disponible y los controles del editor no aparecen.
+**Por confirmar** · ¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?
+**Observado** · El reporte histórico registra cobertura unitaria y E2E del HTML explícito y autónomo; la prueba no se repitió en este piloto.
+* historia · html-contrato L6-L6 · d6e4b02ee823 · docs/PappU/poc-spec.md [^f4e8a8807cb8772c]
+* historia · html-evaluacion L7-L7 · d6e4b02ee823 · docs/PappU/evaluation.md [^9b6a1614d8f3653e]
+* observacion · html-qa L7-L7 · d6e4b02ee823 · docs/PappU/qa-report.md [^8bb7bcb0bc685430]

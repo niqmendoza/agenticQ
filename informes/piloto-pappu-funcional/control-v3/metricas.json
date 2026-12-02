@@ -1,0 +1,65 @@
+{
+  "v3": {
+    "codigo": 0,
+    "presupuesto_caracteres": 16000,
+    "extractos": 6,
+    "caracteres_texto_entregado": 2521,
+    "caracteres_paquete_motor_json": 5738,
+    "caracteres_contexto_funcional": null,
+    "criterios_funcionales_solicitados": 0,
+    "criterios_funcionales_recuperados": 0
+  },
+  "funcional-mismos-tres": {
+    "codigo": 3,
+    "presupuesto_caracteres": 16000,
+    "extractos": 3,
+    "caracteres_texto_entregado": 2534,
+    "caracteres_paquete_motor_json": null,
+    "caracteres_contexto_funcional": 6234,
+    "criterios_funcionales_solicitados": 3,
+    "criterios_funcionales_recuperados": 3
+  },
+  "funcional-ocho": {
+    "codigo": 3,
+    "presupuesto_caracteres": 16000,
+    "extractos": 8,
+    "caracteres_texto_entregado": 5295,
+    "caracteres_paquete_motor_json": null,
+    "caracteres_contexto_funcional": 12640,
+    "criterios_funcionales_solicitados": 8,
+    "criterios_funcionales_recuperados": 8
+  },
+  "corpus": {
+    "v3_md": 12,
+    "nuevo_md": 16,
+    "comunes_identicos": [
+      "corpus/aplicacion.md",
+      "corpus/mocs/navegar.md",
+      "corpus/qc/consultar-biblioteca-fuentes.md",
+      "corpus/qc/exportar-presentacion.md",
+      "corpus/qc/guardar-reabrir.md",
+      "corpus/qc/index.md",
+      "corpus/temas/edicion/concepto-consultar-biblioteca-fuentes.md",
+      "corpus/temas/edicion/concepto-exportar-presentacion.md",
+      "corpus/temas/edicion/concepto-guardar-reabrir.md",
+      "corpus/temas/edicion/index.md"
+    ],
+    "comunes_cambiados": [
+      "corpus/index.md",
+      "corpus/inicio.md"
+    ],
+    "agregados": [
+      "corpus/funcional/consultar-biblioteca-fuentes.md",
+      "corpus/funcional/exportar-presentacion.md",
+      "corpus/funcional/guardar-reabrir.md",
+      "corpus/funcional/index.md"
+    ],
+    "eliminados": []
+  },
+  "notas": [
+    "V3 b1fc51c con perfil temático, tres conceptos y tres fichas QC en borrador. Se publicó la capa de historias sobre los mismos insumos técnicos.",
+    "En la comparación de tres escenarios equivalentes, se solicitaron reabrir el estado guardado, HTML offline y catálogo elegible. La correspondencia es por objetivo; el texto y los metadatos difieren.",
+    "La medición de ocho criterios cubre variantes adicionales y no tiene el mismo alcance que la de tres.",
+    "Tokens nativos sin telemetría. Los logs de presupuesto usan medidas del empaquetador correspondiente y se informan aparte del texto entregado."
+  ]
+}

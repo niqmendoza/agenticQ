@@ -1,0 +1,9 @@
+## Criterio descarga-html-explicita
+
+**Estado del esperado** · aprobado
+**Dado** · La persona tiene una presentación visible en el editor.
+**Cuando** · Invoca explícitamente la exportación HTML.
+**Entonces** · El navegador descarga un HTML portable que contiene el estado de la presentación al solicitar la exportación.
+**Revisión funcional** · Usuario decisor de producto, confirmación histórica registrada en QA.md
+* decision · html-decision-export L4-L10 · d6e4b02ee823 · QA.md [^b952cde89a478cfc]
+* decision · html-decision-formatos L4-L7 · d6e4b02ee823 · QA.md [^c6aa274a73f2ca01]

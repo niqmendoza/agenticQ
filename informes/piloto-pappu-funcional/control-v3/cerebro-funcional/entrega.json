@@ -1,0 +1,30 @@
+{
+  "etapa": "00-creacion-segundo-cerebro",
+  "id": "control-historias",
+  "archivos": {
+    "cambios-funcionales.json": "566d2e4c1b09bad6a85f2ece2dc9ea108b148f3510b249c7c21049435a49df2e",
+    "corpus/aplicacion.md": "2e864415ab7e574e17439691a7e67b4cacd914920b795e229ac50f71a2243fcd",
+    "corpus/funcional/consultar-biblioteca-fuentes.md": "f1f832aeacddf9e46e868fa9698e8dd9ae6ded1527c575ffe5746ee3a9bff9d4",
+    "corpus/funcional/exportar-presentacion.md": "67e17c04681382cef7c152c172bb4b41d9dc358118dec8f656038fa06bd038d7",
+    "corpus/funcional/guardar-reabrir.md": "edc9bcea1740dd554f214a9c9531810064b32565386181ba11c104b0fc37d035",
+    "corpus/funcional/index.md": "b9cf045d6b3337139a58ed0aae1b3e266bde121580049f0b445d13330b043675",
+    "corpus/index.md": "76228e499d2c29082573b161595972ff7e3069447977b774c7290075e2491574",
+    "corpus/inicio.md": "b5bd7a1f60f31b6a948c54b7e8c64b2c0b1e5d2bab5b12a600d5b8fffa606528",
+    "corpus/mocs/navegar.md": "8eee4b02e8946057d072b57160c7f22a0824380686b561cd84927adc713e60cf",
+    "corpus/qc/consultar-biblioteca-fuentes.md": "42d30e794d488b63ee8e2b5cb4f5d1310c830c990fe2e03ad9ec0e35131d6569",
+    "corpus/qc/exportar-presentacion.md": "d969409c51bad3420f141628131b5d237bf8e7332cb649c62f7380a46da95459",
+    "corpus/qc/guardar-reabrir.md": "0e8dbab1c7d8e459fbc775b66f2ca8813fa5793ea7bcf4ca357b0e9023d3a18f",
+    "corpus/qc/index.md": "e09e179720a17d865bd69e7da9b705a1dd2bfba72c363668e8506fa397346ca6",
+    "corpus/temas/edicion/concepto-consultar-biblioteca-fuentes.md": "617dbd8b90440a1745f5da801dfdd2e4fc43f5dc2c1b9ea95fc84ac731d12977",
+    "corpus/temas/edicion/concepto-exportar-presentacion.md": "99bb49e8544fa5b502bdb4ed21d6ffe7f2cc355c016d91722901fa33e1346b29",
+    "corpus/temas/edicion/concepto-guardar-reabrir.md": "bdee5c8855530987bbc9677e89fcc04fd66d0915f9259bff526fa96063fac73f",
+    "corpus/temas/edicion/index.md": "b8b8bb3aadb56fae8a94bf78f2790c764a37dc0af0de0fe3abd6b7b6a9b68cbd",
+    "fichas-qc.json": "39a283adb179b9dc0f467d22c1c2f3d309e087687bf42e033bd4fa929e47949c",
+    "fichas.json": "41809f4c5b0b4f0a0321e527580f93c026138650cdf23f3007ed119671af59e8",
+    "fuentes-funcionales.json": "7886909c6110099159def6be4047f13230ee2348be85041e92d792e6411cb603",
+    "historias-funcionales.json": "a91f0804784b00e92ad29f32fd5382d69071aac1528970e209e0629dc70fb93a",
+    "manifiesto.json": "f1192ec28dc24954db35d93344442e98175c9b4f61091ce3e3271e26b9bc7e73",
+    "perfil-qc.json": "873e302f03ed2747ced4a725818503171f05d1f6c553b12287078a271e530e9f",
+    "taxonomia.json": "f5d9dbf421bbd787185326c8dab849bdf752068538aaa44fcb7bffc627de8f7b"
+  }
+}

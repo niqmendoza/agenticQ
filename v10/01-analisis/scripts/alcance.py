@@ -50,6 +50,16 @@ def normalizar(encargo):
         pedido.add(superficie)
         if "grupo" in recorrido:
             run_id(texto(recorrido, "grupo"))
+        if "historia_funcional" in recorrido:
+            recorrido["historia_funcional"] = texto(recorrido, "historia_funcional")
+        if "criterios_funcionales" in recorrido:
+            criterios = recorrido["criterios_funcionales"]
+            if (
+                "historia_funcional" not in recorrido or not isinstance(criterios, list) or not criterios
+                or not all(isinstance(clave, str) and run_id(clave) for clave in criterios)
+                or len(set(criterios)) != len(criterios)
+            ):
+                raise ValueError(f"{clave}: indicá una historia y criterios funcionales únicos.")
     declaradas = encargo.get("superficies", sorted(pedido))
     if isinstance(declaradas, str):
         declaradas = ["frontend", "api"] if declaradas.strip().lower() == "ambas" else [declaradas]

@@ -1,0 +1,68 @@
+{
+  "modulo": "producto",
+  "hechos": [
+    {
+      "id": "guardar-reabrir",
+      "tipo": "flujo",
+      "titulo": "Guardar y reabrir una presentación",
+      "descripcion": "Relacionar la edición con un guardado confirmado.",
+      "estado": "vigente",
+      "afirmacion": "El título editado vuelve a aparecer; el guardado se confirma después de la respuesta del servidor.",
+      "evidencia": [
+        {
+          "archivo": "docs/PappU/project-persistence.md",
+          "desde": 63,
+          "hasta": 69,
+          "localizador": "abrir una presentación desde otra sesión"
+        }
+      ]
+    },
+    {
+      "id": "exportar-presentacion",
+      "tipo": "flujo",
+      "titulo": "Exportar una presentación a HTML",
+      "descripcion": "Conservar el contenido visible al compartirlo fuera del editor.",
+      "estado": "vigente",
+      "afirmacion": "Se leen los marcadores del documento y se puede navegar entre las dos diapositivas sin conexión.",
+      "evidencia": [
+        {
+          "archivo": "docs/PappU/poc-spec.md",
+          "desde": 19,
+          "hasta": 19,
+          "localizador": "descargar HTML autónomo"
+        }
+      ],
+      "relaciones": [
+        {
+          "tipo": "consume",
+          "destino": "producto/guardar-reabrir",
+          "motivo": "El título guardado puede reaparecer en la presentación que se exporta."
+        }
+      ]
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "tipo": "flujo",
+      "titulo": "Consultar biblioteca de fuentes del proyecto",
+      "descripcion": "Conservar la distinción entre adjuntos y fuentes elegibles.",
+      "estado": "vigente",
+      "afirmacion": "Aparece el nombre del Markdown elegible en el catálogo del proyecto.",
+      "evidencia": [
+        {
+          "archivo": "docs/PappU/source-library-contract.md",
+          "desde": 7,
+          "hasta": 25,
+          "localizador": "Página de versiones PDF textual/DOCX/Markdown"
+        }
+      ],
+      "relaciones": [
+        {
+          "tipo": "usa",
+          "destino": "producto/guardar-reabrir",
+          "motivo": "La biblioteca se consulta en el contexto de una presentación guardada."
+        }
+      ]
+    }
+  ],
+  "pendientes": []
+}

@@ -87,8 +87,7 @@
       ],
       "azure": {
         "test_case_type": "Positive",
-        "component_type": "Web",
-        "type": "Functional"
+        "component_type": "Interfaz Gráfica"
       }
     }
   ],

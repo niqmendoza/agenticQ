@@ -1,0 +1,13 @@
+{
+  "app": "PappU",
+  "entorno": "piloto-documental",
+  "build": "d6e4b02ee823",
+  "build_ref": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "superficies": ["frontend"],
+  "recorridos_priorizados": ["guardar-reabrir", "exportar-presentacion", "biblioteca-fuentes"],
+  "recorridos": [
+    {"id": "guardar-reabrir", "superficie": "frontend", "objetivo": "Guardar cambios de una presentación y verificar su persistencia al reabrirla.", "consulta": "guardar reabrir presentación persistencia título revisión editor proyecto"},
+    {"id": "exportar-presentacion", "superficie": "frontend", "objetivo": "Exportar una presentación y verificar el resultado descargado y el formato disponible.", "consulta": "exportar presentación descarga HTML offline PDF formato editor"},
+    {"id": "biblioteca-fuentes", "superficie": "frontend", "objetivo": "Consultar la biblioteca de fuentes de un proyecto y observar qué fuentes puede ver el usuario.", "consulta": "biblioteca fuentes proyecto consultar listar fuentes privacidad editor"}
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "etapa": "01-analisis",
+  "id": "pappu-historias-analisis",
+  "inicio_utc": "2026-12-02T17:36:42.580+00:00",
+  "estado": "inconclusa",
+  "consumo_agente": "Cortes nativos por conversación en ../consumo-*.json. Sin corte, el consumo es desconocido.",
+  "llamadas_modelo_del_script": 0,
+  "cerebro_origen": {
+    "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "app": "PappU",
+    "pendientes": 15,
+    "entrega_sha256": "473d55d4d9bdd3a1a324dda0efa45a42e5f2ff60d4e384e55df5d917e508a10e",
+    "okf_version": "0.2"
+  },
+  "encargo_sha256": "9e73fccd66b3403d9c88fd86b224cef85db9610babe809acdb91c669a0a9e9f1",
+  "recorridos": [
+    "guardar-reabrir",
+    "exportar-presentacion",
+    "consultar-biblioteca-fuentes"
+  ],
+  "revision": "473d55d4d9bdd3a1a324dda0efa45a42e5f2ff60d4e384e55df5d917e508a10e",
+  "extractos": 8,
+  "caracteres_extractos": 5295,
+  "presupuesto_caracteres": 16000,
+  "recorridos_funcionales": 3,
+  "criterios_solicitados": 8,
+  "criterios_con_contexto": 8,
+  "criterios_aprobados": 1,
+  "caracteres_contexto_funcional": 12640,
+  "fase": "análisis cerrado",
+  "reglas_pendientes": [
+    "guardar-reabrir",
+    "consultar-biblioteca-fuentes"
+  ],
+  "criterios_pendientes": [
+    "guardar-reabrir/reabrir-guardado",
+    "guardar-reabrir/guardar-interrumpido",
+    "exportar-presentacion/html-offline",
+    "exportar-presentacion/pdf-habilitacion",
+    "consultar-biblioteca-fuentes/biblioteca-capacidad-activa",
+    "consultar-biblioteca-fuentes/catalogo-versiones-elegibles",
+    "consultar-biblioteca-fuentes/preview-textual"
+  ],
+  "entrega": "/private/tmp/pappu-ahora.VqJVR3CH/v10/01-analisis/salidas/pappu-historias-analisis",
+  "entrega_sha256": "41d0d2dbf8a5b1fc4f79f5b8703ca08ea207e2aab68a1cc61ce9169d86462467",
+  "fin_utc": "2026-12-02T17:36:42.597+00:00",
+  "duracion_segundos": 0.017,
+  "codigo": 3
+}

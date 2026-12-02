@@ -1,0 +1,17 @@
+[
+  {
+    "id": "historia-demo",
+    "archivo": "fuentes-funcionales/historia.demo.md",
+    "tipo": "historia",
+    "estado": "aprobada",
+    "version": "DEMO-17 v1",
+    "responsable": "Producto demo"
+  },
+  {
+    "id": "observacion-demo",
+    "archivo": "fuentes-funcionales/observacion.demo.md",
+    "tipo": "observacion",
+    "estado": "referencia",
+    "version": "demo-observado-1"
+  }
+]

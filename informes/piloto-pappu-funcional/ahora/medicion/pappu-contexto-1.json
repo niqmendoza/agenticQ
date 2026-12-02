@@ -1,0 +1,105 @@
+{
+  "id": "guardar-reabrir",
+  "titulo": "Guardar y reabrir una presentación",
+  "actor": "persona propietaria de una presentación",
+  "objetivo": "guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta",
+  "valor": "retomar el mismo trabajo con la versión confirmada",
+  "ruta": "funcional/guardar-reabrir.md",
+  "criterios": {
+    "reabrir-guardado": {
+      "id": "reabrir-guardado",
+      "estado": "propuesto",
+      "dado": "La persona tiene una cuenta activa y una presentación editable en un entorno con persistencia habilitada.",
+      "cuando": "Edita un elemento, espera la confirmación de guardado y abre la presentación desde otra sesión de la misma cuenta.",
+      "entonces": "La presentación reabierta muestra el cambio confirmado.",
+      "referencias": [
+        {
+          "fragmento": "c5548b38c37d00bd76a94930baa1fb2ddbd5536c664ac88ed0ba0dfe56189ac2",
+          "fuente": "persistencia",
+          "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+          "localizador": "abrir una presentación desde otra sesión de la misma cuenta"
+        }
+      ],
+      "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+      "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+      "observacion": {
+        "detalle": "La nota de validación local documenta guardado y apertura desde otra sesión de la implementación histórica; la prueba no se repitió en este piloto.",
+        "referencias": [
+          {
+            "fragmento": "2480fd56026d0a3bf649955cd1acb147743739314ede29665fc6cbd886eeb682",
+            "fuente": "persistencia-validacion",
+            "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+            "localizador": "guardar/abrir desde otra sesión"
+          }
+        ]
+      },
+      "rango": [
+        15,
+        24
+      ],
+      "linea_esperado": 20
+    },
+    "guardar-interrumpido": {
+      "id": "guardar-interrumpido",
+      "estado": "propuesto",
+      "dado": "La persona tiene una presentación abierta con un cambio sin confirmar.",
+      "cuando": "La red se interrumpe antes de que llegue la confirmación del guardado.",
+      "entonces": "El editor muestra la incidencia, conserva el cambio pendiente y no lo presenta como guardado.",
+      "referencias": [
+        {
+          "fragmento": "0982a8932a625d6b9b700f0a10438ded54e0883b296001b035475bad09a71372",
+          "fuente": "persistencia",
+          "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+          "localizador": "no afirmar guardado antes del recibo"
+        }
+      ],
+      "pregunta": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?",
+      "sha256": "c350fcce527e4124f973b86de06ec7f0d3e93b644acbcebb321d3e412b3f7e42",
+      "rango": [
+        26,
+        33
+      ],
+      "linea_esperado": 31
+    }
+  },
+  "fragmentos": {
+    "c5548b38c37d00bd76a94930baa1fb2ddbd5536c664ac88ed0ba0dfe56189ac2": {
+      "fuente": "persistencia",
+      "desde": 4,
+      "hasta": 7,
+      "texto": "## Criterios de aceptación\n\n- Crear, editar, recargar y abrir una presentación desde otra sesión de la misma cuenta.\n- Aislamiento entre cuentas y organizaciones, incluido administrador sin propiedad."
+    },
+    "2480fd56026d0a3bf649955cd1acb147743739314ede29665fc6cbd886eeb682": {
+      "fuente": "persistencia-validacion",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "Casos verificados: propietario/admin/organizaciones aislados; dos escrituras sobre la misma base producen un ganador y un conflicto; reintento de creación concurrente o respuesta perdida no duplica revisión; clave reutilizada con otro contenido/proyecto rechazada; validaciones rechazadas conservan documento/historial; límites de body, CSRF y cuenta temporal; borrador/diagnóstico preservados al seguir editando; salida y recarga explícitas; guardar/abrir desde otra sesión; legacy intacto."
+    },
+    "0982a8932a625d6b9b700f0a10438ded54e0883b296001b035475bad09a71372": {
+      "fuente": "persistencia",
+      "desde": 8,
+      "hasta": 10,
+      "texto": "- Revisiones/recibos atómicos, carreras y reintentos sin doble efecto.\n- Red caída o conflicto visibles; no afirmar guardado antes del recibo ni sobrescribir borradores.\n- Navegación/cierre con cambios pendientes protegido; preservar undo/redo local."
+    }
+  },
+  "documentos": {
+    "persistencia": {
+      "id": "persistencia",
+      "archivo": "fuentes/persistencia.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+      "sha256": "fca98a1c74a3a5aea54a1db9f564581182b91b14eadd4bf33bd4f7efde58b408",
+      "redacciones": 0
+    },
+    "persistencia-validacion": {
+      "id": "persistencia-validacion",
+      "archivo": "fuentes/persistencia-validacion.md",
+      "tipo": "observacion",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+      "sha256": "e56c566abd4c1422913e94653fe3ca27a57254fa0fccf8fcdb25e25b32457f83",
+      "redacciones": 0
+    }
+  }
+}

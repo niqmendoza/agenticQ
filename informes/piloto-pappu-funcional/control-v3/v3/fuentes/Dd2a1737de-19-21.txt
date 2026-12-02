@@ -1,0 +1,3 @@
+## Relaciones
+
+* consume [Guardar y reabrir una presentación](concepto-guardar-reabrir.md) — El título guardado puede reaparecer en la presentación que se exporta.

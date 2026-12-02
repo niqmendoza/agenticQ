@@ -1,0 +1,98 @@
+{
+  "revision": "bc407bbc74ab62d6001a1e30671eb4b1e57da05af17e3455de4cc369124c3895",
+  "consultas": [
+    {
+      "query": "Guardar y reabrir una presentación",
+      "matching_documents": 11,
+      "missing_terms": []
+    },
+    {
+      "query": "Exportar una presentación a HTML",
+      "matching_documents": 11,
+      "missing_terms": []
+    },
+    {
+      "query": "Consultar biblioteca de fuentes del proyecto",
+      "matching_documents": 9,
+      "missing_terms": []
+    }
+  ],
+  "extractos": [
+    {
+      "archivo": "Dd3e88ca1d-1-16.txt",
+      "original": "qc/guardar-reabrir.md",
+      "sha256_original": "0e8dbab1c7d8e459fbc775b66f2ca8813fa5793ea7bcf4ca357b0e9023d3a18f",
+      "desde": 1,
+      "hasta": 16
+    },
+    {
+      "archivo": "D3a6426831-1-16.txt",
+      "original": "qc/exportar-presentacion.md",
+      "sha256_original": "d969409c51bad3420f141628131b5d237bf8e7332cb649c62f7380a46da95459",
+      "desde": 1,
+      "hasta": 16
+    },
+    {
+      "archivo": "Ddc11c14f9-1-16.txt",
+      "original": "qc/consultar-biblioteca-fuentes.md",
+      "sha256_original": "42d30e794d488b63ee8e2b5cb4f5d1310c830c990fe2e03ad9ec0e35131d6569",
+      "desde": 1,
+      "hasta": 16
+    },
+    {
+      "archivo": "D679e1181e-19-22.txt",
+      "original": "temas/edicion/concepto-guardar-reabrir.md",
+      "sha256_original": "bdee5c8855530987bbc9677e89fcc04fd66d0915f9259bff526fa96063fac73f",
+      "desde": 19,
+      "hasta": 22
+    },
+    {
+      "archivo": "Dd2a1737de-19-21.txt",
+      "original": "temas/edicion/concepto-exportar-presentacion.md",
+      "sha256_original": "99bb49e8544fa5b502bdb4ed21d6ffe7f2cc355c016d91722901fa33e1346b29",
+      "desde": 19,
+      "hasta": 21
+    },
+    {
+      "archivo": "D0cb17fb5c-19-21.txt",
+      "original": "temas/edicion/concepto-consultar-biblioteca-fuentes.md",
+      "sha256_original": "617dbd8b90440a1745f5da801dfdd2e4fc43f5dc2c1b9ea95fc84ac731d12977",
+      "desde": 19,
+      "hasta": 21
+    }
+  ],
+  "pendientes": [
+    {
+      "path": "qc/index.md",
+      "reason": "search-not-expanded"
+    },
+    {
+      "path": "temas/edicion/index.md",
+      "reason": "search-not-expanded"
+    },
+    {
+      "path": "inicio.md",
+      "reason": "search-not-expanded"
+    },
+    {
+      "path": "index.md",
+      "reason": "search-not-expanded"
+    },
+    {
+      "path": "mocs/navegar.md",
+      "reason": "search-not-expanded"
+    },
+    {
+      "path": "aplicacion.md",
+      "reason": "search-not-expanded"
+    }
+  ],
+  "total_pendientes_motor": 6,
+  "cerebro_origen": {
+    "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "app": "PappU",
+    "pendientes": 10,
+    "entrega_sha256": "101980503bb678c51a6b86542d70b55f31af65628d4a2178a0514fbbecabd3dd",
+    "okf_version": "0.2"
+  }
+}

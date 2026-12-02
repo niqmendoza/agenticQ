@@ -92,15 +92,28 @@ Abrí una conversación por etapa y completá el bloque de datos de su prompt. C
 
 **Fuentes.** El motor redacta patrones de secretos antes de indexar o extraer. Reindexá el corpus al pasar de V9 a V10. Revisá `indice.json` para conocer los archivos afectados. Si una cita no se puede verificar, `citas-invalidas.json` lista todas las causas detectadas y los rangos recuperados. La detección es heurística y los originales siguen siendo privados.
 
+**Historias funcionales.** En 00 podés publicar recorridos y criterios de aceptación con fuentes versionadas. En 01 vinculalos por ID o alias. En 02 los casos quedan trazados a los criterios aprobados, y en 03 el dictamen informa la cobertura por criterio. El mismo corpus ofrece al analista una vista de historias. [Contrato funcional y piloto de PappU](00-creacion-segundo-cerebro/FUNCIONAL.md)
+
 ### Entrega CSV de QA
 
-`02-casos/salidas/ID/casos-qa.csv` usa las 13 columnas del formato de QA en su orden exacto, una fila por paso, coma como separador, UTF-8 con BOM y fin de registro CRLF. Con precondiciones se crea el paso 1 y su esperado queda vacío. Sin precondiciones la primera acción es el paso 1. Un ID externo o asignado ausente queda vacío. Los valores por defecto del contrato son `test case`, `Design` y `Functional`. El diseño conserva los valores de clasificación que QA declara. `exportar_azure.py` fija columnas, valores y reglas de serialización para la importación actual de QA en Azure Test Plans. Actualizá ese archivo y el control de formato al cambiar el contrato.
+`02-casos/salidas/ID/casos-qa.csv` usa las 12 columnas de la [plantilla de QA](03-ejecuciones/plantillas/azure-test-cases.csv) en su orden exacto, una fila por paso, coma como separador, UTF-8 con BOM y fin de registro CRLF. Cuando existen precondiciones, se agregan en el primer paso con `Step Expected` vacío. `ID` queda vacío para casos nuevos y toma `azure.work_item_id` para casos existentes. `Work Item Type` es `Test Case`. El estado inicial es `Pending Revision` y el tipo predeterminado es `Functional`.
+
+| Columna | Clave del diseño y valores |
+| --- | --- |
+| `Area Path` | `area` del proyecto. `azure.area` permite usar otra ruta para el caso. |
+| `Assigned To` | `assigned_to` del proyecto o `azure.assigned_to` del caso. Usá la identidad de la persona que diseña el caso. Si se omite, la celda queda vacía. |
+| `State` | `state` del proyecto o `azure.state` del caso. `Design`, `Pending Revision`, `Revision Observed`, `Ready for Test`, `Automated`, `Deprecated`. |
+| `Type of Test Case` | `azure.test_case_type`. `Positive` o `Negative`. |
+| `Type of Component` | `azure.component_type`. `API`, `Interfaz Gráfica`, `Proceso Batch`, `Reporte`, `Stored Procedure`. |
+| `Type` | `azure.type`. `Batch`, `Concurrency`, `Configuration`, `Functional`, `Integration`, `Interface`, `Recuperation`, `Sanity/Smoke`, `Stress/Load`, `Volume`. |
 
 ```sh
-python v10/02-casos/scripts/exportar_azure.py --casos "RUTA/casos.json" --area-qa "AREA_QA" --salida "casos-qa.csv"
+python v10/02-casos/scripts/exportar_azure.py --casos "RUTA/casos.json" --area-qa "AREA_QA" --assigned-to "qa@example.test" --salida "casos-qa.csv"
 ```
 
-El CSV de trabajo se publica como parte de la entrega de `preparar.py`. El comando directo permite regenerarlo como archivo nuevo para verificar el formato. La herramienta heredada `qa.py export-azure` conserva su plantilla avanzada.
+`preparar.py` publica el CSV y acepta `--assigned-to` y `--state` para sobrescribir los valores generales del diseño. Los metadatos `azure` de cada caso prevalecen sobre los valores generales. El comando directo regenera el CSV en un archivo nuevo. `qa.py export-azure` usa el mismo contrato. Actualizá `exportar_azure.py` y la plantilla de referencia cuando cambien los encabezados de QA.
+
+Para importar, usá una ruta de área y un responsable válidos en Azure DevOps. Para crear casos con el valor predeterminado de V10, `Pending Revision` debe pertenecer a la categoría `Proposed` en el proceso del proyecto. [Guía de importación de Microsoft](https://learn.microsoft.com/en-us/azure/devops/test/bulk-import-export-test-cases?view=azure-devops)
 
 ### Logs, consumos y repetición
 

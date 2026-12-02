@@ -20,6 +20,25 @@ from preflight import comprobar
 from runners import profile_for_run
 
 
+def cobertura_funcional(carpeta, por_caso):
+    path = carpeta / "trazabilidad-funcional.json"
+    if not path.is_file():
+        return {}
+    criterios = read_json(path)["criterios"]
+    for fila in criterios.values():
+        estados = {por_caso.get(key, {}).get("status") for key in fila["casos"]}
+        if not fila["casos"]:
+            estado = "pendiente"
+        elif "failed" in estados:
+            estado = "fallido"
+        elif estados == {"passed"}:
+            estado = "aprobado"
+        else:
+            estado = "inconcluso"
+        fila["resultado_qa"] = estado
+    return criterios
+
+
 def opciones(parser):
     parser.add_argument("--casos", required=True, type=Path)
     parser.add_argument("--chrome-visible", action="store_true")
@@ -161,6 +180,13 @@ def operar(args, salida, logs, resumen):
         )
     # Vincular la pregunta de QA con los casos y su evidencia también al bloquearse el preflight.
     por_caso = {r["case"]: r for r in informe.get("casos", [])}
+    funcional = cobertura_funcional(carpeta, por_caso)
+    incompletos = {f["recorrido"] for f in funcional.values() if f["resultado_qa"] != "aprobado"}
+    if funcional:
+        informe["cobertura_funcional"] = funcional
+        if incompletos and informe["dictamen"] == "aprobada":
+            informe.update(dictamen="inconclusa", motivo="Hay criterios funcionales sin cobertura aprobada.")
+            codigo = 3
     cobertura = {}
     for recorrido in encargo["recorridos"]:
         clave = recorrido["id"]
@@ -168,7 +194,7 @@ def operar(args, salida, logs, resumen):
         estados = {por_caso[c]["status"] for c in seleccion if c in por_caso}
         if "failed" in estados:
             estado = "fallido"
-        elif estados == {"passed"} and all(c in por_caso for c in seleccion):
+        elif estados == {"passed"} and all(c in por_caso for c in seleccion) and clave not in incompletos:
             estado = "aprobado"
         else:
             estado = "pendiente" if clave in pendientes else "inconcluso"
@@ -204,6 +230,9 @@ def operar(args, salida, logs, resumen):
         intentos=informe["intentos"],
         casos_ui_aprobados=informe["casos_ui_aprobados"],
         diseno_sha256=informe["diseno_sha256"],
+        **({"criterios_funcionales": len(funcional),
+            "criterios_funcionales_aprobados": sum(f["resultado_qa"] == "aprobado" for f in funcional.values())}
+           if funcional else {}),
     )
     print(
         f"{informe['dictamen']} · {informe['intentos']} intentos · {len(informe['casos_ui_aprobados'])} casos UI aprobados"

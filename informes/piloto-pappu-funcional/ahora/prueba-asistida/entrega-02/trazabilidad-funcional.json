@@ -1,0 +1,73 @@
+{
+  "app": "PappU",
+  "criterios": {
+    "guardar-reabrir/reabrir-guardado": {
+      "recorrido": "guardar-reabrir",
+      "criterio": "guardar-reabrir/reabrir-guardado",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?"
+    },
+    "guardar-reabrir/guardar-interrumpido": {
+      "recorrido": "guardar-reabrir",
+      "criterio": "guardar-reabrir/guardar-interrumpido",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?"
+    },
+    "exportar-presentacion/descarga-html-explicita": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/descarga-html-explicita",
+      "casos": [
+        "PILOTO-PAPPU-HTML"
+      ],
+      "estado": "aprobado"
+    },
+    "exportar-presentacion/html-offline": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/html-offline",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?"
+    },
+    "exportar-presentacion/pdf-habilitacion": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/pdf-habilitacion",
+      "casos": [],
+      "estado": "pendiente",
+      "motivo": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI."
+    },
+    "consultar-biblioteca-fuentes/biblioteca-capacidad-activa": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/biblioteca-capacidad-activa",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?"
+    },
+    "consultar-biblioteca-fuentes/catalogo-versiones-elegibles": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/catalogo-versiones-elegibles",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?"
+    },
+    "consultar-biblioteca-fuentes/preview-textual": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/preview-textual",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?"
+    }
+  },
+  "casos": {
+    "PILOTO-PAPPU-HTML": {
+      "exportar-presentacion/descarga-html-explicita": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89"
+    }
+  },
+  "referencias_csv": {
+    "PILOTO-PAPPU-HTML": {
+      "Title": "Exportar explícitamente el estado visible a HTML",
+      "ID": ""
+    }
+  }
+}

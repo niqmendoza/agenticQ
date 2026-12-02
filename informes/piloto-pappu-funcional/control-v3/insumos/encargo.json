@@ -1,0 +1,22 @@
+{
+  "app": "PappU",
+  "entorno": "piloto-documental",
+  "build": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "recorridos": [
+    {
+      "id": "guardar-reabrir",
+      "objetivo": "Guardar y reabrir una presentación",
+      "superficie": "frontend"
+    },
+    {
+      "id": "exportar-presentacion",
+      "objetivo": "Exportar una presentación a HTML",
+      "superficie": "frontend"
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "objetivo": "Consultar biblioteca de fuentes del proyecto",
+      "superficie": "frontend"
+    }
+  ]
+}

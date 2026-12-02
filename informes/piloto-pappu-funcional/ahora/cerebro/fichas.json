@@ -1,0 +1,1643 @@
+{
+  "backend": {
+    "modulo": "backend",
+    "hechos": [
+      {
+        "id": "health-liveness",
+        "tipo": "interfaz",
+        "titulo": "Liveness",
+        "afirmacion": "GET /api/health/live responde con status=alive y la prueba verifica que no consulta readiness.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 390,
+            "hasta": 392,
+            "localizador": "return {\"status\": \"alive\"}",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          },
+          {
+            "archivo": "backend/tests/test_health.py",
+            "desde": 28,
+            "hasta": 34,
+            "localizador": "assert response.json() == {\"status\": \"alive\"}",
+            "blob": "2cda192ef2d6fed0bd70bd4d5f2f67e9f76d6520"
+          }
+        ]
+      },
+      {
+        "id": "health-readiness",
+        "tipo": "regla",
+        "titulo": "Readiness",
+        "afirmacion": "GET /api/health/ready ejecuta los probes de infraestructura y devuelve 200 si está ready o 503 si no lo está.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 394,
+            "hasta": 398,
+            "localizador": "response.status_code = 200 if result.status == \"ready\" else 503",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      },
+      {
+        "id": "config-publica",
+        "tipo": "interfaz",
+        "titulo": "Configuración pública",
+        "afirmacion": "GET /api/config publica los flags de autenticación, recuperación, MFA, persistencia, uploads de assets, preview de fuentes, reuniones e IA; no declara flags de PDF ni de carga de fuentes.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 400,
+            "hasta": 418,
+            "localizador": "\"source_preview\": settings.source_preview_enabled",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      },
+      {
+        "id": "openapi-dev",
+        "tipo": "regla",
+        "titulo": "OpenAPI de desarrollo",
+        "afirmacion": "Swagger (/api/docs) y OpenAPI (/api/openapi.json) están habilitados solo cuando app_env no es production; ReDoc queda deshabilitado.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 310,
+            "hasta": 316,
+            "localizador": "openapi_url=\"/api/openapi.json\" if settings.app_env != \"production\" else None",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      },
+      {
+        "id": "session-cookie-csrf",
+        "tipo": "flujo",
+        "titulo": "Sesión anónima y mutaciones",
+        "afirmacion": "GET /api/v1/auth/session devuelve authenticated=false y un CSRF token cuando no hay sesión válida; login y logout validan CSRF antes de mutar.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1092,
+            "hasta": 1111,
+            "localizador": "authenticated=False, csrf_token=identity.cookies.csrf(preauth), user=None",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          },
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1127,
+            "hasta": 1133,
+            "localizador": "identity.cookies.validate_mutation(request, token)",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          }
+        ]
+      },
+      {
+        "id": "profile-protegido",
+        "tipo": "regla",
+        "titulo": "Perfil autenticado",
+        "afirmacion": "GET /api/v1/profile obtiene el principal usando la cookie de sesión; la ausencia de identidad válida impide devolver un perfil.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1231,
+            "hasta": 1234,
+            "localizador": "return (await identity.current(session_token(request, identity))).view()",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          }
+        ]
+      },
+      {
+        "id": "projects-protegidos",
+        "tipo": "regla",
+        "titulo": "Listado de proyectos",
+        "afirmacion": "GET /api/v1/projects consulta el principal de la sesión y restringe el listado a proyectos propios; admite búsqueda por título y paginación.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/projects.py",
+            "desde": 269,
+            "hasta": 284,
+            "localizador": "statement = owned_project(principal)",
+            "blob": "b7ab8410e9cc55231317dd3a74c7fa839c8523f2"
+          }
+        ]
+      },
+      {
+        "id": "revisiones-protegidas",
+        "tipo": "regla",
+        "titulo": "Revisiones de proyecto",
+        "afirmacion": "Las rutas de revisiones están bajo /api/v1/projects; guardar requiere validar CSRF y verificar que el project_id coincida con el documento.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/projects.py",
+            "desde": 330,
+            "hasta": 337,
+            "localizador": "identity.cookies.validate_mutation(request, token)",
+            "blob": "b7ab8410e9cc55231317dd3a74c7fa839c8523f2"
+          },
+          {
+            "archivo": "backend/src/pappu/projects.py",
+            "desde": 340,
+            "hasta": 350,
+            "localizador": "async def list_revisions(",
+            "blob": "b7ab8410e9cc55231317dd3a74c7fa839c8523f2"
+          }
+        ]
+      },
+      {
+        "id": "catalogo-modelos",
+        "tipo": "regla",
+        "titulo": "Catálogo de modelos",
+        "afirmacion": "GET /api/v1/ai/models requiere una identidad actual y devuelve el alias configurado del planificador.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/ai_jobs.py",
+            "desde": 865,
+            "hasta": 869,
+            "localizador": "return ModelPage(items=[ModelProfile(name=identity.settings.ai_planner_alias)])",
+            "blob": "73e471b75efaae20a59f77e105ad31a73051b553"
+          }
+        ]
+      },
+      {
+        "id": "admin-users",
+        "tipo": "regla",
+        "titulo": "Usuarios de administración",
+        "afirmacion": "GET /api/v1/admin/users requiere principal admin y limita los resultados a la organización del principal.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1248,
+            "hasta": 1259,
+            "localizador": "await identity.principal(db, session_token(request, identity), admin=True)",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          }
+        ]
+      },
+      {
+        "id": "assets-opt-in",
+        "tipo": "regla",
+        "titulo": "Disponibilidad de assets y templates",
+        "afirmacion": "GET /api/v1/asset-capabilities y GET /api/v1/presentation-template-capabilities existen cuando se monta el router de assets; los tests verifican que sus rutas se publican con asset_uploads_enabled.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/assets.py",
+            "desde": 1679,
+            "hasta": 1688,
+            "localizador": "@router.get(\"/asset-capabilities\", response_model=AssetCapabilities)",
+            "blob": "4c8be1ba736b79f1067203da18608146eba4b0c5"
+          },
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 367,
+            "hasta": 370,
+            "localizador": "if settings.asset_uploads_enabled:",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      },
+      {
+        "id": "fuentes-opt-in",
+        "tipo": "regla",
+        "titulo": "Disponibilidad de fuentes",
+        "afirmacion": "El router de cargas de fuentes depende de source_uploads_enabled, mientras que extracción y biblioteca dependen del flag independiente source_preview_enabled.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 371,
+            "hasta": 375,
+            "localizador": "if settings.source_preview_enabled:",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          },
+          {
+            "archivo": "backend/tests/test_health.py",
+            "desde": 67,
+            "hasta": 82,
+            "localizador": "def test_pdf_and_project_source_routes_remain_independent_opt_ins()",
+            "blob": "2cda192ef2d6fed0bd70bd4d5f2f67e9f76d6520"
+          }
+        ]
+      },
+      {
+        "id": "reuniones-capacidad",
+        "tipo": "interfaz",
+        "titulo": "Capacidades de reportes de reunión",
+        "afirmacion": "GET /api/v1/meeting-report-capabilities devuelve las capacidades mediante AssetUploadService; los reportes se registran con meeting_reports_enabled.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/meeting_reports.py",
+            "desde": 602,
+            "hasta": 605,
+            "localizador": "return asset_uploads(request).meeting_capabilities()",
+            "blob": "9f84d264f5b3e32057fb2f6ac6a01dd34e5c84e7"
+          },
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 376,
+            "hasta": 379,
+            "localizador": "if settings.meeting_reports_enabled:",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      },
+      {
+        "id": "pdf-opt-in",
+        "tipo": "regla",
+        "titulo": "Disponibilidad de exportación PDF",
+        "afirmacion": "Las rutas de exportación PDF solo se registran cuando pdf_export_enabled está activo; la prueba confirma ausencia por defecto y presencia al activarlo.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 369,
+            "hasta": 370,
+            "localizador": "if settings.pdf_export_enabled:",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          },
+          {
+            "archivo": "backend/tests/test_health.py",
+            "desde": 67,
+            "hasta": 82,
+            "localizador": "assert pdf_path not in disabled_routes",
+            "blob": "2cda192ef2d6fed0bd70bd4d5f2f67e9f76d6520"
+          }
+        ]
+      },
+      {
+        "id": "mfa-config",
+        "tipo": "regla",
+        "titulo": "Disponibilidad de MFA administrativo",
+        "afirmacion": "La configuración pública informa admin_mfa desde auth_admin_mfa_enabled; el API incluye rutas de estado, enrollment, verificación y códigos de recuperación.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 405,
+            "hasta": 409,
+            "localizador": "\"admin_mfa\": settings.auth_admin_mfa_enabled",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          },
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1180,
+            "hasta": 1199,
+            "localizador": "@router.get(\"/auth/admin-mfa\", response_model=AdminMfaStatusView)",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          }
+        ]
+      },
+      {
+        "id": "password-reset",
+        "tipo": "interfaz",
+        "titulo": "Recuperación de contraseña",
+        "afirmacion": "El API define solicitud de restablecimiento con respuesta 202 y confirmación con respuesta 204; la configuración pública anuncia su flag de disponibilidad.",
+        "evidencia": [
+          {
+            "archivo": "backend/src/pappu/identity.py",
+            "desde": 1151,
+            "hasta": 1164,
+            "localizador": "@router.post(\"/auth/password-reset/confirm\", status_code=204)",
+            "blob": "1a40654fa587d88ac644e34ab5cd143205c6599c"
+          },
+          {
+            "archivo": "backend/src/pappu/main.py",
+            "desde": 405,
+            "hasta": 408,
+            "localizador": "\"password_reset\": settings.auth_password_reset_enabled",
+            "blob": "2e2fc6dd7126308b4baba788cdfadf26a3226d8f"
+          }
+        ]
+      }
+    ],
+    "pendientes": [
+      "El código describe gates y controles de sesión, pero el bundle documental no demuestra una ejecución viva autenticada con cookie/CSRF.",
+      "La generación y edición durable deben ejecutarse con fixture aislada y cierre/limpieza de jobs verificados.",
+      "La ingesta requiere destino MinIO aislado y ciclo de escaneo y purga verificados.",
+      "El análisis requiere transcripción sintética, almacenamiento y verificación de cierre de jobs."
+    ]
+  },
+  "deploy": {
+    "modulo": "deploy",
+    "hechos": [],
+    "pendientes": [
+      "Falta revisar este módulo y vincular sus reglas con evidencia."
+    ]
+  },
+  "dir-bdcc6a2a85f645f62724": {
+    "modulo": "dir-bdcc6a2a85f645f62724",
+    "hechos": [],
+    "pendientes": [
+      "Falta revisar este módulo y vincular sus reglas con evidencia."
+    ]
+  },
+  "docs": {
+    "modulo": "docs",
+    "hechos": [
+      {
+        "id": "api-live",
+        "tipo": "interfaz",
+        "titulo": "Consultar liveness público",
+        "afirmacion": "La API responde 200 y declara alive sin consultar dependencias.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 102,
+            "hasta": 102,
+            "localizador": "no consulta dependencias",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/health-liveness"
+          }
+        ]
+      },
+      {
+        "id": "api-ready",
+        "tipo": "interfaz",
+        "titulo": "Consultar readiness y sus dependencias",
+        "afirmacion": "La API informa ready y las dependencias habilitadas en estado ok, o explica una no disponibilidad sanitizada con 503.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 102,
+            "hasta": 102,
+            "localizador": "estados",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          },
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 104,
+            "hasta": 104,
+            "localizador": "dependencias explícitamente deshabilitadas",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/health-readiness"
+          }
+        ]
+      },
+      {
+        "id": "api-config",
+        "tipo": "interfaz",
+        "titulo": "Consultar configuración pública",
+        "afirmacion": "La configuración de arranque contiene solo los campos públicos admitidos y capacidades del perfil, sin datos de conexión.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 88,
+            "hasta": 88,
+            "localizador": "Allowlist de configuración pública",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/config-publica"
+          },
+          {
+            "tipo": "documenta",
+            "destino": "backend/mfa-config"
+          },
+          {
+            "tipo": "documenta",
+            "destino": "backend/fuentes-opt-in"
+          },
+          {
+            "tipo": "documenta",
+            "destino": "backend/pdf-opt-in"
+          },
+          {
+            "tipo": "documenta",
+            "destino": "backend/reuniones-capacidad"
+          }
+        ]
+      },
+      {
+        "id": "api-openapi",
+        "tipo": "interfaz",
+        "titulo": "Descargar el contrato local de desarrollo",
+        "afirmacion": "El contrato OpenAPI publicado identifica la API PappU y las operaciones del perfil vigente. Registrar inventario sin inferir que cada operación se ejecutó.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 89,
+            "hasta": 89,
+            "localizador": "OpenAPI sólo en desarrollo/test",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          },
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 85,
+            "hasta": 91,
+            "localizador": "OpenAPI sólo en desarrollo/test",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          },
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 85,
+            "hasta": 89,
+            "localizador": "OpenAPI sólo en desarrollo/test",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/openapi-dev"
+          }
+        ]
+      },
+      {
+        "id": "api-session",
+        "tipo": "interfaz",
+        "titulo": "Consultar estado de sesión de un cliente sin autenticar",
+        "afirmacion": "El endpoint de sesión responde correctamente sin usuario autenticado. La respuesta no expone datos de una cuenta.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 19,
+            "hasta": 19,
+            "localizador": "se resuelven desde la sesión",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/session-cookie-csrf"
+          }
+        ]
+      },
+      {
+        "id": "api-profile",
+        "tipo": "interfaz",
+        "titulo": "Confirmar el control de acceso anónimo a perfil",
+        "afirmacion": "El endpoint protegido de perfil rechaza con 401 una solicitud sin sesión. La lectura autenticada queda en API-PROFILE-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/profile-protegido"
+          }
+        ]
+      },
+      {
+        "id": "api-projects",
+        "tipo": "interfaz",
+        "titulo": "Confirmar el control de acceso anónimo a proyectos",
+        "afirmacion": "El servicio rechaza con 401 el listado de proyectos sin sesión. El listado propio y las mutaciones se verifican en API-PROJECTS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/project-persistence.md",
+            "desde": 13,
+            "hasta": 13,
+            "localizador": "items",
+            "blob": "ba79b1584bf40b92d3e221972d2de31008d74cb6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/projects-protegidos"
+          }
+        ]
+      },
+      {
+        "id": "api-revisions",
+        "tipo": "interfaz",
+        "titulo": "Confirmar el control de acceso anónimo a historial de un proyecto",
+        "afirmacion": "La consulta de revisiones de un identificador sintético sin sesión devuelve 401. La revisión propia queda en API-REVISIONS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/project-persistence.md",
+            "desde": 17,
+            "hasta": 17,
+            "localizador": "Metadatos de snapshots",
+            "blob": "ba79b1584bf40b92d3e221972d2de31008d74cb6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/revisiones-protegidas"
+          }
+        ]
+      },
+      {
+        "id": "api-models",
+        "tipo": "interfaz",
+        "titulo": "Confirmar el control de acceso anónimo al catálogo de modelos",
+        "afirmacion": "El catálogo de modelos del servicio rechaza con 401 una lectura sin sesión.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/durable-ai-planning.md",
+            "desde": 64,
+            "hasta": 64,
+            "localizador": "GET /api/v1/ai/models",
+            "blob": "69b68ec8f52357ac74fce97d2f7eb39850eaf333"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/catalogo-modelos"
+          }
+        ]
+      },
+      {
+        "id": "api-ai",
+        "tipo": "interfaz",
+        "titulo": "Planificar, generar y editar con jobs durables sobre datos sintéticos",
+        "afirmacion": "La propuesta permanece separada del documento y la aplicación requiere confirmación. Proveedor local y fixtures QA aislados son prerrequisitos.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/durable-ai-planning.md",
+            "desde": 20,
+            "hasta": 20,
+            "localizador": "revalida propietario",
+            "blob": "69b68ec8f52357ac74fce97d2f7eb39850eaf333"
+          }
+        ]
+      },
+      {
+        "id": "api-assets",
+        "tipo": "interfaz",
+        "titulo": "Leer capacidades públicas de assets",
+        "afirmacion": "El endpoint de capacidades devuelve configuración pública tipada de assets del perfil activo. El ingreso, seguimiento y descarga quedan en API-ASSETS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/asset-ingestion.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "sesiones durables",
+            "blob": "3fd334725377adf14c945ded9db39c4e0e3f45c6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/assets-opt-in"
+          }
+        ]
+      },
+      {
+        "id": "api-templates",
+        "tipo": "interfaz",
+        "titulo": "Leer capacidades públicas de templates HTML",
+        "afirmacion": "El endpoint de capacidades informa qué formatos y límites de templates HTML están disponibles para el perfil. El ingreso autenticado queda en API-TEMPLATES-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 102,
+            "hasta": 102,
+            "localizador": "artifact tipado y versionado",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/assets-opt-in"
+          }
+        ]
+      },
+      {
+        "id": "api-sources",
+        "tipo": "interfaz",
+        "titulo": "Consultar si la capacidad de fuentes se anuncia en la configuración pública",
+        "afirmacion": "La configuración pública informa el estado de la capacidad de fuentes del perfil. La selección y el catálogo privados quedan en API-SOURCES-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/source-library-contract.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "Revisión independiente",
+            "blob": "bddadb67021c8e82ff43e0bd7b53d51141118e9f"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/fuentes-opt-in"
+          },
+          {
+            "tipo": "documenta",
+            "destino": "backend/config-publica"
+          }
+        ]
+      },
+      {
+        "id": "api-source-extract",
+        "tipo": "interfaz",
+        "titulo": "Extraer y previsualizar documentos sintéticos admitidos",
+        "afirmacion": "La extracción entrega una vista tipada con procedencia para PDF textual, DOCX o Markdown cuando el perfil de fuentes se encuentra habilitado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/production-roadmap.md",
+            "desde": 228,
+            "hasta": 228,
+            "localizador": "parser offline tipado",
+            "blob": "852a09d99dca17509e7397bf348b55767546be7e"
+          }
+        ]
+      },
+      {
+        "id": "api-meetings",
+        "tipo": "interfaz",
+        "titulo": "Leer capacidades públicas de reportes de reuniones",
+        "afirmacion": "La capacidad pública declara los formatos de transcripción aceptados y la disponibilidad del perfil. El ciclo de datos sintéticos queda en API-MEETINGS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 9,
+            "hasta": 9,
+            "localizador": "reportes existentes",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/reuniones-capacidad"
+          }
+        ]
+      },
+      {
+        "id": "api-meeting-analysis",
+        "tipo": "interfaz",
+        "titulo": "Generar y revisar informe de una reunión sintética",
+        "afirmacion": "El job local conserva referencias a segmentos y versiona la propuesta. El reporte tipado se aplica de forma explícita antes de exportar.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 114,
+            "hasta": 114,
+            "localizador": "rechaza referencias inexistentes",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          }
+        ]
+      },
+      {
+        "id": "api-pdf",
+        "tipo": "interfaz",
+        "titulo": "Identificar la disponibilidad anunciada de la exportación PDF",
+        "afirmacion": "La configuración pública informa si la exportación PDF está habilitada cuando la versión la publica. El trabajo de exportar y descargar queda en API-PDF-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/production-roadmap.md",
+            "desde": 169,
+            "hasta": 169,
+            "localizador": "descarga privada para PDF",
+            "blob": "852a09d99dca17509e7397bf348b55767546be7e"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/pdf-opt-in"
+          }
+        ]
+      },
+      {
+        "id": "api-admin",
+        "tipo": "interfaz",
+        "titulo": "Confirmar el control de acceso anónimo al listado administrativo",
+        "afirmacion": "El listado administrativo devuelve 401 sin sesión. El acceso por rol y las operaciones sobre cuentas quedan en API-ADMIN-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "identidad, membresía y rol",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/admin-users"
+          }
+        ]
+      },
+      {
+        "id": "api-mfa",
+        "tipo": "interfaz",
+        "titulo": "Consultar la disponibilidad pública del MFA administrativo",
+        "afirmacion": "La configuración pública refleja el estado del gate MFA administrativo de la instancia. El estado protegido de la cuenta y los flujos requieren API-MFA-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/admin-mfa.md",
+            "desde": 16,
+            "hasta": 16,
+            "localizador": "consultar el estado",
+            "blob": "7c06161c6d80814f0c651d8ef22d275e0815b5f9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/mfa-config"
+          }
+        ]
+      },
+      {
+        "id": "api-recovery",
+        "tipo": "interfaz",
+        "titulo": "Consultar la disponibilidad anunciada de recuperación de acceso",
+        "afirmacion": "La configuración pública refleja la disponibilidad de la recuperación de acceso de esa instancia. La comprobación es de la capacidad anunciada, sin solicitar correo.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/password-recovery.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "respuesta vacía",
+            "blob": "97f002cb447d4cdfffae51d7085fe779eeea2418"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "documenta",
+            "destino": "backend/password-reset"
+          }
+        ]
+      },
+      {
+        "id": "api-session-flujo",
+        "tipo": "interfaz",
+        "titulo": "Completar inicio de sesión, sesión autenticada y cierre por la API con cuenta QA",
+        "afirmacion": "La cuenta sintética usa el login con cookie de sesión y CSRF. La consulta reconoce su identidad y el cierre devuelve el estado anónimo.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 19,
+            "hasta": 19,
+            "localizador": "se resuelven desde la sesión",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          },
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 56,
+            "hasta": 56,
+            "localizador": "cookie",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-session"
+          }
+        ]
+      },
+      {
+        "id": "api-profile-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar perfil propio con una cuenta QA",
+        "afirmacion": "El acceso protegido exige identidad y membresía vigentes. Una cuenta QA puede leer su propio perfil autorizado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-profile"
+          }
+        ]
+      },
+      {
+        "id": "api-projects-flujo",
+        "tipo": "interfaz",
+        "titulo": "Listar, abrir y guardar proyectos propios de QA",
+        "afirmacion": "El listado devuelve metadatos paginados. Solo el propietario puede abrir el documento completo. Una creación o edición requiere datos QA descartables y un mecanismo de limpieza reversible.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/project-persistence.md",
+            "desde": 13,
+            "hasta": 13,
+            "localizador": "items",
+            "blob": "ba79b1584bf40b92d3e221972d2de31008d74cb6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-projects"
+          }
+        ]
+      },
+      {
+        "id": "api-revisions-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar y generar revisiones de un proyecto QA",
+        "afirmacion": "El historial paginado distingue revisión, tiempo y documento de snapshot autorizado. El autosave preserva versiones y la recuperación de conflictos.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/project-persistence.md",
+            "desde": 17,
+            "hasta": 17,
+            "localizador": "Metadatos de snapshots",
+            "blob": "ba79b1584bf40b92d3e221972d2de31008d74cb6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-revisions"
+          }
+        ]
+      },
+      {
+        "id": "api-models-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar modelos habilitados de IA",
+        "afirmacion": "El catálogo autorizado entrega perfiles tipados con alias público y campos acotados.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/durable-ai-planning.md",
+            "desde": 64,
+            "hasta": 64,
+            "localizador": "GET /api/v1/ai/models",
+            "blob": "69b68ec8f52357ac74fce97d2f7eb39850eaf333"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-models"
+          }
+        ]
+      },
+      {
+        "id": "api-admin-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar administración autorizada sobre una organización sintética",
+        "afirmacion": "Los listados y cambios administrativos exigen rol y organización vigentes. La prueba sobre una cuenta existente hace solo lecturas autorizadas y cuenta con espacio QA cuando se ensayan altas o estados.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "identidad, membresía y rol",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-admin"
+          }
+        ]
+      },
+      {
+        "id": "api-assets-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar capacidades y estados de assets y, si se dispone de fixture aislada, probar ingreso",
+        "afirmacion": "La API reserva y autoriza la carga privada, publica su estado y conserva checksums. El archivo de QA se mantiene bajo su proyecto propietario.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/asset-ingestion.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "sesiones durables",
+            "blob": "3fd334725377adf14c945ded9db39c4e0e3f45c6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-assets"
+          }
+        ]
+      },
+      {
+        "id": "api-templates-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar capacidades e importar un template HTML declarativo de QA",
+        "afirmacion": "El servidor publica estados tipados de validación y solo el proyecto autorizado puede recuperar las versiones compiladas.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 102,
+            "hasta": 102,
+            "localizador": "artifact tipado y versionado",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-templates"
+          }
+        ]
+      },
+      {
+        "id": "api-sources-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar catálogo y selección de fuentes de un proyecto QA",
+        "afirmacion": "El catálogo paginado incluye solo fuentes elegibles. La selección fija versión y extracción con revisión independiente.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/source-library-contract.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "Revisión independiente",
+            "blob": "bddadb67021c8e82ff43e0bd7b53d51141118e9f"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-sources"
+          }
+        ]
+      },
+      {
+        "id": "api-meetings-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar capacidades, listar y revisar reportes sintéticos de reuniones",
+        "afirmacion": "El flujo acepta una transcripción VTT o DOCX, muestra revisión previa y comienza análisis solo por decisión explícita.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 9,
+            "hasta": 9,
+            "localizador": "reportes existentes",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-meetings"
+          }
+        ]
+      },
+      {
+        "id": "api-mfa-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar estado MFA administrativo de una cuenta QA",
+        "afirmacion": "La capacidad MFA está supeditada al perfil. Con cuenta org_admin puede consultarse su estado. No habilitar MFA o regenerar códigos sobre cuentas existentes en esta corrida.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/admin-mfa.md",
+            "desde": 16,
+            "hasta": 16,
+            "localizador": "consultar el estado",
+            "blob": "7c06161c6d80814f0c651d8ef22d275e0815b5f9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-mfa"
+          }
+        ]
+      },
+      {
+        "id": "api-pdf-flujo",
+        "tipo": "interfaz",
+        "titulo": "Consultar y descargar exportación PDF de un proyecto sintético",
+        "afirmacion": "La exportación PDF, cuando la capacidad está habilitada, toma un snapshot autorizado, sigue el estado del worker y entrega descarga privada.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/production-roadmap.md",
+            "desde": 169,
+            "hasta": 169,
+            "localizador": "descarga privada para PDF",
+            "blob": "852a09d99dca17509e7397bf348b55767546be7e"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-pdf"
+          }
+        ]
+      },
+      {
+        "id": "api-recovery-flujo",
+        "tipo": "interfaz",
+        "titulo": "Verificar contrato de recuperación de contraseña para una cuenta sintética",
+        "afirmacion": "La solicitud local válida entrega 202 y la confirmación actúa solo sobre la cuenta sintética creada para esta prueba. El correo se prueba únicamente con Mailpit autorizado y un fixture aislado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/password-recovery.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "respuesta vacía",
+            "blob": "97f002cb447d4cdfffae51d7085fe779eeea2418"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "docs/api-recovery"
+          }
+        ]
+      },
+      {
+        "id": "api-project-detail",
+        "tipo": "interfaz",
+        "titulo": "El detalle de un proyecto exige una sesión",
+        "afirmacion": "Respuesta HTTP 401. Campo error.code verifica el resultado acordado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "backend/session-cookie-csrf"
+          }
+        ]
+      },
+      {
+        "id": "api-datasets",
+        "tipo": "interfaz",
+        "titulo": "La lista de fuentes de datos de un proyecto exige una sesión",
+        "afirmacion": "Respuesta HTTP 401. Campo error.code verifica el resultado acordado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "backend/session-cookie-csrf"
+          }
+        ]
+      },
+      {
+        "id": "api-meeting-reports",
+        "tipo": "interfaz",
+        "titulo": "La lista de reportes de reuniones exige una sesión",
+        "afirmacion": "Respuesta HTTP 401. Campo error.code verifica el resultado acordado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "backend/session-cookie-csrf"
+          }
+        ]
+      }
+    ],
+    "pendientes": []
+  },
+  "raiz": {
+    "modulo": "raiz",
+    "hechos": [],
+    "pendientes": [
+      "Falta revisar este módulo y vincular sus reglas con evidencia."
+    ]
+  },
+  "scripts": {
+    "modulo": "scripts",
+    "hechos": [],
+    "pendientes": [
+      "Falta revisar este módulo y vincular sus reglas con evidencia."
+    ]
+  },
+  "web": {
+    "modulo": "web",
+    "hechos": [
+      {
+        "id": "ui-swagger",
+        "tipo": "flujo",
+        "titulo": "Abrir la consola Swagger de desarrollo",
+        "afirmacion": "Swagger muestra la documentación y las operaciones del perfil de la API. Este caso acredita la consola de la API; la interfaz de negocio se verifica por separado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 89,
+            "hasta": 89,
+            "localizador": "OpenAPI sólo en desarrollo/test",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          },
+          {
+            "archivo": "docs/PappU/backend-foundation.md",
+            "desde": 85,
+            "hasta": 89,
+            "localizador": "OpenAPI sólo en desarrollo/test",
+            "blob": "d884aeacfabc91aa8645109437c439a24e667788"
+          }
+        ]
+      },
+      {
+        "id": "ui-login",
+        "tipo": "flujo",
+        "titulo": "Abrir el formulario de acceso e iniciar sesión QA si está autorizada",
+        "afirmacion": "Una sesión nueva llega al acceso. Cuando se dispone de una cuenta QA, el formulario ingresa al workspace y una acción de cerrar sesión vuelve al acceso.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 94,
+            "hasta": 94,
+            "localizador": "Login claro",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ]
+      },
+      {
+        "id": "ui-recovery",
+        "tipo": "flujo",
+        "titulo": "Abrir la pantalla de recuperación desde el login",
+        "afirmacion": "La opción de recuperación conduce a su formulario y presenta el campo de correo. El envío y cambio de contraseña quedan en UI-RECOVERY-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/password-recovery.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "Olvidaste tu contraseña",
+            "blob": "97f002cb447d4cdfffae51d7085fe779eeea2418"
+          }
+        ]
+      },
+      {
+        "id": "ui-profile",
+        "tipo": "flujo",
+        "titulo": "Abrir el perfil y consultar la identidad propia",
+        "afirmacion": "La interfaz de perfil distingue los datos de la cuenta del tema del documento. Cambios de perfil o contraseña requieren una cuenta descartable.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 21,
+            "hasta": 21,
+            "localizador": "Perfil y Brand Kit",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          },
+          {
+            "archivo": "docs/PappU/identity-access.md",
+            "desde": 62,
+            "hasta": 62,
+            "localizador": "Cada lectura o escritura protegida",
+            "blob": "15247f641043a93ce1b2ef84332b4803ad9b2c0a"
+          }
+        ]
+      },
+      {
+        "id": "ui-workspace",
+        "tipo": "flujo",
+        "titulo": "Navegar Dashboard, listado, búsqueda y acceso a nueva presentación",
+        "afirmacion": "El workspace expone la navegación de proyectos propios, búsqueda y acceso a creación. Con persistencia habilitada muestra la vista del propietario autenticado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 13,
+            "hasta": 13,
+            "localizador": "Buscar, abrir proyecto",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          },
+          {
+            "archivo": "docs/PappU/project-persistence.md",
+            "desde": 13,
+            "hasta": 13,
+            "localizador": "next_cursor",
+            "blob": "ba79b1584bf40b92d3e221972d2de31008d74cb6"
+          }
+        ]
+      },
+      {
+        "id": "ui-ideation",
+        "tipo": "flujo",
+        "titulo": "Abrir la pantalla de nueva presentación",
+        "afirmacion": "Desde el workspace se puede abrir la pantalla de ideación con campos iniciales editables. La inferencia y aplicación quedan en UI-IDEATION-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/durable-ai-planning.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "confirmación explícita",
+            "blob": "69b68ec8f52357ac74fce97d2f7eb39850eaf333"
+          },
+          {
+            "archivo": "web/src/app/features/ideation/ideation.component.html",
+            "desde": 313,
+            "hasta": 313,
+            "localizador": "data-testid=\"ideation-prompt\"",
+            "blob": "c03b8a0714e531a9f4565aa8774d39bd4c26a490"
+          }
+        ]
+      },
+      {
+        "id": "ui-editor",
+        "tipo": "flujo",
+        "titulo": "Editar una presentación sintética y recuperar cambios",
+        "afirmacion": "Agregar y modificar elementos, navegar slides, deshacer/rehacer, editar gráficos o fondos y conservar la slide activa. Guardar y reabrir únicamente en un fixture autorizado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 18,
+            "hasta": 18,
+            "localizador": "activeSlideId",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          },
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 28,
+            "hasta": 28,
+            "localizador": "Preview, apply, undo",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          }
+        ]
+      },
+      {
+        "id": "ui-theme",
+        "tipo": "flujo",
+        "titulo": "Alternar modo claro y oscuro del navegador",
+        "afirmacion": "El switch compartido cambia el tema de la interfaz y mantiene la preferencia local sin cambiar el documento.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 5,
+            "hasta": 5,
+            "localizador": "switch compartido",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          }
+        ]
+      },
+      {
+        "id": "ui-presenter",
+        "tipo": "flujo",
+        "titulo": "Presentar un documento sintético y navegar por teclado",
+        "afirmacion": "El presentador mantiene el mismo documento, permite navegar por teclado y no ofrece controles de edición.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 18,
+            "hasta": 18,
+            "localizador": "Navegar por teclado",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          }
+        ]
+      },
+      {
+        "id": "ui-export",
+        "tipo": "flujo",
+        "titulo": "Descargar una presentación sintética en HTML y verificar apertura offline",
+        "afirmacion": "La descarga se inicia mediante acción explícita y conserva contenido y navegación. Verificar PDF aparte si el perfil lo habilita.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 19,
+            "hasta": 19,
+            "localizador": "descargar HTML autónomo",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          },
+          {
+            "archivo": "web/src/app/features/editor/editor.component.html",
+            "desde": 85,
+            "hasta": 85,
+            "localizador": "data-testid=\"export-html\"",
+            "blob": "79633a5d3ec21d7c1b2ef5f66487ee0ac9d0cce6"
+          }
+        ]
+      },
+      {
+        "id": "ui-assets",
+        "tipo": "flujo",
+        "titulo": "Abrir el panel de recursos en un proyecto de QA",
+        "afirmacion": "El editor muestra el panel de ingreso de recursos para el proyecto autorizado. La carga y promoción del archivo quedan en UI-ASSETS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/asset-ingestion.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "informa progreso",
+            "blob": "3fd334725377adf14c945ded9db39c4e0e3f45c6"
+          }
+        ]
+      },
+      {
+        "id": "ui-templates",
+        "tipo": "flujo",
+        "titulo": "Abrir el catálogo de templates en un proyecto de QA",
+        "afirmacion": "El editor muestra el catálogo disponible para el proyecto autorizado. Importar, compilar y aplicar se verifican en UI-TEMPLATES-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 104,
+            "hasta": 104,
+            "localizador": "vista previa pendiente",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          }
+        ]
+      },
+      {
+        "id": "ui-sources",
+        "tipo": "flujo",
+        "titulo": "Abrir el panel de fuentes en un proyecto de QA",
+        "afirmacion": "El editor muestra la biblioteca o el estado de la capacidad para el proyecto autorizado. La selección y extracción quedan en UI-SOURCES-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/source-library-browser-qa.md",
+            "desde": 35,
+            "hasta": 35,
+            "localizador": "biblioteca",
+            "blob": "6c53e228f702d47628ac4b5a495950f2052eb4c8"
+          },
+          {
+            "archivo": "web/src/app/features/editor/project-sources.component.html",
+            "desde": 1,
+            "hasta": 1,
+            "localizador": "data-testid=\"source-library\"",
+            "blob": "bb9f5644c1738f3c3b3fb9c7bed112ed4dd23bec"
+          }
+        ]
+      },
+      {
+        "id": "ui-meetings",
+        "tipo": "flujo",
+        "titulo": "Abrir el formulario de creación de reportes desde el workspace",
+        "afirmacion": "La acción Reporte de reuniones muestra la pantalla específica y el control de archivo. En el perfil habilitado se anuncian los formatos admitidos.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 29,
+            "hasta": 29,
+            "localizador": "Reporte de reuniones",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          },
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 30,
+            "hasta": 40,
+            "localizador": "revisión previa",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          }
+        ]
+      },
+      {
+        "id": "ui-admin-users",
+        "tipo": "flujo",
+        "titulo": "Abrir la vista de administración del personal de la organización sintética",
+        "afirmacion": "La cuenta administrativa de QA abre la consola y puede consultar usuarios de la organización sintética. Cambios de cuentas quedan en UI-ADMIN-USERS-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/admin-mfa.md",
+            "desde": 41,
+            "hasta": 41,
+            "localizador": "admin/users",
+            "blob": "7c06161c6d80814f0c651d8ef22d275e0815b5f9"
+          }
+        ]
+      },
+      {
+        "id": "ui-admin-mfa",
+        "tipo": "flujo",
+        "titulo": "Consultar el formulario y estado de MFA administrativo",
+        "afirmacion": "Una cuenta administrativa QA puede comprobar el estado y el portal de MFA habilitado sin enrolar, rotar o revelar secretos de cuentas existentes.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/admin-mfa.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "org_admin",
+            "blob": "7c06161c6d80814f0c651d8ef22d275e0815b5f9"
+          }
+        ]
+      },
+      {
+        "id": "ui-branding",
+        "tipo": "flujo",
+        "titulo": "Abrir el panel de identidad visual con el actor QA",
+        "afirmacion": "El panel administrativo muestra el formulario y la vista previa. Guardar o restaurar la marca requiere UI-BRANDING-FLUJO.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 16,
+            "hasta": 16,
+            "localizador": "aplicación sólo al guardar",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          }
+        ]
+      },
+      {
+        "id": "ui-visual-directions",
+        "tipo": "flujo",
+        "titulo": "Abrir el catálogo de direcciones visuales y revisar un borrador local QA",
+        "afirmacion": "El catálogo permite previsualizar borradores y solo ofrece direcciones publicadas como opciones de generación. Se conserva una revisión independiente.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/visual-directions.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "sólo ofrecen direcciones publicadas",
+            "blob": "3a1a35e2f78bfbcc4df8463b9086d97410ed9539"
+          }
+        ]
+      },
+      {
+        "id": "ui-recovery-flujo",
+        "tipo": "flujo",
+        "titulo": "Navegar del login al formulario de recuperación",
+        "afirmacion": "El enlace de recuperación abre el formulario. Solo se solicita correo y se prueba confirmación si existen cuenta sintética y Mailpit autorizado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/password-recovery.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "Olvidaste tu contraseña",
+            "blob": "97f002cb447d4cdfffae51d7085fe779eeea2418"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-recovery"
+          }
+        ]
+      },
+      {
+        "id": "ui-ideation-flujo",
+        "tipo": "flujo",
+        "titulo": "Preparar, revisar y confirmar un brief sin archivos",
+        "afirmacion": "La idea produce un brief revisable, permite seleccionar tema o modelo y no genera ni aplica una presentación sin acción explícita.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/durable-ai-planning.md",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "confirmación explícita",
+            "blob": "69b68ec8f52357ac74fce97d2f7eb39850eaf333"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-ideation"
+          }
+        ]
+      },
+      {
+        "id": "ui-assets-flujo",
+        "tipo": "flujo",
+        "titulo": "Añadir un asset sintético a un proyecto QA",
+        "afirmacion": "La interfaz muestra progreso y estado de validación hasta estar listo. La carga se acota al fixture aprobado.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/asset-ingestion.md",
+            "desde": 12,
+            "hasta": 12,
+            "localizador": "informa progreso",
+            "blob": "3fd334725377adf14c945ded9db39c4e0e3f45c6"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-assets"
+          }
+        ]
+      },
+      {
+        "id": "ui-sources-flujo",
+        "tipo": "flujo",
+        "titulo": "Consultar, previsualizar y seleccionar una fuente sintética",
+        "afirmacion": "La biblioteca muestra preview y selección persistente por revisión cuando la capacidad y el fixture están habilitados.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/source-library-browser-qa.md",
+            "desde": 35,
+            "hasta": 35,
+            "localizador": "biblioteca",
+            "blob": "6c53e228f702d47628ac4b5a495950f2052eb4c8"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-sources"
+          }
+        ]
+      },
+      {
+        "id": "ui-templates-flujo",
+        "tipo": "flujo",
+        "titulo": "Importar, previsualizar y decidir un template sintético",
+        "afirmacion": "La vista previa permite aplicar o descartar el cambio. Descartar preserva la presentación y publicar exige acción explícita.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/rich-editor-templates.md",
+            "desde": 104,
+            "hasta": 104,
+            "localizador": "vista previa pendiente",
+            "blob": "05fda47a40cce98b5a1705c3875a1b6726f251b9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-templates"
+          }
+        ]
+      },
+      {
+        "id": "ui-meetings-flujo",
+        "tipo": "flujo",
+        "titulo": "Abrir la creación de reportes y revisar transcripción sintética si se dispone de proyecto QA",
+        "afirmacion": "El Dashboard enlaza la pantalla específica de reportes. Con fixture autorizada, el editor presenta participantes, rango temporal y revisión previa antes de generar o exportar.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 29,
+            "hasta": 29,
+            "localizador": "Reporte de reuniones",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          },
+          {
+            "archivo": "docs/PappU/meeting-reports.md",
+            "desde": 30,
+            "hasta": 40,
+            "localizador": "revisión previa",
+            "blob": "50bc910490be8297f476e2c1da7ca9eaf32a88be"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-meetings"
+          }
+        ]
+      },
+      {
+        "id": "ui-admin-users-flujo",
+        "tipo": "flujo",
+        "titulo": "Crear y administrar el estado de una cuenta sintética desde la consola",
+        "afirmacion": "El administrador de la organización sintética puede realizar el ciclo de alta, lectura y cambios de estado de una cuenta descartable. Se verifica la vigencia de permisos y se elimina o revierte únicamente el fixture QA.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/admin-mfa.md",
+            "desde": 41,
+            "hasta": 41,
+            "localizador": "admin/users",
+            "blob": "7c06161c6d80814f0c651d8ef22d275e0815b5f9"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-admin-users"
+          }
+        ]
+      },
+      {
+        "id": "ui-branding-flujo",
+        "tipo": "flujo",
+        "titulo": "Abrir identidad visual y revisar sin publicar",
+        "afirmacion": "El panel permite revisar nombre y variantes antes de guardar. La prueba de configuración compartida exige una instancia aislada.",
+        "evidencia": [
+          {
+            "archivo": "docs/PappU/poc-spec.md",
+            "desde": 16,
+            "hasta": 16,
+            "localizador": "aplicación sólo al guardar",
+            "blob": "c4efad34eb04812d14bceff5193aa8c9e0e6b86f"
+          }
+        ],
+        "relaciones": [
+          {
+            "tipo": "relacionado con",
+            "destino": "web/ui-branding"
+          }
+        ]
+      }
+    ],
+    "pendientes": []
+  }
+}

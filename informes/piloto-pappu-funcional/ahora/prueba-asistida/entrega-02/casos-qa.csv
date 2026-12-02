@@ -1,0 +1,6 @@
+﻿ID,Work Item Type,Title,Area Path,Assigned To,State,Type of Test Case,Type of Component,Type,Test Step,Step Action,Step Expected
+,Test Case,Exportar explícitamente el estado visible a HTML,POC Testing,,Pending Revision,Positive,Interfaz Gráfica,Functional,1,"Precondiciones:
+- La cuenta sintética es propietaria de una única presentación llamada PappU Piloto Export HTML.
+- Esa presentación contiene dos diapositivas con los textos PAPPU-PILOTO-HTML-UNO y PAPPU-PILOTO-HTML-DOS.",
+,Test Case,Exportar explícitamente el estado visible a HTML,POC Testing,,Pending Revision,Positive,Interfaz Gráfica,Functional,2,Abrir la presentación de prueba desde el listado.,El editor muestra la presentación de prueba.
+,Test Case,Exportar explícitamente el estado visible a HTML,POC Testing,,Pending Revision,Positive,Interfaz Gráfica,Functional,3,Seleccionar Exportar HTML y examinar el archivo descargado.,El navegador descarga un archivo HTML con los dos marcadores de la versión visible.

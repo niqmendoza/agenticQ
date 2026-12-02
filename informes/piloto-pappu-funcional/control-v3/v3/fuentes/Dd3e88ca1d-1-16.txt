@@ -1,0 +1,16 @@
+---
+type: "Flujo QC"
+title: "Guardar y reabrir una presentación"
+description: "Relacionar la edición con un guardado confirmado."
+status: "draft"
+qa_flujo: "guardar-reabrir"
+qa_revision: "borrador"
+sources:
+  - {"id": "resultado-observable:contrato", "resource": "Git d6e4b02ee8235702a91c7a6ce17a5324719eb01d · docs/PappU/project-persistence.md L63-L69", "title": "contrato"}
+---
+
+**Flujo** · guardar-reabrir · borrador
+
+Relacionar la edición con un guardado confirmado.
+* [producto/guardar-reabrir](../temas/edicion/concepto-guardar-reabrir.md) - Concepto del flujo.
+

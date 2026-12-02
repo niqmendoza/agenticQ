@@ -58,9 +58,10 @@ class CrearSegundoCerebro(unittest.TestCase):
         self.git("-c", "user.email=qa@example.test", "-c", "user.name=QA", "commit", "-qm", name)
         return self.git("rev-parse", "HEAD")
 
-    def cli(self, script, *args, code=0):
+    def cli(self, script, *args, code=0, aislado=False):
         result = subprocess.run(
-            [sys.executable, str(script), *map(str, args)], cwd=self.root, capture_output=True, text=True,
+            [sys.executable, *(["-S"] if aislado else []), str(script), *map(str, args)],
+            cwd=self.root, capture_output=True, text=True,
         )
         self.assertEqual(result.returncode, code, result.stdout + result.stderr)
         return result
@@ -315,6 +316,132 @@ class CrearSegundoCerebro(unittest.TestCase):
         self.assertEqual({x["causa"] for x in json.loads(logs.read_text())["incidencias"]},
                          {"pertenencia_incorrecta", "concepto_ausente_en_moc"})
         self.hacer("publicar", "borrador", "--mapa", self.stage / "salidas/mapa-invalido-tematico", code=2)
+
+    def test_historia_funcional_desde_fuentes_hasta_csv_e_impacto(self):
+        self.demo_en_git()
+        muestras = self.stage / "ejemplos"
+        mapa = self.hacer("mapear", "inventario-funcional", "--repo", muestras / "repositorio-demo",
+                          "--app", "Chat de trámites")
+        historias = muestras / "historias.demo.json"
+        fuentes = muestras / "fuentes-funcionales.demo.json"
+        varios = self.hacer("recuperar_funcional", "varios-rangos", "--fuentes", fuentes,
+                            "--rango", "historia-demo", 3, 3, "--rango", "observacion-demo", 3, 3,
+                            "--rango", "historia-demo", 3, 3)
+        self.assertEqual(len(json.loads((varios / "contexto-funcional.json").read_text())["fragmentos"]), 2)
+        etapa02 = self.v10 / "02-casos"
+        diseno = json.loads((etapa02 / "ejemplos/diseno.demo.json").read_text())
+        caso = diseno["casos"][0]
+        vinculos = self.root / "vinculos.json"
+        vinculos.write_text(json.dumps([{
+            "id": "browser-demo", "historia": "consulta-tramite", "criterio": "mostrar-estado-y-referencia",
+            "controles": diseno["perfil"].pop("browser_controls"),
+            "fixture": {"id": "tramite-demo", "precondiciones": ["El trámite sintético QA-17 está cargado."]},
+            "ejecucion": {campo: caso.pop(campo) for campo in ("browser_steps", "browser_path", "criteria")},
+            "evidencia": [{"archivo": "api/contrato.md", "desde": 3, "hasta": 3, "localizador": "devuelve HTTP 200"}],
+        }]))
+        caso.pop("browser_flow")
+        argumentos = ["--mapa", mapa, "--taxonomia", muestras / "taxonomia.demo.json",
+                      "--revision", muestras / "ficha.demo.json", "--fuentes-funcionales", fuentes,
+                      "--vinculos", vinculos]
+        cerebro = self.hacer("publicar", "funcional", *argumentos, "--historias", historias, code=3)
+        self.assertIn("funcional/index.md", (cerebro / "corpus/index.md").read_text())
+        recuperacion = self.hacer(
+            "recuperar_funcional", "por-alias", "--cerebro", cerebro, "--historia", "Seguimiento de TRAMITE",
+            "--criterio", "mostrar-estado-y-referencia", "--con-fuentes",
+        )
+        contexto = json.loads((recuperacion / "contexto-funcional.json").read_text())
+        self.assertEqual(contexto["id"], "consulta-tramite")
+        self.assertEqual(len(contexto["fragmentos"]), 2)
+        self.assertIn("sin referencia visible", " ".join(f["texto"] for f in contexto["fragmentos"].values()))
+        self.assertIn("REG-17", contexto["criterios"]["mostrar-estado-y-referencia"]["entonces"])
+        self.hacer("recuperar_funcional", "presupuesto-bajo", "--cerebro", cerebro, "--historia",
+                   "consulta-tramite", "--con-fuentes", "--max-chars", 800, code=2)
+        diagnostico = self.hacer(
+            "diagnosticar", "diagnostico-funcional", "--cerebro", cerebro, "--actividad", "por-alias",
+        )
+        report = json.loads((diagnostico / "diagnostico.json").read_text())
+        self.assertEqual(report["funcional"]["pendientes"], 1)
+        self.assertEqual(report["navegacion"]["fragmentos_publicados"], 2)
+        self.assertEqual(report["okf"]["enlaces_sin_resolver"], 0)
+
+        etapa01 = self.v10 / "01-analisis"
+        encargo = json.loads((etapa01 / "ejemplos/encargo.demo.json").read_text())
+        encargo["recorridos"][0].update(
+            historia_funcional="Estado de solicitud", consulta="Términos ajenos a propósito",
+        )
+        pedido = self.root / "encargo-funcional.json"
+        pedido.write_text(json.dumps(encargo))
+        self.cli(etapa01 / "scripts/analizar.py", "procesar", "--id", "funcional", "--cerebro", cerebro,
+                 "--encargo", pedido, "--cerrar-funcional", "--conservar-indice", code=3)
+        analisis = etapa01 / "salidas/funcional"
+        reglas = json.loads((analisis / "reglas.json").read_text())
+        self.assertEqual(reglas["CONS-01"]["estado"], "documentada")
+        self.assertEqual(len(reglas["CONS-01"]["citas"]), 1)
+        self.assertEqual(reglas["CONS-01"]["funcional"]["criterios"]["tramite-desconocido"]["estado"], "propuesto")
+        origen = json.loads((analisis / "analisis.json").read_text())
+        vinculos_recuperados = json.loads((analisis / "vinculos-ejecucion.json").read_text())
+        self.assertEqual(set(vinculos_recuperados), {"browser-demo"})
+        self.assertEqual(origen["consultas"], [])
+        self.assertEqual(len(origen["extractos"]), 2)
+        self.assertEqual({e["original"] for e in origen["extractos"]}, {"funcional/consulta-tramite.md"})
+        self.assertTrue(any((etapa01 / "logs/funcional").glob("*/navegacion/indice.sqlite")))
+        amplio = {**encargo, "recorridos": [
+            {**encargo["recorridos"][0], "id": f"CONS-{i:02d}", "consulta": f"Consulta independiente {i}",
+             "criterios_funcionales": ["mostrar-estado-y-referencia"]}
+            for i in range(1, 25)
+        ]}
+        amplio.pop("recorridos_priorizados")
+        pedido_amplio = self.root / "encargo-amplio.json"
+        pedido_amplio.write_text(json.dumps(amplio))
+        self.cli(etapa01 / "scripts/analizar.py", "procesar", "--id", "funcional-amplio", "--cerebro", cerebro,
+                 "--encargo", pedido_amplio, "--cerrar-funcional")
+        lote = json.loads((etapa01 / "salidas/funcional-amplio/analisis.json").read_text())
+        self.assertEqual(len(lote["funcional"]["recorridos"]), 24)
+        self.assertEqual(len(lote["funcional"]["criterios"]), 1)
+        self.assertEqual(len(lote["extractos"]), 1)
+
+        caso.pop("sources")
+        caso["vinculo_funcional"] = "browser-demo"
+        caso["criterios_funcionales"] = ["tramite-desconocido"]
+        diseno_path = self.root / "diseno-funcional.json"
+        diseno_path.write_text(json.dumps(diseno))
+        self.cli(etapa02 / "scripts/preparar.py", "procesar", "--id", "criterio-invalido",
+                 "--analisis", analisis, "--diseno", diseno_path, code=2)
+        caso["criterios_funcionales"] = ["mostrar-estado-y-referencia"]
+        diseno_path.write_text(json.dumps(diseno))
+        self.cli(etapa02 / "scripts/preparar.py", "procesar", "--id", "funcional",
+                 "--analisis", analisis, "--diseno", diseno_path, code=3)
+        entrega = etapa02 / "salidas/funcional"
+        trazabilidad = json.loads((entrega / "trazabilidad-funcional.json").read_text())
+        key = "consulta-tramite/mostrar-estado-y-referencia"
+        self.assertEqual(list(trazabilidad["casos"]["CHAT-UI"]), [key])
+        self.assertEqual(trazabilidad["vinculos"]["CHAT-UI"]["sha256"], vinculos_recuperados["browser-demo"]["sha256"])
+        self.assertTrue((entrega / "vinculos-ejecucion.json").is_file())
+        self.assertEqual(trazabilidad["referencias_csv"]["CHAT-UI"]["Title"], caso["title"])
+        self.assertEqual(trazabilidad["criterios"]["CONS-01/tramite-desconocido"]["casos"], [])
+        self.assertTrue((entrega / "casos-qa.csv").is_file())
+        etapa03 = self.v10 / "03-ejecuciones"
+        self.cli(etapa03 / "scripts/ejecutar.py", "procesar", "--id", "funcional",
+                 "--casos", entrega, code=3, aislado=True)
+        dictamen = json.loads((etapa03 / "salidas/funcional/dictamen.json").read_text())
+        self.assertEqual(dictamen["cobertura_funcional"]["CONS-01/tramite-desconocido"]["resultado_qa"], "pendiente")
+
+        texto = json.loads(historias.read_text())
+        texto[0]["criterios"][0]["entonces"] += " La referencia acompaña al estado."
+        historias_editadas = self.root / "historias-editadas.json"
+        historias_editadas.write_text(json.dumps(texto))
+        actualizado = self.hacer(
+            "publicar", "actualizado", *argumentos, "--historias", historias_editadas,
+            "--anterior", cerebro, "--casos-previos", entrega, code=3,
+        )
+        cambios = json.loads((actualizado / "cambios-funcionales.json").read_text())
+        self.assertEqual(cambios["cambios"], [key])
+        self.assertEqual(cambios["casos_a_revisar"], {"CHAT-UI": [key]})
+        self.assertEqual(cambios["vinculos_a_revisar"], {"CHAT-UI": "browser-demo"})
+        texto[0]["criterios"][0]["referencias"] = texto[0]["criterios"][0]["observacion"]["referencias"]
+        historias_editadas.write_text(json.dumps(texto))
+        self.hacer("publicar", "observacion-como-regla", *argumentos,
+                   "--historias", historias_editadas, code=2)
 
     def test_v3_recupera_escenarios_y_bloquea_revision_con_fuente_modificada(self):
         self.demo_en_git()

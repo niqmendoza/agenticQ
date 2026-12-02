@@ -1,0 +1,156 @@
+{
+  "repositorio_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "harness": "ZIP V10 del espacio de trabajo, copia aislada",
+  "modo": "Control pareado OKF por módulos y capa funcional añadida; referencia histórica prepublicación temática V3",
+  "entregables": {
+    "cerebro": "cerebro",
+    "fuentes": "insumos",
+    "medicion": "medicion"
+  },
+  "publicacion": {
+    "codigo": 3,
+    "historias": 3,
+    "criterios": {
+      "propuesto": 6,
+      "aprobado": 1,
+      "pendiente": 1
+    },
+    "total_pendientes": 15,
+    "autorizacion": "Q-027 y Q-022 registran decisión explícita de usuario sobre HTML portable, exportación bajo solicitud y snapshot. No se extrajo aprobación humana aplicable a otros criterios.",
+    "significado_codigo": "Código 3 documenta pendientes y conserva recibo; no es un fallo técnico."
+  },
+  "analisis_primera_pasada": {
+    "codigo": 3,
+    "criterios_solicitados": 8,
+    "criterios_con_contexto": 8,
+    "criterios_aprobados": 1,
+    "criterios_pendientes": [
+      "guardar-reabrir/reabrir-guardado",
+      "guardar-reabrir/guardar-interrumpido",
+      "exportar-presentacion/html-offline",
+      "exportar-presentacion/pdf-habilitacion",
+      "consultar-biblioteca-fuentes/biblioteca-capacidad-activa",
+      "consultar-biblioteca-fuentes/catalogo-versiones-elegibles",
+      "consultar-biblioteca-fuentes/preview-textual"
+    ],
+    "caracteres_contexto_funcional": 12640,
+    "caracteres_extractos": 5295,
+    "presupuesto_caracteres": 16000,
+    "recorridos_funcionales": 3
+  },
+  "consulta_por_alias": {
+    "pappu-vista-1": {
+      "codigo": 0,
+      "caracteres_contexto": 2951,
+      "presupuesto_caracteres": 5000,
+      "error": null
+    },
+    "pappu-vista-2": {
+      "codigo": 0,
+      "caracteres_contexto": 4242,
+      "presupuesto_caracteres": 5000,
+      "error": null
+    },
+    "pappu-vista-3": {
+      "codigo": 0,
+      "caracteres_contexto": 3751,
+      "presupuesto_caracteres": 5000,
+      "error": null
+    },
+    "pappu-contexto-1": {
+      "codigo": 0,
+      "caracteres_contexto": 5154,
+      "presupuesto_caracteres": 8000,
+      "error": null
+    },
+    "pappu-contexto-2": {
+      "codigo": 2,
+      "caracteres_contexto": null,
+      "presupuesto_caracteres": null,
+      "error": "El contexto supera el presupuesto. Seleccioná menos criterios o un rango más breve."
+    },
+    "pappu-contexto-2-cita": {
+      "codigo": 0,
+      "caracteres_contexto": 4295,
+      "presupuesto_caracteres": 8000,
+      "error": null
+    },
+    "pappu-contexto-3": {
+      "codigo": 0,
+      "caracteres_contexto": 6768,
+      "presupuesto_caracteres": 8000,
+      "error": null
+    }
+  },
+  "igualdad_corpus": {
+    "historico_vs_control_compilado": {
+      "coincidentes": 95,
+      "identicos": 95,
+      "modificados": [],
+      "agregados": [],
+      "eliminados": []
+    },
+    "control_compilado_vs_nuevo": {
+      "coincidentes": 95,
+      "identicos": 94,
+      "modificados": [
+        "corpus/index.md"
+      ],
+      "agregados": [
+        "corpus/funcional/consultar-biblioteca-fuentes.md",
+        "corpus/funcional/exportar-presentacion.md",
+        "corpus/funcional/guardar-reabrir.md",
+        "corpus/funcional/index.md"
+      ],
+      "eliminados": []
+    },
+    "historico_vs_nuevo": {
+      "coincidentes": 95,
+      "identicos": 94,
+      "modificados": [
+        "corpus/index.md"
+      ],
+      "agregados": [
+        "corpus/funcional/consultar-biblioteca-fuentes.md",
+        "corpus/funcional/exportar-presentacion.md",
+        "corpus/funcional/guardar-reabrir.md",
+        "corpus/funcional/index.md"
+      ],
+      "eliminados": []
+    },
+    "republicacion_nuevo": {
+      "coincidentes": 104,
+      "identicos": 104,
+      "modificados": [],
+      "agregados": [],
+      "eliminados": []
+    },
+    "fichas_tecnicas_byte_a_byte": true
+  },
+  "diagnostico": {
+    "control": {
+      "documentos_okf": 86,
+      "conceptos_de_qa": 78,
+      "incidencias": [],
+      "enlaces_resueltos": 225,
+      "enlaces_sin_resolver": 0,
+      "caracteres_markdown": 81628
+    },
+    "nuevo": {
+      "documentos_okf": 89,
+      "conceptos_de_qa": 78,
+      "incidencias": [],
+      "enlaces_resueltos": 229,
+      "enlaces_sin_resolver": 0,
+      "caracteres_markdown": 91571
+    }
+  },
+  "tokens_nativos": null,
+  "ejecucion_en_pappu": "no ejecutada por este brazo; observaciones de los documentos de producto son históricas",
+  "hallazgos": [
+    "8/8 criterios llegaron al primer paquete mediante aliases de negocio, sin ampliar rangos.",
+    "La decisión acordada sobre HTML portable es recuperable desde la historia, sin convertir un reporte técnico de validación en aprobación.",
+    "Adjuntar todas las fuentes de exportación excedió 8000 caracteres. La consulta puntual del criterio aprobado sí respetó el tope. Las tres vistas sin fragmentos sumaron 10944 caracteres.",
+    "El catálogo contiene una afirmación sobre paginación de contrato, que exige evidencia de la superficie para validarla como caso UI."
+  ]
+}

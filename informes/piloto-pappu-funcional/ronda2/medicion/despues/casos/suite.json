@@ -1,0 +1,9 @@
+{
+  "schema": "agentic-qc/suite-1",
+  "app": "PappU",
+  "cases": "casos.json",
+  "manifest": "pasos.json",
+  "profile": "perfil.json",
+  "requirements": "requisitos.json",
+  "corpus": "fuentes"
+}

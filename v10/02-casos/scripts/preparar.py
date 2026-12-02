@@ -12,13 +12,14 @@ from soporte import CitaInvalida, abrir, citar, exigir_citas, huella, principal,
 # isort: split
 
 from alcance import normalizar
-from exportar_azure import exportar
+from exportar_azure import ESTADOS, ESTADO_INICIAL, exportar
 from browser_steps import prepare_steps
 from browser_preflight import validar_caso_navegador
 from contracts import required_text, string_list, validate_case, validate_variants
 from release import inside, load_suite
 from runners import browser_operation, checks_for, profile_for_run
 from session import run_id
+from trazabilidad_funcional import criterios_del_caso, incorporar_vinculo, informe_funcional
 
 CANALES = {"frontend": {"playwright"}, "api": {"api", "http"}, "db": {"db"}}
 
@@ -31,6 +32,8 @@ def opciones(parser):
     parser.add_argument("--diseno", type=Path, required=True)
     parser.add_argument("--mockups", type=Path, action="append", default=[])
     parser.add_argument("--area-qa", help="Confirmar la ruta de área del CSV")
+    parser.add_argument("--assigned-to", help="Responsable del diseño de los casos del CSV")
+    parser.add_argument("--state", choices=ESTADOS, help="Estado inicial de los casos del CSV")
 
 
 MOTIVOS = {"regla", "fixture", "acceso", "capacidad", "limpieza", "runner", "prioridad", "otro"}
@@ -142,17 +145,35 @@ def operar(args, salida, logs, resumen):
     }
     casos_con_fuente_funcional = []
     omitidas = 0
+    ruta_vinculos = args.analisis / "vinculos-ejecucion.json"
+    disponibles = read_json(ruta_vinculos) if ruta_vinculos.is_file() else {}
+    usados = {}
+    for paso in manifiesto:
+        caso = por_id[paso["case"]]
+        vinculo = incorporar_vinculo(
+            caso, reglas[caso["requirement"]], paso, disponibles, diseno["perfil"],
+            analisis.get("cerebro_origen", {}).get("commit"),
+        )
+        if vinculo:
+            usados[vinculo["id"]] = vinculo
+    if usados:
+        write_json(salida / "vinculos-ejecucion.json", usados)
+        resumen["vinculos_reutilizados"] = len(usados)
     perfil = profile_for_run(diseno["perfil"])
     errores_citas = []
     citas_por_caso = {}
     for p in manifiesto:
         c = por_id[p["case"]]
-        fuentes_declaradas = c.get("sources")
+        regla = reglas[c["requirement"]]
+        criterios_funcionales = criterios_del_caso(c, regla)
+        fuentes_declaradas = c.get("sources", [] if criterios_funcionales else None)
+        if criterios_funcionales and isinstance(fuentes_declaradas, list):
+            fuentes_declaradas = [*fuentes_declaradas, *(c["fuente"] for c in criterios_funcionales.values())]
+            c["sources"] = fuentes_declaradas
         if not isinstance(fuentes_declaradas, list) or not fuentes_declaradas:
             errores_citas.append({"caso": c["id"], "recorrido": c["requirement"],
                                   **CitaInvalida("fuentes_ausentes", fuentes_declaradas).datos})
             continue
-        regla = reglas[c["requirement"]]
         citas = []
         for fuente in c["sources"]:
             origen = fuente.get("origen", "segundo_cerebro") if isinstance(fuente, dict) else "segundo_cerebro"
@@ -190,7 +211,10 @@ def operar(args, salida, logs, resumen):
             )
         regla = reglas[c["requirement"]]
         citas = citas_por_caso[c["id"]]
-        hay_funcional = any(f.get("origen") == "funcional" for f in citas)
+        hay_funcional = any(
+            extractos[f["path"]].get("origen") == "criterio_funcional" or f.get("origen") == "funcional"
+            for f in citas
+        )
         if hay_funcional:
             casos_con_fuente_funcional.append(c["id"])
         if regla["estado"] == "pendiente":
@@ -265,7 +289,22 @@ def operar(args, salida, logs, resumen):
                 chrome_visible=False,
             )
         )
-    filas_exportadas = exportar(casos, area, salida / "casos-qa.csv")
+    filas_exportadas = exportar(
+        casos, area, salida / "casos-qa.csv",
+        assigned_to=args.assigned_to if args.assigned_to is not None else diseno.get("assigned_to", ""),
+        state=args.state or diseno.get("state", ESTADO_INICIAL),
+    )
+    sin_cobertura_funcional = []
+    if any("funcional" in regla for regla in reglas.values()):
+        trazabilidad = informe_funcional(
+            analisis["cerebro_origen"]["app"], reglas, casos, estructura_pendientes,
+        )
+        write_json(salida / "trazabilidad-funcional.json", trazabilidad)
+        sin_cobertura_funcional = [
+            key for key, info in trazabilidad["criterios"].items() if not info["casos"]
+        ]
+        resumen.update(criterios_funcionales=len(trazabilidad["criterios"]),
+                       criterios_funcionales_sin_caso=sin_cobertura_funcional)
     resumen.update(
         analisis_sha256=huella(args.analisis / "entrega.json"),
         diseno_sha256=huella(args.diseno),
@@ -278,7 +317,7 @@ def operar(args, salida, logs, resumen):
         recorridos_pendientes=pendientes,
         casos_con_fuente_funcional=casos_con_fuente_funcional,
     )
-    return 3 if pendientes else 0
+    return 3 if pendientes or sin_cobertura_funcional else 0
 
 
 if __name__ == "__main__":

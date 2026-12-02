@@ -1,0 +1,108 @@
+{
+  "commit_producto": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "cerebro_entrega_sha256": "473d55d4d9bdd3a1a324dda0efa45a42e5f2ff60d4e384e55df5d917e508a10e",
+  "generacion_documentacion": {
+    "unica_fuente_producto": "../cerebro",
+    "lecturas": [
+      "corpus/funcional/guardar-reabrir.md",
+      "corpus/funcional/exportar-presentacion.md",
+      "corpus/funcional/consultar-biblioteca-fuentes.md",
+      "fuentes-funcionales.json (pasajes de persistencia, HTML, PDF y biblioteca ya publicados)",
+      "corpus/modulos/web/concepto-ui-export.md (solo para buscar requisitos de automatización)"
+    ],
+    "historias_generadas": 3,
+    "criterios": {
+      "aprobado_historico": 1,
+      "propuesto": 6,
+      "pendiente": 1
+    },
+    "documento": "documentacion-funcional.md",
+    "caracteres_documento": 6241
+  },
+  "generacion_casos": {
+    "fuente_resultados_esperados": "documentacion-funcional.md",
+    "casos_manuales": 8,
+    "respaldados": 1,
+    "candidatos": 6,
+    "bloqueados": 1,
+    "archivo": "casos.md",
+    "caracteres_documento": 6581
+  },
+  "recuperacion_01": {
+    "codigo": 3,
+    "extractos": 8,
+    "caracteres_extractos": 5295,
+    "presupuesto_caracteres": 16000,
+    "criterios_solicitados": 8,
+    "criterios_con_contexto": 8,
+    "criterios_aprobados": 1,
+    "caracteres_contexto_funcional": 12605,
+    "duracion_segundos": 0.008
+  },
+  "recuperacion_documento_02": {
+    "codigo": 0,
+    "extractos": 2,
+    "presupuesto_caracteres": 4000,
+    "duracion_segundos": 0.096
+  },
+  "intento_publicacion_02": {
+    "caso": "PAPU-EXP-01",
+    "codigo": 2,
+    "mensaje": "Cada paso requiere ID único, acción y control declarado.",
+    "razon": "El bundle cita la vista técnica del editor y la acción acordada, pero no trae un selector comprobado ni un perfil de ejecución para el caso.",
+    "ubicacion_tecnica_en_bundle": "../cerebro/corpus/modulos/web/concepto-ui-export.md",
+    "faltantes": [
+      "Control Playwright declarado y verificado",
+      "URL y ruta operativas",
+      "Fixture y sesión de QA"
+    ]
+  },
+  "publicacion_02_pendientes": {
+    "codigo": 3,
+    "casos_en_suite": 0,
+    "criterios_funcionales": 8,
+    "criterios_sin_caso": [
+      "exportacion/descarga-html-explicita",
+      "exportacion/html-offline",
+      "exportacion/pdf-habilitacion",
+      "guardado/reabrir-guardado",
+      "guardado/guardar-interrumpido",
+      "biblioteca/biblioteca-capacidad-activa",
+      "biblioteca/catalogo-versiones-elegibles",
+      "biblioteca/preview-textual"
+    ],
+    "trazabilidad": "trazabilidad-funcional-02.json"
+  },
+  "csv_manual_borrador": {
+    "archivo": "casos-manuales-borrador.csv",
+    "columnas": [
+      "ID",
+      "Work Item Type",
+      "Title",
+      "Area Path",
+      "Assigned To",
+      "State",
+      "Type of Test Case",
+      "Type of Component",
+      "Type",
+      "Test Step",
+      "Step Action",
+      "Step Expected"
+    ],
+    "filas": 4,
+    "casos": 1,
+    "estado": "Pending Revision",
+    "area_qa": "PappU (piloto local)",
+    "area_validada_en_azure": false,
+    "sha256": "047a25f01e6574a8e7c49e2f8d311d8cefe562384c326503ad3caad86e553922"
+  },
+  "telemetria_modelo": {
+    "tokens_entrada": null,
+    "tokens_salida": null,
+    "tokens_cache_lectura": null
+  },
+  "ejecucion": {
+    "contra_pappu": false,
+    "casos_ejecutados": 0
+  }
+}

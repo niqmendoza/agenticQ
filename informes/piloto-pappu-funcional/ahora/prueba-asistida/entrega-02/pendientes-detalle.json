@@ -1,0 +1,12 @@
+{
+  "guardar-reabrir": {
+    "categoria": "regla",
+    "motivo": "Los criterios de persistencia siguen propuestos.",
+    "siguiente_accion": "Pedir revisión funcional y comprobar persistencia en el entorno."
+  },
+  "consultar-biblioteca-fuentes": {
+    "categoria": "regla",
+    "motivo": "Los criterios de biblioteca siguen propuestos.",
+    "siguiente_accion": "Confirmar criterios y disponibilidad de la biblioteca en el entorno."
+  }
+}

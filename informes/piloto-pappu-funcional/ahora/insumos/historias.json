@@ -1,0 +1,208 @@
+[
+  {
+    "id": "guardar-reabrir",
+    "titulo": "Guardar y reabrir una presentación",
+    "actor": "persona propietaria de una presentación",
+    "objetivo": "guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta",
+    "valor": "retomar el mismo trabajo con la versión confirmada",
+    "alias": [
+      "persistencia de presentación",
+      "reabrir proyecto"
+    ],
+    "criterios": [
+      {
+        "id": "reabrir-guardado",
+        "estado": "propuesto",
+        "dado": "La persona tiene una cuenta activa y una presentación editable en un entorno con persistencia habilitada.",
+        "cuando": "Edita un elemento, espera la confirmación de guardado y abre la presentación desde otra sesión de la misma cuenta.",
+        "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+        "referencias": [
+          {
+            "fuente": "persistencia",
+            "desde": 4,
+            "hasta": 7,
+            "localizador": "abrir una presentación desde otra sesión de la misma cuenta"
+          }
+        ],
+        "entonces": "La presentación reabierta muestra el cambio confirmado.",
+        "observacion": {
+          "detalle": "La nota de validación local documenta guardado y apertura desde otra sesión de la implementación histórica; la prueba no se repitió en este piloto.",
+          "referencias": [
+            {
+              "fuente": "persistencia-validacion",
+              "desde": 6,
+              "hasta": 6,
+              "localizador": "guardar/abrir desde otra sesión"
+            }
+          ]
+        }
+      },
+      {
+        "id": "guardar-interrumpido",
+        "estado": "propuesto",
+        "dado": "La persona tiene una presentación abierta con un cambio sin confirmar.",
+        "cuando": "La red se interrumpe antes de que llegue la confirmación del guardado.",
+        "pregunta": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?",
+        "referencias": [
+          {
+            "fuente": "persistencia",
+            "desde": 8,
+            "hasta": 10,
+            "localizador": "no afirmar guardado antes del recibo"
+          }
+        ],
+        "entonces": "El editor muestra la incidencia, conserva el cambio pendiente y no lo presenta como guardado."
+      }
+    ]
+  },
+  {
+    "id": "exportar-presentacion",
+    "titulo": "Exportar una presentación",
+    "actor": "persona que prepara una presentación",
+    "objetivo": "descargar el HTML de la presentación para poder abrirlo sin conexión",
+    "valor": "presentar el contenido sin depender del editor ni de la red",
+    "alias": [
+      "exportar HTML",
+      "presentar sin conexión"
+    ],
+    "criterios": [
+      {
+        "id": "descarga-html-explicita",
+        "estado": "aprobado",
+        "dado": "La persona tiene una presentación visible en el editor.",
+        "cuando": "Invoca explícitamente la exportación HTML.",
+        "referencias": [
+          {
+            "fuente": "html-decision-export",
+            "desde": 4,
+            "hasta": 10,
+            "localizador": "el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite"
+          },
+          {
+            "fuente": "html-decision-formatos",
+            "desde": 4,
+            "hasta": 7,
+            "localizador": "HTML portable como salida principal"
+          }
+        ],
+        "revisado_por": "Usuario decisor de producto, confirmación histórica registrada en QA.md",
+        "entonces": "El navegador descarga un HTML portable que contiene el estado de la presentación al solicitar la exportación."
+      },
+      {
+        "id": "html-offline",
+        "estado": "propuesto",
+        "dado": "La persona dispone de la descarga HTML y de una diapositiva de referencia.",
+        "cuando": "Abre la descarga sin conexión y compara la misma diapositiva.",
+        "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+        "referencias": [
+          {
+            "fuente": "html-contrato",
+            "desde": 6,
+            "hasta": 6,
+            "localizador": "conserva geometría, recursos y navegación"
+          },
+          {
+            "fuente": "html-evaluacion",
+            "desde": 7,
+            "hasta": 7,
+            "localizador": "controles editor ausentes"
+          }
+        ],
+        "entonces": "El contenido y la geometría coinciden con la referencia, la navegación está disponible y los controles del editor no aparecen.",
+        "observacion": {
+          "detalle": "El reporte histórico registra cobertura unitaria y E2E del HTML explícito y autónomo; la prueba no se repitió en este piloto.",
+          "referencias": [
+            {
+              "fuente": "html-qa",
+              "desde": 7,
+              "hasta": 7,
+              "localizador": "Export explícito y offline"
+            }
+          ]
+        }
+      },
+      {
+        "id": "pdf-habilitacion",
+        "estado": "pendiente",
+        "dado": "Una persona quiere exportar la misma presentación en PDF.",
+        "cuando": "Consulta si su entorno admite la exportación PDF.",
+        "pregunta": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.",
+        "referencias": [
+          {
+            "fuente": "pdf-hoja-ruta",
+            "desde": 6,
+            "hasta": 6,
+            "localizador": "apagado por defecto"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "consultar-biblioteca-fuentes",
+    "titulo": "Consultar la biblioteca de fuentes de un proyecto",
+    "actor": "persona propietaria del proyecto",
+    "objetivo": "consultar las fuentes disponibles y los previews cuando estén listos",
+    "valor": "identificar qué documentación puedo utilizar para el proyecto",
+    "alias": [
+      "biblioteca de fuentes",
+      "ver fuentes del proyecto"
+    ],
+    "criterios": [
+      {
+        "id": "biblioteca-capacidad-activa",
+        "estado": "propuesto",
+        "dado": "La persona es propietaria de un proyecto y el entorno ofrece la capacidad de vista previa de fuentes.",
+        "cuando": "Abre la biblioteca del proyecto y vuelve a cargar la vista.",
+        "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+        "referencias": [
+          {
+            "fuente": "biblioteca-panel",
+            "desde": 6,
+            "hasta": 6,
+            "localizador": "reconsulta catálogo/selección al abrir y tras recarga"
+          }
+        ],
+        "entonces": "La pestaña está disponible y la vista vuelve a consultar catálogo y selección."
+      },
+      {
+        "id": "catalogo-versiones-elegibles",
+        "estado": "propuesto",
+        "dado": "El proyecto tiene versiones elegibles y otras sin estado listo.",
+        "cuando": "La persona consulta el catálogo de fuentes del proyecto.",
+        "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+        "referencias": [
+          {
+            "fuente": "biblioteca-catalogo",
+            "desde": 6,
+            "hasta": 11,
+            "localizador": "versiones PDF textual/DOCX/Markdown"
+          },
+          {
+            "fuente": "biblioteca-catalogo",
+            "desde": 16,
+            "hasta": 16,
+            "localizador": "sin interpretar una página vacía como fin del listado"
+          }
+        ],
+        "entonces": "El catálogo muestra las versiones elegibles del proyecto en los formatos documentados; una página vacía no finaliza el listado mientras exista una continuación."
+      },
+      {
+        "id": "preview-textual",
+        "estado": "propuesto",
+        "dado": "La persona consulta una versión que tiene vista previa textual disponible.",
+        "cuando": "Abre la vista previa dentro de la biblioteca.",
+        "pregunta": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?",
+        "referencias": [
+          {
+            "fuente": "biblioteca-panel",
+            "desde": 6,
+            "hasta": 6,
+            "localizador": "permite preview textual y selección revisionada"
+          }
+        ],
+        "entonces": "La persona puede leer el texto de la versión elegida en el panel."
+      }
+    ]
+  }
+]

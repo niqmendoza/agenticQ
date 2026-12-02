@@ -1,0 +1,105 @@
+{
+  "area": "POC Testing",
+  "perfil": {
+    "base_url": "http://127.0.0.1:8080",
+    "browser_channel": "chrome",
+    "timeout_seconds": 9,
+    "browser_paths": [
+      "/",
+      "/login"
+    ],
+    "browser_controls": {
+      "correo_login": "[data-testid=\"login-form\"] input[type=email]",
+      "password_login": "[data-testid=\"login-form\"] input[type=password]",
+      "enviar_login": "[data-testid=\"login-form\"] button[type=submit]",
+      "nueva_presentacion": "[data-testid=\"new-presentation\"]"
+    },
+    "browser_setups": {
+      "pappu_qa_admin": {
+        "actor": "propietario_pappu_piloto",
+        "browser_path": "/login",
+        "timeout_seconds": 9,
+        "browser_steps": [
+          {
+            "id": "correo",
+            "type": "fill",
+            "control": "correo_login",
+            "value_env": "PAPPU_PILOTO_EMAIL"
+          },
+          {
+            "id": "password",
+            "type": "fill",
+            "control": "password_login",
+            "value_env": "PAPPU_PILOTO_PASSWORD"
+          },
+          {
+            "id": "ingresar",
+            "type": "click",
+            "control": "enviar_login"
+          }
+        ],
+        "login": {
+          "step": "ingresar",
+          "method": "POST",
+          "path": "/api/v1/auth/login"
+        },
+        "ready_control": "nueva_presentacion"
+      }
+    },
+    "http_operations": [
+      {
+        "method": "POST",
+        "path": "/api/v1/auth/login"
+      }
+    ]
+  },
+  "casos": [
+    {
+      "kind": "case",
+      "id": "PILOTO-PAPPU-HTML",
+      "title": "Exportar explícitamente el estado visible a HTML",
+      "feature": "Exportación de presentación",
+      "requirement": "exportar-presentacion",
+      "criterios_funcionales": [
+        "descarga-html-explicita"
+      ],
+      "priority": "high",
+      "level": "web",
+      "scenario": "La persona propietaria descarga la versión visible de su presentación de prueba.",
+      "steps": [
+        "Abrir la presentación de prueba desde el listado.",
+        "Seleccionar Exportar HTML y examinar el archivo descargado."
+      ],
+      "step_expected": [
+        "El editor muestra la presentación de prueba.",
+        "El navegador descarga un archivo HTML con los dos marcadores de la versión visible."
+      ],
+      "expected": "La acción explícita descarga un HTML que contiene los dos marcadores del estado visible.",
+      "oracle_status": "documented",
+      "azure": {
+        "test_case_type": "Positive",
+        "component_type": "Interfaz Gráfica"
+      },
+      "preconditions": [],
+      "vinculo_funcional": "pappu-exportar-html"
+    }
+  ],
+  "pasos": [
+    {
+      "case": "PILOTO-PAPPU-HTML",
+      "via": "playwright"
+    }
+  ],
+  "pendientes": {
+    "guardar-reabrir": {
+      "categoria": "regla",
+      "motivo": "Los criterios de persistencia siguen propuestos.",
+      "siguiente_accion": "Pedir revisión funcional y comprobar persistencia en el entorno."
+    },
+    "consultar-biblioteca-fuentes": {
+      "categoria": "regla",
+      "motivo": "Los criterios de biblioteca siguen propuestos.",
+      "siguiente_accion": "Confirmar criterios y disponibilidad de la biblioteca en el entorno."
+    }
+  }
+}

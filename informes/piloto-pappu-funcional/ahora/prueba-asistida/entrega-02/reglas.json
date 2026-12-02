@@ -1,0 +1,183 @@
+{
+  "guardar-reabrir": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 20,
+            "end": 20,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-15.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        },
+        "guardar-interrumpido": {
+          "estado": "propuesto",
+          "sha256": "c350fcce527e4124f973b86de06ec7f0d3e93b644acbcebb321d3e412b3f7e42",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 31,
+            "end": 31,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?",
+          "cita": {
+            "path": "R-guardar-reabrir-26.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "79e6c81f8402891d02e9085b06f89f1a2b75e79202f64859f1f641b136dbe468"
+          }
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 23,
+            "end": 23,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-18.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "propuesto",
+          "sha256": "50393ab473b79a94625ddcae69d29dbc9bff474822fbf6feb31e1bbad2f35efd",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 33,
+            "end": 33,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+          "cita": {
+            "path": "R-exportar-presentacion-28.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "efc7debf4ee96d00f11bc794643453d5c86a9bf5134e63699bfd7b18097084cd"
+          }
+        },
+        "pdf-habilitacion": {
+          "estado": "pendiente",
+          "sha256": "9c89371308db417dcfe824c210be725088a211408bb11a6b02a37d076c771a28",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 45,
+            "end": 45,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.",
+          "cita": {
+            "path": "R-exportar-presentacion-40.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "ecd6cab5561e283cb67166742dc82d74cc367fd922b03bbbfcc6d0a88c056a41"
+          }
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-18.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "propuesto",
+          "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 20,
+            "end": 20,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-15.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc"
+          }
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "propuesto",
+          "sha256": "4a609baa1e1326f9a9ae1a43fa563f83bd026a32643b0731854e69000c40ee2b",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 29,
+            "end": 29,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-24.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "9f92357b0aea32f2c72fefa331216f8ee0f446e5055cb144ec11dbb7ba8a6bcb"
+          }
+        },
+        "preview-textual": {
+          "estado": "propuesto",
+          "sha256": "b5578a571cf170d608690ca0b2d813bf70d084de03955792a12b95fa26795656",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 39,
+            "end": 39,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-34.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "9c50285187188ed6c0f5e0e28ca6cfdd0058d0cd677af978df00499d7cab0b86"
+          }
+        }
+      }
+    },
+    "citas": []
+  }
+}

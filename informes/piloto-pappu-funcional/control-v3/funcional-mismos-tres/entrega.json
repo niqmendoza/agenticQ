@@ -1,0 +1,12 @@
+{
+  "etapa": "01-analisis",
+  "id": "control-mismos-3",
+  "archivos": {
+    "analisis.json": "ad56357beab2c6040a98e8b3deacb69fb47c0ef0f25e5ea2fe147f1ceb070ae2",
+    "encargo.json": "decf1013facd783725c4020f588401c3ad71de3f343204a7ac091073aec30fa6",
+    "fuentes/R-consultar-biblioteca-fuentes-26.txt": "9f92357b0aea32f2c72fefa331216f8ee0f446e5055cb144ec11dbb7ba8a6bcb",
+    "fuentes/R-exportar-presentacion-30.txt": "efc7debf4ee96d00f11bc794643453d5c86a9bf5134e63699bfd7b18097084cd",
+    "fuentes/R-guardar-reabrir-17.txt": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa",
+    "reglas.json": "7ed91e184ad0a7d97923245d7bced8504b9ed60f38f3ba559566a603c5789699"
+  }
+}

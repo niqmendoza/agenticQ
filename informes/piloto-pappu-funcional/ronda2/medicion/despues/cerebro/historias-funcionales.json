@@ -1,0 +1,273 @@
+{
+  "historias": {
+    "guardar-reabrir": {
+      "titulo": "Guardar y reabrir una presentación",
+      "actor": "persona propietaria de una presentación",
+      "objetivo": "guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta",
+      "valor": "retomar el mismo trabajo con la versión confirmada",
+      "alias": [
+        "persistencia de presentación",
+        "reabrir proyecto"
+      ],
+      "ruta": "funcional/guardar-reabrir.md",
+      "criterios": {
+        "reabrir-guardado": {
+          "id": "reabrir-guardado",
+          "estado": "propuesto",
+          "dado": "La persona tiene una cuenta activa y una presentación editable en un entorno con persistencia habilitada.",
+          "cuando": "Edita un elemento, espera la confirmación de guardado y abre la presentación desde otra sesión de la misma cuenta.",
+          "entonces": "La presentación reabierta muestra el cambio confirmado.",
+          "referencias": [
+            {
+              "fragmento": "c5548b38c37d00bd76a94930baa1fb2ddbd5536c664ac88ed0ba0dfe56189ac2",
+              "fuente": "persistencia",
+              "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+              "localizador": "abrir una presentación desde otra sesión de la misma cuenta"
+            }
+          ],
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "observacion": {
+            "detalle": "La nota de validación local documenta guardado y apertura desde otra sesión de la implementación histórica; la prueba no se repitió en este piloto.",
+            "referencias": [
+              {
+                "fragmento": "2480fd56026d0a3bf649955cd1acb147743739314ede29665fc6cbd886eeb682",
+                "fuente": "persistencia-validacion",
+                "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+                "localizador": "guardar/abrir desde otra sesión"
+              }
+            ]
+          },
+          "rango": [
+            17,
+            26
+          ],
+          "linea_esperado": 22
+        },
+        "guardar-interrumpido": {
+          "id": "guardar-interrumpido",
+          "estado": "propuesto",
+          "dado": "La persona tiene una presentación abierta con un cambio sin confirmar.",
+          "cuando": "La red se interrumpe antes de que llegue la confirmación del guardado.",
+          "entonces": "El editor muestra la incidencia, conserva el cambio pendiente y no lo presenta como guardado.",
+          "referencias": [
+            {
+              "fragmento": "0982a8932a625d6b9b700f0a10438ded54e0883b296001b035475bad09a71372",
+              "fuente": "persistencia",
+              "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+              "localizador": "no afirmar guardado antes del recibo"
+            }
+          ],
+          "pregunta": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?",
+          "sha256": "c350fcce527e4124f973b86de06ec7f0d3e93b644acbcebb321d3e412b3f7e42",
+          "rango": [
+            28,
+            35
+          ],
+          "linea_esperado": 33
+        }
+      }
+    },
+    "exportar-presentacion": {
+      "titulo": "Exportar una presentación",
+      "actor": "persona que prepara una presentación",
+      "objetivo": "descargar el HTML de la presentación para poder abrirlo sin conexión",
+      "valor": "presentar el contenido sin depender del editor ni de la red",
+      "alias": [
+        "exportar HTML",
+        "presentar sin conexión"
+      ],
+      "ruta": "funcional/exportar-presentacion.md",
+      "criterios": {
+        "descarga-html-explicita": {
+          "id": "descarga-html-explicita",
+          "estado": "aprobado",
+          "dado": "La persona tiene una presentación visible en el editor.",
+          "cuando": "Invoca explícitamente la exportación HTML.",
+          "entonces": "El navegador descarga un HTML portable que contiene el estado de la presentación al solicitar la exportación.",
+          "referencias": [
+            {
+              "fragmento": "b952cde89a478cfcf1de839fbfd59dce16ac9b8909439c8cbbc75fa662da8ba1",
+              "fuente": "html-decision-export",
+              "version": "d6e4b02ee823 · QA.md",
+              "localizador": "el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite"
+            },
+            {
+              "fragmento": "c6aa274a73f2ca0176ab710b265c782ef7a4a02e65e964e0f85e21810359441b",
+              "fuente": "html-decision-formatos",
+              "version": "d6e4b02ee823 · QA.md",
+              "localizador": "HTML portable como salida principal"
+            }
+          ],
+          "revisado_por": "Usuario decisor de producto, confirmación histórica registrada en QA.md",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "rango": [
+            20,
+            28
+          ],
+          "linea_esperado": 25
+        },
+        "html-offline": {
+          "id": "html-offline",
+          "estado": "propuesto",
+          "dado": "La persona dispone de la descarga HTML y de una diapositiva de referencia.",
+          "cuando": "Abre la descarga sin conexión y compara la misma diapositiva.",
+          "entonces": "El contenido y la geometría coinciden con la referencia, la navegación está disponible y los controles del editor no aparecen.",
+          "referencias": [
+            {
+              "fragmento": "f4e8a8807cb8772ce5d7458b10c704066ccc8912503827c8a8931a261c92ef56",
+              "fuente": "html-contrato",
+              "version": "d6e4b02ee823 · docs/PappU/poc-spec.md",
+              "localizador": "conserva geometría, recursos y navegación"
+            },
+            {
+              "fragmento": "9b6a1614d8f3653e41dd5aa2f116a1755e47a78175e37a31f3208c33f53d24e3",
+              "fuente": "html-evaluacion",
+              "version": "d6e4b02ee823 · docs/PappU/evaluation.md",
+              "localizador": "controles editor ausentes"
+            }
+          ],
+          "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+          "sha256": "50393ab473b79a94625ddcae69d29dbc9bff474822fbf6feb31e1bbad2f35efd",
+          "observacion": {
+            "detalle": "El reporte histórico registra cobertura unitaria y E2E del HTML explícito y autónomo; la prueba no se repitió en este piloto.",
+            "referencias": [
+              {
+                "fragmento": "8bb7bcb0bc685430a0a8f35d53dc5f476ce1faa65e231fb96b9e1cd32a1510a0",
+                "fuente": "html-qa",
+                "version": "d6e4b02ee823 · docs/PappU/qa-report.md",
+                "localizador": "Export explícito y offline"
+              }
+            ]
+          },
+          "rango": [
+            30,
+            40
+          ],
+          "linea_esperado": 35
+        },
+        "pdf-habilitacion": {
+          "id": "pdf-habilitacion",
+          "estado": "pendiente",
+          "dado": "Una persona quiere exportar la misma presentación en PDF.",
+          "cuando": "Consulta si su entorno admite la exportación PDF.",
+          "entonces": "Pendiente de confirmación.",
+          "referencias": [
+            {
+              "fragmento": "b43805ad579aff130289e67cd024c818710611a2a8607b8252d20af8b6a3b628",
+              "fuente": "pdf-hoja-ruta",
+              "version": "d6e4b02ee823 · docs/PappU/production-roadmap.md",
+              "localizador": "apagado por defecto"
+            }
+          ],
+          "pregunta": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.",
+          "sha256": "9c89371308db417dcfe824c210be725088a211408bb11a6b02a37d076c771a28",
+          "rango": [
+            42,
+            49
+          ],
+          "linea_esperado": 47
+        }
+      }
+    },
+    "consultar-biblioteca-fuentes": {
+      "titulo": "Consultar la biblioteca de fuentes de un proyecto",
+      "actor": "persona propietaria del proyecto",
+      "objetivo": "consultar las fuentes disponibles y los previews cuando estén listos",
+      "valor": "identificar qué documentación puedo utilizar para el proyecto",
+      "alias": [
+        "biblioteca de fuentes",
+        "ver fuentes del proyecto"
+      ],
+      "ruta": "funcional/consultar-biblioteca-fuentes.md",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "id": "biblioteca-capacidad-activa",
+          "estado": "propuesto",
+          "dado": "La persona es propietaria de un proyecto y el entorno ofrece la capacidad de vista previa de fuentes.",
+          "cuando": "Abre la biblioteca del proyecto y vuelve a cargar la vista.",
+          "entonces": "La pestaña está disponible y la vista vuelve a consultar catálogo y selección.",
+          "referencias": [
+            {
+              "fragmento": "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03",
+              "fuente": "biblioteca-panel",
+              "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+              "localizador": "reconsulta catálogo/selección al abrir y tras recarga"
+            }
+          ],
+          "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+          "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+          "rango": [
+            17,
+            24
+          ],
+          "linea_esperado": 22
+        },
+        "catalogo-versiones-elegibles": {
+          "id": "catalogo-versiones-elegibles",
+          "estado": "propuesto",
+          "dado": "El proyecto tiene versiones elegibles y otras sin estado listo.",
+          "cuando": "La persona consulta el catálogo de fuentes del proyecto.",
+          "entonces": "El catálogo muestra las versiones elegibles del proyecto en los formatos documentados; una página vacía no finaliza el listado mientras exista una continuación.",
+          "referencias": [
+            {
+              "fragmento": "216f458660cb9f0135d34c25364e2163bb87ac4227d38f72eda06b5f65f2aaca",
+              "fuente": "biblioteca-catalogo",
+              "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+              "localizador": "versiones PDF textual/DOCX/Markdown"
+            },
+            {
+              "fragmento": "725616ad4da7a8d3fbe151f14697391db94b34e79ddb32d71fcd62df5607f70e",
+              "fuente": "biblioteca-catalogo",
+              "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+              "localizador": "sin interpretar una página vacía como fin del listado"
+            }
+          ],
+          "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+          "sha256": "4a609baa1e1326f9a9ae1a43fa563f83bd026a32643b0731854e69000c40ee2b",
+          "rango": [
+            26,
+            34
+          ],
+          "linea_esperado": 31
+        },
+        "preview-textual": {
+          "id": "preview-textual",
+          "estado": "propuesto",
+          "dado": "La persona consulta una versión que tiene vista previa textual disponible.",
+          "cuando": "Abre la vista previa dentro de la biblioteca.",
+          "entonces": "La persona puede leer el texto de la versión elegida en el panel.",
+          "referencias": [
+            {
+              "fragmento": "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03",
+              "fuente": "biblioteca-panel",
+              "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+              "localizador": "permite preview textual y selección revisionada"
+            }
+          ],
+          "pregunta": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?",
+          "sha256": "b5578a571cf170d608690ca0b2d813bf70d084de03955792a12b95fa26795656",
+          "rango": [
+            36,
+            43
+          ],
+          "linea_esperado": 41
+        }
+      }
+    }
+  },
+  "alias": {
+    "guardar reabrir": "guardar-reabrir",
+    "guardar y reabrir una presentacion": "guardar-reabrir",
+    "persistencia de presentacion": "guardar-reabrir",
+    "reabrir proyecto": "guardar-reabrir",
+    "exportar presentacion": "exportar-presentacion",
+    "exportar una presentacion": "exportar-presentacion",
+    "exportar html": "exportar-presentacion",
+    "presentar sin conexion": "exportar-presentacion",
+    "consultar biblioteca fuentes": "consultar-biblioteca-fuentes",
+    "consultar la biblioteca de fuentes de un proyecto": "consultar-biblioteca-fuentes",
+    "biblioteca de fuentes": "consultar-biblioteca-fuentes",
+    "ver fuentes del proyecto": "consultar-biblioteca-fuentes"
+  }
+}

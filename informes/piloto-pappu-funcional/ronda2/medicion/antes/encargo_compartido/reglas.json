@@ -1,0 +1,649 @@
+{
+  "guardar-reabrir-01": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-01": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 25,
+            "end": 25,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-20.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes-01": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "propuesto",
+          "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc"
+          }
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-02": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-02": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 25,
+            "end": 25,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-20.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes-02": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "propuesto",
+          "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc"
+          }
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-03": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-03": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 25,
+            "end": 25,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-20.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes-03": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "propuesto",
+          "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc"
+          }
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-04": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-04": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 25,
+            "end": 25,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-20.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes-04": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "sin-contexto"
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-05": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "sin-contexto"
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-05": {
+    "estado": "documentada",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "aprobado",
+          "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 25,
+            "end": 25,
+            "locator": "**Entonces**"
+          },
+          "cita": {
+            "path": "R-exportar-presentacion-20.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+          }
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  },
+  "consultar-biblioteca-fuentes-05": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "sin-contexto"
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-06": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "sin-contexto"
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-06": {
+    "estado": "pendiente",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "sin-contexto"
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "consultar-biblioteca-fuentes-06": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "sin-contexto"
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-07": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "sin-contexto"
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-07": {
+    "estado": "pendiente",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "sin-contexto"
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "consultar-biblioteca-fuentes-07": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "sin-contexto"
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "guardar-reabrir-08": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "sin-contexto"
+        },
+        "guardar-interrumpido": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion-08": {
+    "estado": "pendiente",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "descarga-html-explicita": {
+          "estado": "sin-contexto"
+        },
+        "html-offline": {
+          "estado": "sin-contexto"
+        },
+        "pdf-habilitacion": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  },
+  "consultar-biblioteca-fuentes-08": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "biblioteca-capacidad-activa": {
+          "estado": "sin-contexto"
+        },
+        "catalogo-versiones-elegibles": {
+          "estado": "sin-contexto"
+        },
+        "preview-textual": {
+          "estado": "sin-contexto"
+        }
+      }
+    },
+    "citas": []
+  }
+}

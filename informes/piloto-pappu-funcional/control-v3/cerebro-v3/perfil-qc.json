@@ -1,0 +1,38 @@
+{
+  "aplicacion": "PappU",
+  "revision": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "modulos": {
+    "producto": {
+      "prefijos": [
+        "docs/PappU/project-persistence.md",
+        "docs/PappU/poc-spec.md",
+        "docs/PappU/source-library-contract.md"
+      ]
+    }
+  },
+  "flujos_criticos": {
+    "guardar-reabrir": {
+      "titulo": "Guardar y reabrir una presentación",
+      "riesgo": "Relacionar la edición con un guardado confirmado."
+    },
+    "exportar-presentacion": {
+      "titulo": "Exportar una presentación a HTML",
+      "riesgo": "Conservar el contenido visible al compartirlo fuera del editor."
+    },
+    "consultar-biblioteca-fuentes": {
+      "titulo": "Consultar biblioteca de fuentes del proyecto",
+      "riesgo": "Conservar la distinción entre adjuntos y fuentes elegibles."
+    }
+  },
+  "fuentes": {
+    "docs/PappU/project-persistence.md": "contrato",
+    "docs/PappU/poc-spec.md": "contrato",
+    "docs/PappU/source-library-contract.md": "contrato"
+  },
+  "exclusiones": [],
+  "presupuesto": {
+    "navegacion_caracteres": 7000,
+    "recuperacion_caracteres": 16000,
+    "portada_tokens": 800
+  }
+}

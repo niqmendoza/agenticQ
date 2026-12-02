@@ -1,0 +1,8 @@
+## Criterio biblioteca-capacidad-activa
+
+**Estado del esperado** · propuesto
+**Dado** · La persona es propietaria de un proyecto y el entorno ofrece la capacidad de vista previa de fuentes.
+**Cuando** · Abre la biblioteca del proyecto y vuelve a cargar la vista.
+**Entonces** · La pestaña está disponible y la vista vuelve a consultar catálogo y selección.
+**Por confirmar** · ¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?
+* manual · biblioteca-panel L6-L6 · d6e4b02ee823 · docs/PappU/source-library-contract.md [^30793aa58cc7e8c2]

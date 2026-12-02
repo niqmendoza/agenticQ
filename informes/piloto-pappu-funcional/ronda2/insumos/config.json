@@ -1,0 +1,76 @@
+{
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "presupuesto_caracteres": 16000,
+  "perfil": "../../control-v3/insumos/perfil.json",
+  "taxonomia": "../../control-v3/insumos/taxonomia.json",
+  "revision": "../../control-v3/insumos/conceptos.json",
+  "fichas_qc": "../../control-v3/insumos/fichas-qc.json",
+  "historias": "../../ahora/insumos/historias.json",
+  "fuentes": "../../ahora/insumos/fuentes-funcionales.json",
+  "encargo": "../../ahora/insumos/encargo.json",
+  "encargo_compartido": "encargo-compartido.json",
+  "diseno": "diseno.json",
+  "vinculos": "vinculos.json",
+  "rangos": [
+    [
+      "persistencia",
+      4,
+      7
+    ],
+    [
+      "persistencia-validacion",
+      6,
+      6
+    ],
+    [
+      "persistencia",
+      8,
+      10
+    ],
+    [
+      "html-decision-export",
+      4,
+      10
+    ],
+    [
+      "html-decision-formatos",
+      4,
+      7
+    ],
+    [
+      "html-contrato",
+      6,
+      6
+    ],
+    [
+      "html-evaluacion",
+      7,
+      7
+    ],
+    [
+      "html-qa",
+      7,
+      7
+    ],
+    [
+      "pdf-hoja-ruta",
+      6,
+      6
+    ],
+    [
+      "biblioteca-panel",
+      6,
+      6
+    ],
+    [
+      "biblioteca-catalogo",
+      6,
+      11
+    ],
+    [
+      "biblioteca-catalogo",
+      16,
+      16
+    ]
+  ]
+}

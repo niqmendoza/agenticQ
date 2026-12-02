@@ -1,0 +1,122 @@
+{
+  "id": "consultar-biblioteca-fuentes",
+  "titulo": "Consultar la biblioteca de fuentes de un proyecto",
+  "actor": "persona propietaria del proyecto",
+  "objetivo": "consultar las fuentes disponibles y los previews cuando estén listos",
+  "valor": "identificar qué documentación puedo utilizar para el proyecto",
+  "ruta": "funcional/consultar-biblioteca-fuentes.md",
+  "criterios": {
+    "biblioteca-capacidad-activa": {
+      "id": "biblioteca-capacidad-activa",
+      "estado": "propuesto",
+      "dado": "La persona es propietaria de un proyecto y el entorno ofrece la capacidad de vista previa de fuentes.",
+      "cuando": "Abre la biblioteca del proyecto y vuelve a cargar la vista.",
+      "entonces": "La pestaña está disponible y la vista vuelve a consultar catálogo y selección.",
+      "referencias": [
+        {
+          "fragmento": "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03",
+          "fuente": "biblioteca-panel",
+          "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+          "localizador": "reconsulta catálogo/selección al abrir y tras recarga"
+        }
+      ],
+      "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+      "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+      "rango": [
+        15,
+        22
+      ],
+      "linea_esperado": 20
+    },
+    "catalogo-versiones-elegibles": {
+      "id": "catalogo-versiones-elegibles",
+      "estado": "propuesto",
+      "dado": "El proyecto tiene versiones elegibles y otras sin estado listo.",
+      "cuando": "La persona consulta el catálogo de fuentes del proyecto.",
+      "entonces": "El catálogo muestra las versiones elegibles del proyecto en los formatos documentados; una página vacía no finaliza el listado mientras exista una continuación.",
+      "referencias": [
+        {
+          "fragmento": "216f458660cb9f0135d34c25364e2163bb87ac4227d38f72eda06b5f65f2aaca",
+          "fuente": "biblioteca-catalogo",
+          "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+          "localizador": "versiones PDF textual/DOCX/Markdown"
+        },
+        {
+          "fragmento": "725616ad4da7a8d3fbe151f14697391db94b34e79ddb32d71fcd62df5607f70e",
+          "fuente": "biblioteca-catalogo",
+          "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+          "localizador": "sin interpretar una página vacía como fin del listado"
+        }
+      ],
+      "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+      "sha256": "4a609baa1e1326f9a9ae1a43fa563f83bd026a32643b0731854e69000c40ee2b",
+      "rango": [
+        24,
+        32
+      ],
+      "linea_esperado": 29
+    },
+    "preview-textual": {
+      "id": "preview-textual",
+      "estado": "propuesto",
+      "dado": "La persona consulta una versión que tiene vista previa textual disponible.",
+      "cuando": "Abre la vista previa dentro de la biblioteca.",
+      "entonces": "La persona puede leer el texto de la versión elegida en el panel.",
+      "referencias": [
+        {
+          "fragmento": "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03",
+          "fuente": "biblioteca-panel",
+          "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+          "localizador": "permite preview textual y selección revisionada"
+        }
+      ],
+      "pregunta": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?",
+      "sha256": "b5578a571cf170d608690ca0b2d813bf70d084de03955792a12b95fa26795656",
+      "rango": [
+        34,
+        41
+      ],
+      "linea_esperado": 39
+    }
+  },
+  "fragmentos": {
+    "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03": {
+      "fuente": "biblioteca-panel",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "Un corte frontend aislado (Q-068) incorpora tab de biblioteca cuando `/api/config.features.source_preview=true`, reconsulta catálogo/selección al abrir y tras recarga, y permite preview textual y selección revisionada. El panel no implementa la subida de fuentes ni revocación del asset; el botón «Quitar» sólo retira el pin de selección. Incorporación al contexto de IA, ClamAV real con firmas verificadas, OCR y producción siguen pendientes. `SOURCE_PREVIEW_ENABLED` permanece apagado por defecto y prohibido en `APP_ENV=production`; no marcar `RAG-001/002/004` cerrado con este contrato."
+    },
+    "216f458660cb9f0135d34c25364e2163bb87ac4227d38f72eda06b5f65f2aaca": {
+      "fuente": "biblioteca-catalogo",
+      "desde": 6,
+      "hasta": 11,
+      "texto": "El propietario autenticado del proyecto puede usar estas rutas cuando `SOURCE_PREVIEW_ENABLED=true`:\n\n| Ruta | Resultado |\n| --- | --- |\n| `GET /api/v1/projects/{project_id}/sources?limit=20&cursor=...` | Página de versiones PDF textual/DOCX/Markdown `ready` con atestación `CLEAN`, metadatos de archivo y estado/ID de extracción si existe. Orden keyset `(asset_id, version)`, máximo 50 por página. No incluye clave S3, preview textual ni URL firmada. |\n| `GET /api/v1/projects/{project_id}/source-selection` | Revisión independiente y selecciones guardadas, cada una `active` u `obsolete`; `update_available` avisa una versión más nueva sin invalidar la anterior. |"
+    },
+    "725616ad4da7a8d3fbe151f14697391db94b34e79ddb32d71fcd62df5607f70e": {
+      "fuente": "biblioteca-catalogo",
+      "desde": 16,
+      "hasta": 16,
+      "texto": "El catálogo filtra elegibilidad completa antes de formar la página, con un máximo de 512 candidatas examinadas por petición. Por eso `items` puede estar vacío mientras `next_cursor` no sea `null`: el cliente debe seguir el cursor hasta que sea `null`, sin interpretar una página vacía como fin del listado. El cursor siempre avanza sobre la última candidata examinada o el último ítem publicado; no hay garantía de snapshot estable entre peticiones si cambian versiones concurrentemente."
+    }
+  },
+  "documentos": {
+    "biblioteca-panel": {
+      "id": "biblioteca-panel",
+      "archivo": "fuentes/biblioteca-panel.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+      "sha256": "176ef4ebfa18067ab30f2cc48e4db1ddf52f6f809bf5b7794e6c9208916536ea",
+      "redacciones": 0
+    },
+    "biblioteca-catalogo": {
+      "id": "biblioteca-catalogo",
+      "archivo": "fuentes/biblioteca-catalogo.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+      "sha256": "fcd2407f6ad068d7a6bec4f6450472e9d2636377a58837ffd7b89e8359f1c7ba",
+      "redacciones": 0
+    }
+  }
+}

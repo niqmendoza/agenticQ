@@ -1,0 +1,10 @@
+## Criterio reabrir-guardado
+
+**Estado del esperado** · propuesto
+**Dado** · La persona tiene una cuenta activa y una presentación editable en un entorno con persistencia habilitada.
+**Cuando** · Edita un elemento, espera la confirmación de guardado y abre la presentación desde otra sesión de la misma cuenta.
+**Entonces** · La presentación reabierta muestra el cambio confirmado.
+**Por confirmar** · ¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?
+**Observado** · La nota de validación local documenta guardado y apertura desde otra sesión de la implementación histórica; la prueba no se repitió en este piloto.
+* manual · persistencia L4-L7 · d6e4b02ee823 · docs/PappU/project-persistence.md [^c5548b38c37d00bd]
+* observacion · persistencia-validacion L6-L6 · d6e4b02ee823 · docs/PappU/project-persistence.md [^2480fd56026d0a3b]

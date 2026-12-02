@@ -1,0 +1,16 @@
+---
+type: "Flujo QC"
+title: "Exportar una presentación a HTML"
+description: "Conservar el contenido visible al compartirlo fuera del editor."
+status: "draft"
+qa_flujo: "exportar-presentacion"
+qa_revision: "borrador"
+sources:
+  - {"id": "resultado-observable:contrato", "resource": "Git d6e4b02ee8235702a91c7a6ce17a5324719eb01d · docs/PappU/poc-spec.md L19-L19", "title": "contrato"}
+---
+
+**Flujo** · exportar-presentacion · borrador
+
+Conservar el contenido visible al compartirlo fuera del editor.
+* [producto/exportar-presentacion](../temas/edicion/concepto-exportar-presentacion.md) - Concepto del flujo.
+

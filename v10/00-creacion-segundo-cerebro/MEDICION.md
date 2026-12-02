@@ -53,7 +53,19 @@ Sin ese archivo, el diagnóstico usa hasta seis sondas por título en áreas tem
 
 El informe registra estructura OKF, rutas desde el índice, citas, cobertura por módulo, pendientes y recuperación con el motor de la etapa 01. Prueba cada consulta por separado y después junto con las demás bajo el mismo presupuesto. Eso permite ver si un concepto falta, si la búsqueda no lo trae o si se recupera individualmente y queda fuera del lote. El código de salida 3 indica un diagnóstico con hallazgos de estructura o recuperación. El estado del corte nativo queda registrado aparte.
 
+Si publicaste historias, el diagnóstico suma criterios, pendientes de validación, discrepancias y casos afectados por cambios. Para evaluar la recuperación funcional por alias e ID, usá el encargo de 01 y compará `criterios_solicitados`, `criterios_con_contexto` y `caracteres_contexto_funcional` del log. El reporte de 02 vincula la cobertura al diseño. [Método del piloto](FUNCIONAL.md#piloto-de-pappu)
+
 ## 4. Compartir resultados y comparar
 
 - Enviá `salidas/ID-diagnostico/diagnostico.json` y `diagnostico.md`, o el `logs/ID-diagnostico/log00.md` que los reúne. El diagnóstico incluye métricas de búsquedas vacías, contexto publicado, recortes y repeticiones sin copiar los fragmentos de código ni el archivo original de telemetría.
 - Para medir repetibilidad, publicá de nuevo con el mismo commit, configuración y fichas y compará `corpus_sha256`. Para medir el ahorro de tokens, compará dos corridas con el mismo alcance y modelo, y mirá también cuántas consultas de QA recuperaron los conceptos esperados y cuántos módulos quedaron documentados.
+
+## Comparar paquetes del harness
+
+`v10/scripts/medir_piloto_funcional.py` acepta dos ZIP y un manifiesto JSON con `commit`, `perfil`, `fuentes`, `taxonomia`, `revision`, `fichas_qc`, `historias`, `vinculos`, `encargo`, `encargo_compartido`, `diseno` y `rangos`, una lista de triples fuente, desde y hasta. Opcionalmente declara `presupuesto_caracteres`. Las rutas se resuelven desde el manifiesto. El comparador extrae un workspace por versión y repetición. Ejecuta mapa, lectura de fuentes, publicación, recuperación normal y con recorridos compartidos, y preparación del diseño. Alterna el orden de ambos paquetes. Guarda mediciones individuales, medianas y recibos de la última repetición. Los tiempos incluyen el arranque de cada comando y las escrituras del script. Las métricas de contexto cuentan caracteres.
+
+~~~sh
+python v10/scripts/medir_piloto_funcional.py --antes BASE.zip --despues CANDIDATO.zip --insumos INSUMOS.json --salida RESULTADOS --repeticiones 5
+~~~
+
+Si la referencia ya tiene lectura por lotes y vínculos, agregá `--antes-actualizado`. Indicá un directorio nuevo para cada corrida. El comparador mide la preparación estática y no conecta con la aplicación.

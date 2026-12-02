@@ -1,0 +1,74 @@
+[
+  {
+    "kind": "case",
+    "id": "PILOTO-PAPPU-HTML",
+    "title": "Exportar explícitamente el estado visible a HTML",
+    "feature": "Exportación de presentación",
+    "requirement": "exportar-presentacion",
+    "criterios_funcionales": [
+      "descarga-html-explicita"
+    ],
+    "priority": "high",
+    "level": "web",
+    "scenario": "La persona propietaria descarga la versión visible de su presentación de prueba.",
+    "steps": [
+      "Abrir la presentación de prueba desde el listado.",
+      "Seleccionar Exportar HTML y examinar el archivo descargado."
+    ],
+    "step_expected": [
+      "El editor muestra la presentación de prueba.",
+      "El navegador descarga un archivo HTML con los dos marcadores de la versión visible."
+    ],
+    "expected": "La acción explícita descarga un HTML que contiene los dos marcadores del estado visible.",
+    "oracle_status": "documented",
+    "azure": {
+      "test_case_type": "Positive",
+      "component_type": "Interfaz Gráfica"
+    },
+    "preconditions": [
+      "La cuenta sintética es propietaria de una única presentación llamada PappU Piloto Export HTML.",
+      "Esa presentación contiene dos diapositivas con los textos PAPPU-PILOTO-HTML-UNO y PAPPU-PILOTO-HTML-DOS."
+    ],
+    "vinculo_funcional": "pappu-exportar-html",
+    "browser_flow": "web_ui",
+    "browser_path": "/",
+    "browser_setup": "pappu_qa_admin",
+    "browser_steps": [
+      {
+        "id": "abrir-proyecto",
+        "type": "click",
+        "control": "proyecto_fixture"
+      },
+      {
+        "id": "descargar-html",
+        "type": "download",
+        "control": "exportar_html"
+      }
+    ],
+    "criteria": [
+      {
+        "id": "archivo",
+        "expected": "Archivo HTML descargado con los dos marcadores de la presentación.",
+        "check": {
+          "type": "download_file",
+          "step": "descargar-html",
+          "extension": ".html",
+          "contains": [
+            "PAPPU-PILOTO-HTML-UNO",
+            "PAPPU-PILOTO-HTML-DOS"
+          ]
+        }
+      }
+    ],
+    "vinculo_sha256": "cdb396d7f119ddf836be0b68755824d645ec7707571a1c0de052a79013039def",
+    "sources": [
+      {
+        "path": "R-exportar-presentacion-20.txt",
+        "start": 6,
+        "end": 6,
+        "locator": "**Entonces**",
+        "sha256": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd"
+      }
+    ]
+  }
+]

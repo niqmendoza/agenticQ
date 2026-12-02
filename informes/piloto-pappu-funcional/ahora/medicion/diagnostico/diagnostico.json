@@ -1,0 +1,326 @@
+{
+  "schema": "agentic-qc/diagnostico-cerebro-1",
+  "app": "PappU",
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "okf_version": "0.2",
+  "entrega_sha256": "473d55d4d9bdd3a1a324dda0efa45a42e5f2ff60d4e384e55df5d917e508a10e",
+  "corpus_sha256": "3304e55f86e7763183a1d2a1f2554c50c5a3f9f7e5dbb28a14adcabe5b9ece83",
+  "modulos": {
+    "backend": {
+      "huella": "19a7370efac7f2413f7f480d8fbabbd468cbbfafcba5d14c0587ffaf1e3101dd",
+      "estado": "reutilizado",
+      "hechos": 16,
+      "pendientes": 4
+    },
+    "deploy": {
+      "huella": "fce89adfb0b02e856434f3e426a8a70f344662552a0c5517335ea37c7aee5559",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "dir-bdcc6a2a85f645f62724": {
+      "huella": "206d806298874d495af26351e53e34d547576167f780e028b8f371df465ed476",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "docs": {
+      "huella": "a86c4d0162e4f5189daad9ae5fd41479eaccdbdc6b6a1f5951627f6573457cce",
+      "estado": "reutilizado",
+      "hechos": 36,
+      "pendientes": 0
+    },
+    "raiz": {
+      "huella": "bda2ac657ca83118cf37f31348847be77e6017c2a23f5d272d317a52a1d4dc2d",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "scripts": {
+      "huella": "042bf4b698cf50482a6a7a3cc7ab5bfef68a72a3b0d6a9f27ca60d6efcc458d7",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "web": {
+      "huella": "f4e69f757bc862a3068d30fe8a1a370ffe7e490c3cc7516b954157a4242b77a6",
+      "estado": "reutilizado",
+      "hechos": 26,
+      "pendientes": 0
+    }
+  },
+  "pendientes": 15,
+  "modulos_con_hechos": 3,
+  "archivos_indexados": 346,
+  "archivos_omitidos_por_causa": {
+    "archivo_sensible": 3,
+    "dependencia_o_generado": 1,
+    "formato_excluido": 30
+  },
+  "ids_actividad": [
+    "pappu-contexto-1",
+    "pappu-contexto-2",
+    "pappu-contexto-2-cita",
+    "pappu-contexto-3",
+    "pappu-control",
+    "pappu-historias",
+    "pappu-historias-replay",
+    "pappu-vista-1",
+    "pappu-vista-2",
+    "pappu-vista-3"
+  ],
+  "actividad_omitida": [
+    {
+      "id": "pappu-control-diagnostico",
+      "causa": "sin_logs_de_actividad"
+    },
+    {
+      "id": "pappu-historias-diagnostico",
+      "causa": "sin_logs_de_actividad"
+    }
+  ],
+  "duracion_script_s": 0.26,
+  "actividad": [
+    {
+      "id": "pappu-historias",
+      "operacion": "publicar",
+      "inicio_utc": "2026-12-02T17:36:17.140+00:00",
+      "fin_utc": "2026-12-02T17:36:17.183+00:00",
+      "codigo": 3,
+      "duracion_segundos": 0.043,
+      "caracteres_fuente": 5055515,
+      "modulos_reutilizados": 3
+    },
+    {
+      "id": "pappu-contexto-2",
+      "inicio_utc": "2026-12-02T17:36:42.569+00:00",
+      "fin_utc": "2026-12-02T17:36:42.592+00:00",
+      "codigo": 2,
+      "duracion_segundos": 0.023,
+      "error": "El contexto supera el presupuesto. Seleccioná menos criterios o un rango más breve."
+    },
+    {
+      "id": "pappu-contexto-3",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:42.573+00:00",
+      "fin_utc": "2026-12-02T17:36:42.593+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.02,
+      "caracteres_contexto": 6768,
+      "presupuesto_caracteres": 8000
+    },
+    {
+      "id": "pappu-contexto-1",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:42.574+00:00",
+      "fin_utc": "2026-12-02T17:36:42.593+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.019,
+      "caracteres_contexto": 5154,
+      "presupuesto_caracteres": 8000
+    },
+    {
+      "id": "pappu-control",
+      "operacion": "publicar",
+      "inicio_utc": "2026-12-02T17:36:42.580+00:00",
+      "fin_utc": "2026-12-02T17:36:42.643+00:00",
+      "codigo": 3,
+      "duracion_segundos": 0.063,
+      "caracteres_fuente": 5055515,
+      "modulos_reutilizados": 3
+    },
+    {
+      "id": "pappu-contexto-2-cita",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:53.881+00:00",
+      "fin_utc": "2026-12-02T17:36:53.889+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.008,
+      "caracteres_contexto": 4295,
+      "presupuesto_caracteres": 8000
+    },
+    {
+      "id": "pappu-vista-1",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:53.882+00:00",
+      "fin_utc": "2026-12-02T17:36:53.889+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.007,
+      "caracteres_contexto": 2951,
+      "presupuesto_caracteres": 5000
+    },
+    {
+      "id": "pappu-vista-2",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:53.882+00:00",
+      "fin_utc": "2026-12-02T17:36:53.890+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.008,
+      "caracteres_contexto": 4242,
+      "presupuesto_caracteres": 5000
+    },
+    {
+      "id": "pappu-vista-3",
+      "operacion": "recuperar-funcional",
+      "inicio_utc": "2026-12-02T17:36:53.884+00:00",
+      "fin_utc": "2026-12-02T17:36:53.890+00:00",
+      "codigo": 0,
+      "duracion_segundos": 0.007,
+      "caracteres_contexto": 3751,
+      "presupuesto_caracteres": 5000
+    },
+    {
+      "id": "pappu-historias-replay",
+      "operacion": "publicar",
+      "inicio_utc": "2026-12-02T17:37:29.031+00:00",
+      "fin_utc": "2026-12-02T17:37:29.093+00:00",
+      "codigo": 3,
+      "duracion_segundos": 0.062,
+      "caracteres_fuente": 5055515,
+      "modulos_reutilizados": 3
+    }
+  ],
+  "consumo": {
+    "estado": "sin_medicion",
+    "tokens_entrada": null,
+    "tokens_salida": null,
+    "tokens_total": null,
+    "tokens_cache_lectura": null,
+    "llamadas_observadas": 0,
+    "conversaciones_medidas": 0,
+    "por_modelo": {},
+    "cortes": []
+  },
+  "navegacion": {
+    "contextos_verificados": 6,
+    "caracteres_contexto_publicado": 27161,
+    "fragmentos_publicados": 8,
+    "fragmentos_exactos_repetidos": 0,
+    "caracteres_de_fragmentos_repetidos": 0,
+    "busquedas_sin_resultados": [],
+    "contextos_recortados": [],
+    "contextos_sin_integridad": []
+  },
+  "okf": {
+    "documentos_okf": 89,
+    "conceptos_de_qa": 78,
+    "por_tipo": {
+      "Aplicación": 1,
+      "Flujo de aplicación": 27,
+      "Historia de usuario": 3,
+      "Interfaz": 40,
+      "Módulo de aplicación": 7,
+      "Regla funcional": 11
+    },
+    "caracteres_markdown": 91571,
+    "afirmaciones_repetidas": [
+      [
+        "docs/api-project-detail",
+        "docs/api-datasets",
+        "docs/api-meeting-reports"
+      ]
+    ],
+    "incidencias": [],
+    "enlaces_resueltos": 229,
+    "enlaces_sin_resolver": 0,
+    "conceptos_sin_ruta_desde_indice": [],
+    "grafo_tematico": {
+      "estado": "formato_por_modulos"
+    }
+  },
+  "recuperacion": {
+    "origen_pruebas": "titulos_del_bundle",
+    "revision_indice": "df360711aeaf7bc1c46ae92a01df776a4c099c3c366a191d7891c2368d300525",
+    "version_motor": "2.0.1",
+    "presupuesto_caracteres": 16000,
+    "indexacion_ms": 48,
+    "sondas_ms": 8,
+    "caracteres_paquete_en_lote": 8375,
+    "fragmentos_en_lote": 8,
+    "pendientes_del_motor_en_lote": 87,
+    "recuperadas_en_lote": 3,
+    "recuperadas_individualmente": 3,
+    "casos": [
+      {
+        "id": "sonda-1",
+        "consulta": "backend Usuarios de administración",
+        "concepto": "backend/admin-users",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sonda-2",
+        "consulta": "docs Confirmar el control de acceso anónimo al listado administrativo",
+        "concepto": "docs/api-admin",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              14
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              14
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sonda-3",
+        "consulta": "web Consultar el formulario y estado de MFA administrativo",
+        "concepto": "web/ui-admin-mfa",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        }
+      }
+    ]
+  },
+  "funcional": {
+    "historias": 3,
+    "criterios": 8,
+    "pendientes": 7,
+    "discrepancias": 0,
+    "casos_a_revisar": 0
+  }
+}

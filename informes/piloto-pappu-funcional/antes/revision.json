@@ -1,0 +1,32 @@
+{
+  "guardar-reabrir": {
+    "estado": "documentada",
+    "detalle": "El propietario puede editar, guardar y reabrir un proyecto propio con datos descartables. El borrador propone verificar que el valor editado aparezca al reabrirlo. El material no define qué control confirma que terminó el guardado ni especifica el comportamiento exacto de un conflicto.",
+    "fuentes": [
+      {"path": "modulos/web/concepto-ui-editor.md", "start": 3, "end": 3, "locator": "recuperar cambios"},
+      {"path": "modulos/web/concepto-ui-editor.md", "start": 12, "end": 12, "locator": "Guardar y reabrir"},
+      {"path": "modulos/docs/concepto-api-projects-flujo.md", "start": 11, "end": 11, "locator": "Solo el propietario"},
+      {"path": "modulos/docs/concepto-api-revisions-flujo.md", "start": 11, "end": 11, "locator": "autosave preserva versiones"}
+    ]
+  },
+  "exportar-presentacion": {
+    "estado": "documentada",
+    "detalle": "Una acción explícita descarga una presentación HTML que mantiene contenido y navegación sin conexión. El PDF es una capacidad aparte, condicionada por configuración; el corpus no confirma su disponibilidad en un entorno concreto ni su presencia en la interfaz.",
+    "fuentes": [
+      {"path": "modulos/web/concepto-ui-export.md", "start": 3, "end": 3, "locator": "HTML y verificar apertura offline"},
+      {"path": "modulos/web/concepto-ui-export.md", "start": 12, "end": 12, "locator": "conserva contenido y navegación"},
+      {"path": "modulos/docs/concepto-api-pdf.md", "start": 11, "end": 11, "locator": "si la exportación PDF está habilitada"},
+      {"path": "modulos/docs/concepto-api-pdf-flujo.md", "start": 11, "end": 11, "locator": "snapshot autorizado"}
+    ]
+  },
+  "biblioteca-fuentes": {
+    "estado": "documentada",
+    "detalle": "En un proyecto autorizado y con la capacidad habilitada, el editor ofrece la biblioteca y el catálogo lista fuentes elegibles; una fuente disponible tiene previsualización. Quedan por confirmar la variante exacta de capacidad deshabilitada y el resultado en un proyecto sin fuentes.",
+    "fuentes": [
+      {"path": "modulos/web/concepto-ui-sources.md", "start": 12, "end": 12, "locator": "la biblioteca o el estado de la capacidad"},
+      {"path": "modulos/web/concepto-ui-sources-flujo.md", "start": 11, "end": 11, "locator": "muestra preview"},
+      {"path": "modulos/docs/concepto-api-sources-flujo.md", "start": 11, "end": 11, "locator": "solo fuentes elegibles"},
+      {"path": "modulos/docs/concepto-api-sources.md", "start": 11, "end": 11, "locator": "informa el estado de la capacidad"}
+    ]
+  }
+}

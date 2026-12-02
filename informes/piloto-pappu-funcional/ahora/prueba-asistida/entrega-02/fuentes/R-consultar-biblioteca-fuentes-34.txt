@@ -1,0 +1,8 @@
+## Criterio preview-textual
+
+**Estado del esperado** · propuesto
+**Dado** · La persona consulta una versión que tiene vista previa textual disponible.
+**Cuando** · Abre la vista previa dentro de la biblioteca.
+**Entonces** · La persona puede leer el texto de la versión elegida en el panel.
+**Por confirmar** · ¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?
+* manual · biblioteca-panel L6-L6 · d6e4b02ee823 · docs/PappU/source-library-contract.md [^30793aa58cc7e8c2]

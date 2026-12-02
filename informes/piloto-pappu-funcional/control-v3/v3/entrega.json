@@ -1,0 +1,14 @@
+{
+  "etapa": "01-analisis",
+  "id": "control-contexto",
+  "archivos": {
+    "analisis.json": "d4038a0ef2e43d1b93e68b763b455351ed1942ec1edca888390cd7fae0ec834b",
+    "encargo.json": "67cc6d0880c31e49d55002d622a96ad0f7597cc8f9af64eeb936c292542c1903",
+    "fuentes/D0cb17fb5c-19-21.txt": "a26efdec9f5d2377fcf1c2de208eddedf4fdf1d9e579d05c2134ce1b99d53ff8",
+    "fuentes/D3a6426831-1-16.txt": "6f7f7940efe5bc6dd5dec6bb82565080382c6bd2354c6d4625461a2d1e668a0a",
+    "fuentes/D679e1181e-19-22.txt": "a78695105d9c638fcb52bdf40720193a8275c21710c0b511aeca18cd007667bf",
+    "fuentes/Dd2a1737de-19-21.txt": "46e345ecc02b19cdec722c426ca5e59d17f8eb4d070f30b11ae768acb955dd6f",
+    "fuentes/Dd3e88ca1d-1-16.txt": "6f6073f7d7d571347bd999e8fbd886595575822adc49916c61250a773e470a32",
+    "fuentes/Ddc11c14f9-1-16.txt": "50a3c7374511cd1138a38bc441fe72e41cb318381c00d4d75c501cb8ec3e104b"
+  }
+}

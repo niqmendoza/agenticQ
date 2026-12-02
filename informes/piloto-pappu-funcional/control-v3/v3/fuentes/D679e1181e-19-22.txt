@@ -1,0 +1,4 @@
+## Referenciado por
+
+* Recibe «usa» de [Consultar biblioteca de fuentes del proyecto](concepto-consultar-biblioteca-fuentes.md) — La biblioteca se consulta en el contexto de una presentación guardada.
+* Recibe «consume» de [Exportar una presentación a HTML](concepto-exportar-presentacion.md) — El título guardado puede reaparecer en la presentación que se exporta.

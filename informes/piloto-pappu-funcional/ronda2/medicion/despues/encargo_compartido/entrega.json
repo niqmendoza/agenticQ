@@ -1,0 +1,17 @@
+{
+  "etapa": "01-analisis",
+  "id": "ronda-5-encargo_compartido",
+  "archivos": {
+    "analisis.json": "64e26119d36e840687491a64425a424739e07c2b2ff9fcc8a25900b2a4567638",
+    "encargo.json": "ff4b84d1ac140c613e06c5b2ed17ceac928a3563eb59a7d2c49cf90ea2ef4037",
+    "fuentes/R-consultar-biblioteca-fuentes-17.txt": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc",
+    "fuentes/R-consultar-biblioteca-fuentes-26.txt": "9f92357b0aea32f2c72fefa331216f8ee0f446e5055cb144ec11dbb7ba8a6bcb",
+    "fuentes/R-exportar-presentacion-20.txt": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd",
+    "fuentes/R-exportar-presentacion-30.txt": "efc7debf4ee96d00f11bc794643453d5c86a9bf5134e63699bfd7b18097084cd",
+    "fuentes/R-exportar-presentacion-42.txt": "ecd6cab5561e283cb67166742dc82d74cc367fd922b03bbbfcc6d0a88c056a41",
+    "fuentes/R-guardar-reabrir-17.txt": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa",
+    "fuentes/R-guardar-reabrir-28.txt": "79e6c81f8402891d02e9085b06f89f1a2b75e79202f64859f1f641b136dbe468",
+    "reglas.json": "55ed963ca03e7caef9f2e790e8504fa50669f1acfbb58f5fe94732e20cac83d2",
+    "vinculos-ejecucion.json": "a0cd2b5e9caf39a7f0b683e2957d3d5840b63033b30663ca2f1366461a5c52a7"
+  }
+}

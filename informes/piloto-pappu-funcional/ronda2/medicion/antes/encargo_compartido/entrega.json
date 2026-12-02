@@ -1,0 +1,12 @@
+{
+  "etapa": "01-analisis",
+  "id": "ronda-5-encargo_compartido",
+  "archivos": {
+    "analisis.json": "0bb832d7b7226e76b3e73944231cc9ffdc07954315066ce938bd0e51ea431a81",
+    "encargo.json": "ff4b84d1ac140c613e06c5b2ed17ceac928a3563eb59a7d2c49cf90ea2ef4037",
+    "fuentes/R-consultar-biblioteca-fuentes-17.txt": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc",
+    "fuentes/R-exportar-presentacion-20.txt": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd",
+    "fuentes/R-guardar-reabrir-17.txt": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa",
+    "reglas.json": "7009adfd2f7b706ecd3b5904d3be8d26b3d6273d9eb8d25313e4843424b85fef"
+  }
+}

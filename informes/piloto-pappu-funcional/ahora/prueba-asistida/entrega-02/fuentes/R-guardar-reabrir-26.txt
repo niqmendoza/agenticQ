@@ -1,0 +1,8 @@
+## Criterio guardar-interrumpido
+
+**Estado del esperado** · propuesto
+**Dado** · La persona tiene una presentación abierta con un cambio sin confirmar.
+**Cuando** · La red se interrumpe antes de que llegue la confirmación del guardado.
+**Entonces** · El editor muestra la incidencia, conserva el cambio pendiente y no lo presenta como guardado.
+**Por confirmar** · ¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?
+* manual · persistencia L8-L10 · d6e4b02ee823 · docs/PappU/project-persistence.md [^0982a8932a625d6b]

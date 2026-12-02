@@ -1,0 +1,208 @@
+{
+  "revision": "e8f11373bc8e1f6f2a20595e8ecb88fa7e256e3c25ac673bf40f6bdc77b42288",
+  "consultas": [],
+  "extractos": [
+    {
+      "archivo": "R-guardar-reabrir-17.txt",
+      "original": "funcional/guardar-reabrir.md",
+      "sha256_original": "edc9bcea1740dd554f214a9c9531810064b32565386181ba11c104b0fc37d035",
+      "desde": 17,
+      "hasta": 26,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-exportar-presentacion-20.txt",
+      "original": "funcional/exportar-presentacion.md",
+      "sha256_original": "67e17c04681382cef7c152c172bb4b41d9dc358118dec8f656038fa06bd038d7",
+      "desde": 20,
+      "hasta": 28,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-consultar-biblioteca-fuentes-17.txt",
+      "original": "funcional/consultar-biblioteca-fuentes.md",
+      "sha256_original": "f1f832aeacddf9e46e868fa9698e8dd9ae6ded1527c575ffe5746ee3a9bff9d4",
+      "desde": 17,
+      "hasta": 24,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-guardar-reabrir-28.txt",
+      "original": "funcional/guardar-reabrir.md",
+      "sha256_original": "edc9bcea1740dd554f214a9c9531810064b32565386181ba11c104b0fc37d035",
+      "desde": 28,
+      "hasta": 35,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-exportar-presentacion-30.txt",
+      "original": "funcional/exportar-presentacion.md",
+      "sha256_original": "67e17c04681382cef7c152c172bb4b41d9dc358118dec8f656038fa06bd038d7",
+      "desde": 30,
+      "hasta": 40,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-consultar-biblioteca-fuentes-26.txt",
+      "original": "funcional/consultar-biblioteca-fuentes.md",
+      "sha256_original": "f1f832aeacddf9e46e868fa9698e8dd9ae6ded1527c575ffe5746ee3a9bff9d4",
+      "desde": 26,
+      "hasta": 34,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-exportar-presentacion-42.txt",
+      "original": "funcional/exportar-presentacion.md",
+      "sha256_original": "67e17c04681382cef7c152c172bb4b41d9dc358118dec8f656038fa06bd038d7",
+      "desde": 42,
+      "hasta": 49,
+      "origen": "criterio_funcional"
+    },
+    {
+      "archivo": "R-consultar-biblioteca-fuentes-36.txt",
+      "original": "funcional/consultar-biblioteca-fuentes.md",
+      "sha256_original": "f1f832aeacddf9e46e868fa9698e8dd9ae6ded1527c575ffe5746ee3a9bff9d4",
+      "desde": 36,
+      "hasta": 43,
+      "origen": "criterio_funcional"
+    }
+  ],
+  "pendientes": [],
+  "total_pendientes_motor": 0,
+  "cerebro_origen": {
+    "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "app": "PappU",
+    "pendientes": 17,
+    "entrega_sha256": "e8f11373bc8e1f6f2a20595e8ecb88fa7e256e3c25ac673bf40f6bdc77b42288",
+    "okf_version": "0.2"
+  },
+  "funcional": {
+    "historias": {
+      "guardar-reabrir": {
+        "titulo": "Guardar y reabrir una presentación",
+        "actor": "persona propietaria de una presentación",
+        "objetivo": "guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta",
+        "valor": "retomar el mismo trabajo con la versión confirmada",
+        "ruta": "funcional/guardar-reabrir.md"
+      },
+      "exportar-presentacion": {
+        "titulo": "Exportar una presentación",
+        "actor": "persona que prepara una presentación",
+        "objetivo": "descargar el HTML de la presentación para poder abrirlo sin conexión",
+        "valor": "presentar el contenido sin depender del editor ni de la red",
+        "ruta": "funcional/exportar-presentacion.md"
+      },
+      "consultar-biblioteca-fuentes": {
+        "titulo": "Consultar la biblioteca de fuentes de un proyecto",
+        "actor": "persona propietaria del proyecto",
+        "objetivo": "consultar las fuentes disponibles y los previews cuando estén listos",
+        "valor": "identificar qué documentación puedo utilizar para el proyecto",
+        "ruta": "funcional/consultar-biblioteca-fuentes.md"
+      }
+    },
+    "recorridos": {
+      "guardar-reabrir": {
+        "historia": "guardar-reabrir",
+        "criterios": {
+          "reabrir-guardado": {
+            "estado": "propuesto",
+            "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+            "fuente": {
+              "path": "funcional/guardar-reabrir.md",
+              "start": 22,
+              "end": 22,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?"
+          },
+          "guardar-interrumpido": {
+            "estado": "propuesto",
+            "sha256": "c350fcce527e4124f973b86de06ec7f0d3e93b644acbcebb321d3e412b3f7e42",
+            "fuente": {
+              "path": "funcional/guardar-reabrir.md",
+              "start": 33,
+              "end": 33,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?"
+          }
+        }
+      },
+      "exportar-presentacion": {
+        "historia": "exportar-presentacion",
+        "criterios": {
+          "descarga-html-explicita": {
+            "estado": "aprobado",
+            "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+            "fuente": {
+              "path": "funcional/exportar-presentacion.md",
+              "start": 25,
+              "end": 25,
+              "locator": "**Entonces**"
+            }
+          },
+          "html-offline": {
+            "estado": "propuesto",
+            "sha256": "50393ab473b79a94625ddcae69d29dbc9bff474822fbf6feb31e1bbad2f35efd",
+            "fuente": {
+              "path": "funcional/exportar-presentacion.md",
+              "start": 35,
+              "end": 35,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?"
+          },
+          "pdf-habilitacion": {
+            "estado": "pendiente",
+            "sha256": "9c89371308db417dcfe824c210be725088a211408bb11a6b02a37d076c771a28",
+            "fuente": {
+              "path": "funcional/exportar-presentacion.md",
+              "start": 47,
+              "end": 47,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI."
+          }
+        }
+      },
+      "consultar-biblioteca-fuentes": {
+        "historia": "consultar-biblioteca-fuentes",
+        "criterios": {
+          "biblioteca-capacidad-activa": {
+            "estado": "propuesto",
+            "sha256": "c36f8f2cdf824afe5a0ca6ee9e9aeeb65b4023610e07aedccb8b1e796119ab41",
+            "fuente": {
+              "path": "funcional/consultar-biblioteca-fuentes.md",
+              "start": 22,
+              "end": 22,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?"
+          },
+          "catalogo-versiones-elegibles": {
+            "estado": "propuesto",
+            "sha256": "4a609baa1e1326f9a9ae1a43fa563f83bd026a32643b0731854e69000c40ee2b",
+            "fuente": {
+              "path": "funcional/consultar-biblioteca-fuentes.md",
+              "start": 31,
+              "end": 31,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?"
+          },
+          "preview-textual": {
+            "estado": "propuesto",
+            "sha256": "b5578a571cf170d608690ca0b2d813bf70d084de03955792a12b95fa26795656",
+            "fuente": {
+              "path": "funcional/consultar-biblioteca-fuentes.md",
+              "start": 41,
+              "end": 41,
+              "locator": "**Entonces**"
+            },
+            "pregunta": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?"
+          }
+        }
+      }
+    }
+  }
+}

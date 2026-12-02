@@ -98,7 +98,11 @@ def navegacion(rows):
         root = ETAPA / "salidas" / key
         receipt = leer(root / "entrega.json")
         archivos = receipt.get("archivos", {})
-        path = root / ("contexto-qc.json" if "contexto-qc.json" in archivos else "contexto.json")
+        nombre = next(
+            (name for name in ("contexto-funcional.json", "contexto-qc.json", "contexto.json") if name in archivos),
+            "contexto.json",
+        )
+        path = root / nombre
         expected = archivos.get(path.name)
         if path.is_symlink() or not path.is_file() or not expected or huella(path) != expected:
             contextos_sin_integridad.append(key)
@@ -112,6 +116,11 @@ def navegacion(rows):
         for entry in data.get("entradas", data.get("evidencia", [])):
             if "texto" in entry:
                 fragmentos[(entry["archivo"], entry["desde"], entry["hasta"], entry["texto"])] += 1
+        funcionales = data.get("fragmentos", {}).values() if nombre == "contexto-funcional.json" else []
+        if nombre == "contexto-funcional.json" and "fragmento" in data:
+            funcionales = [data["fragmento"]]
+        for entry in funcionales:
+            fragmentos[(entry["fuente"], entry["desde"], entry["hasta"], entry["texto"])] += 1
     return {
         "contextos_verificados": len(navegadas) - len(contextos_sin_integridad),
         "caracteres_contexto_publicado": caracteres,
@@ -171,6 +180,14 @@ def escribir_reporte(path, report):
             f"- Relaciones entre áreas · {grafo['relaciones_entre_areas']}",
             f"- Conceptos aislados · {len(grafo['conceptos_aislados'])}",
         ]
+    if funcional := report.get("funcional"):
+        lines += [
+            "", "## Historias funcionales", "",
+            f"- Historias y criterios · {funcional['historias']} y {funcional['criterios']}",
+            f"- Criterios por confirmar · {funcional['pendientes']}",
+            f"- Discrepancias observadas · {funcional['discrepancias']}",
+            f"- Casos para revisar · {funcional['casos_a_revisar']}",
+        ]
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
@@ -204,6 +221,7 @@ def operar(args, salida, logs, resumen):
         "ids_actividad": [folder.name for folder in dirs], "actividad_omitida": omitted,
         "duracion_script_s": round(sum(row.get("duracion_segundos", 0) for row in rows), 3),
         "actividad": rows, "consumo": usage, "navegacion": nav, "okf": structural, "recuperacion": retrieval,
+        **({"funcional": manifest["funcional"]} if "funcional" in manifest else {}),
     }
     write_json(salida / "diagnostico.json", report)
     escribir_reporte(salida / "diagnostico.md", report)

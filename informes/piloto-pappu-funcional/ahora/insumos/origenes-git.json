@@ -1,0 +1,92 @@
+{
+  "persistencia": {
+    "git_path": "docs/PappU/project-persistence.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 61,
+    "git_hasta": 69,
+    "blob_archivo_sha256": "af2f59bdc3f9a7a66db6d6e63f09635f83d2fd116420ce8d26e0e1f941f54669",
+    "transcripcion": "fuentes/persistencia.md",
+    "transcripcion_inicio": 4
+  },
+  "persistencia-validacion": {
+    "git_path": "docs/PappU/project-persistence.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 94,
+    "git_hasta": 96,
+    "blob_archivo_sha256": "af2f59bdc3f9a7a66db6d6e63f09635f83d2fd116420ce8d26e0e1f941f54669",
+    "transcripcion": "fuentes/persistencia-validacion.md",
+    "transcripcion_inicio": 4
+  },
+  "html-decision-export": {
+    "git_path": "QA.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 185,
+    "git_hasta": 191,
+    "blob_archivo_sha256": "32113be13f02968225d710aa5e0cd478856b12d9c6708e1da9842d39a0eb90b2",
+    "transcripcion": "fuentes/html-decision-export.md",
+    "transcripcion_inicio": 4
+  },
+  "html-decision-formatos": {
+    "git_path": "QA.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 292,
+    "git_hasta": 295,
+    "blob_archivo_sha256": "32113be13f02968225d710aa5e0cd478856b12d9c6708e1da9842d39a0eb90b2",
+    "transcripcion": "fuentes/html-decision-formatos.md",
+    "transcripcion_inicio": 4
+  },
+  "html-contrato": {
+    "git_path": "docs/PappU/poc-spec.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 17,
+    "git_hasta": 19,
+    "blob_archivo_sha256": "f89792c9a6195163d6d893668d212ef553f5a7affebfc46e06669ca1887d6ebe",
+    "transcripcion": "fuentes/html-contrato.md",
+    "transcripcion_inicio": 4
+  },
+  "html-evaluacion": {
+    "git_path": "docs/PappU/evaluation.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 34,
+    "git_hasta": 37,
+    "blob_archivo_sha256": "ba7c51f9672a7d17a9244fec4fd058caded6bb7c975b01b3d48485a0475d170b",
+    "transcripcion": "fuentes/html-evaluacion.md",
+    "transcripcion_inicio": 4
+  },
+  "html-qa": {
+    "git_path": "docs/PappU/qa-report.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 145,
+    "git_hasta": 150,
+    "blob_archivo_sha256": "04eb7dbae3059d37d4787a7eb90b0082dc896b1870fde267085ef9709dfada6e",
+    "transcripcion": "fuentes/html-qa.md",
+    "transcripcion_inicio": 4
+  },
+  "pdf-hoja-ruta": {
+    "git_path": "docs/PappU/production-roadmap.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 167,
+    "git_hasta": 169,
+    "blob_archivo_sha256": "46ae6efa9a2e8cc175ba7f23bce5a5e29020f82941969a97c7bb5800c2023ad9",
+    "transcripcion": "fuentes/pdf-hoja-ruta.md",
+    "transcripcion_inicio": 4
+  },
+  "biblioteca-catalogo": {
+    "git_path": "docs/PappU/source-library-contract.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 5,
+    "git_hasta": 17,
+    "blob_archivo_sha256": "21cc02bd05d6864287fd1dd098bd6fab08441ef65335f27b0b32fba7e8c4920d",
+    "transcripcion": "fuentes/biblioteca-catalogo.md",
+    "transcripcion_inicio": 4
+  },
+  "biblioteca-panel": {
+    "git_path": "docs/PappU/source-library-contract.md",
+    "git_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "git_desde": 23,
+    "git_hasta": 25,
+    "blob_archivo_sha256": "21cc02bd05d6864287fd1dd098bd6fab08441ef65335f27b0b32fba7e8c4920d",
+    "transcripcion": "fuentes/biblioteca-panel.md",
+    "transcripcion_inicio": 4
+  }
+}

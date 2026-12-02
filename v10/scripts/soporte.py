@@ -40,9 +40,9 @@ def paquete_documental(corpus, consultas, max_chars, logs, conservar_indice=Fals
         ]
         if conservar_indice:
             base.extend(["--log-dir", str(navegacion)])
-        for nombre, parametros in [
-            ("index", [str(corpus.resolve())]),
-            (
+        tareas = [("index", [str(corpus.resolve())])]
+        if consultas:
+            tareas.append((
                 "pack",
                 [
                     "--matched-sections",
@@ -51,8 +51,8 @@ def paquete_documental(corpus, consultas, max_chars, logs, conservar_indice=Fals
                     "--max-chars",
                     str(max_chars),
                 ],
-            ),
-        ]:
+            ))
+        for nombre, parametros in tareas:
             archivo = tmp / f"{nombre}.json"
             with archivo.open("w") as salida_motor:
                 proceso = subprocess.run(
@@ -72,6 +72,9 @@ def paquete_documental(corpus, consultas, max_chars, logs, conservar_indice=Fals
                 raise ValueError(datos.get("error", f"Falló {nombre}"))
             if nombre == "index":
                 write_json(logs / "indice.json", datos)
+    if not consultas:
+        return {"revision": datos["revision"], "queries": [], "sources": {}, "passages": [],
+                "pending": [], "pending_total": 0}
     return datos
 
 

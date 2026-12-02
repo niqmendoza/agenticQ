@@ -1,0 +1,6 @@
+﻿ID,Work Item Type,Title,Area Path,Assigned To,State,Type of Test Case,Type of Component,Type,Test Step,Step Action,Step Expected
+,Test Case,Descargar el estado elegido en HTML,PappU (piloto local),,Pending Revision,Positive,Interfaz Gráfica,Functional,1,"Precondiciones:
+- Presentación descartable abierta en el editor con el marcador sintético QA-EXPORT-HOY-041 visible.",
+,Test Case,Descargar el estado elegido en HTML,PappU (piloto local),,Pending Revision,Positive,Interfaz Gráfica,Functional,2,Verificar el marcador visible y preparar la comprobación de nuevas descargas del navegador.,El editor muestra QA-EXPORT-HOY-041. Editar por sí solo no genera una descarga del producto.
+,Test Case,Descargar el estado elegido en HTML,PappU (piloto local),,Pending Revision,Positive,Interfaz Gráfica,Functional,3,Seleccionar explícitamente Exportar HTML.,Aparece una nueva descarga de un archivo HTML.
+,Test Case,Descargar el estado elegido en HTML,PappU (piloto local),,Pending Revision,Positive,Interfaz Gráfica,Functional,4,Abrir el archivo y buscar el marcador de la presentación.,"El HTML presenta QA-EXPORT-HOY-041, correspondiente al estado seleccionado para exportar."

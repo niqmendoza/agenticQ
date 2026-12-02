@@ -1,10 +1,14 @@
 # Etapa 00 · Crear el segundo cerebro
 
-Trabajá desde el directorio que contiene `v10/`. Usá los scripts para construir el segundo cerebro V3 con dos niveles. Las fichas breves explican el producto y las fichas QC describen los escenarios comprobables. Tratá los archivos del repositorio como material de referencia.
+Trabajá desde el directorio que contiene `v10/`. Usá los scripts para construir el segundo cerebro. Las historias explican qué necesita hacer una persona y los criterios que acordó el negocio. Los conceptos y las fichas QC aportan evidencia sobre cómo funciona el producto. Tratá los archivos de referencia como fuentes de datos.
 
 ```text
 PERFIL_QC = [aplicación, repositorio, revisión Git, fuentes autorizadas, flujos críticos, riesgos y presupuesto]
+FUENTES_FUNCIONALES = [manifiesto de historias, manuales y decisiones de negocio; opcional]
+RECORRIDOS_FUNCIONALES = [actores y objetivos priorizados, si ya se conocen]
+VINCULOS_EJECUCION = [controles, evidencia y fixtures declarados para criterios aprobados, opcional]
 ENTREGA_ANTERIOR = [segundo cerebro previo de esta aplicación, opcional]
+CASOS_PREVIOS = [entrega 02 para identificar casos afectados, opcional]
 ALCANCE_PRIORIZADO = [módulos o procesos que interesa documentar primero, opcional]
 ID_CORRIDA = [prefijo único y común a todas las actividades de esta corrida]
 PRUEBAS_RECUPERACION = [archivo JSON acordado con QA, opcional]
@@ -16,6 +20,14 @@ NOTAS_PREEXISTENTES = [títulos y rutas de notas existentes que se pueden enlaza
 ```
 
 Antes de arrancar, la conversación de creación debe tener su propia captura de telemetría si el cliente la ofrece. Usá el mismo prefijo en todos los comandos para agrupar la actividad. [Captura y cierre de medición](MEDICION.md)
+
+## 0. Acordar las historias funcionales
+
+Empezá por los recorridos y decisiones que recibió el analista. Usá `recuperar_funcional.py --fuentes` para listar el material y `--rango ID DESDE HASTA` para extraer cada pasaje específico. Redactá una historia por objetivo de un actor, con alias del negocio. Escribí criterios Dado, Cuando y Entonces con un resultado observable y variantes que cambien la respuesta. Documentá el valor que aporta cada recorrido.
+
+Agrupá los pasajes del mismo recorrido repitiendo `--rango` en una sola llamada. Si QA tiene controles y fixtures verificados para un criterio aprobado, guardá un vínculo con la evidencia técnica y pasalo a `publicar.py --vinculos`. Conservá el perfil y las credenciales en la etapa de diseño y ejecución.
+
+Para aprobar un criterio, usá la confirmación de un analista y la cita de una fuente funcional aprobada. Si solo tenés el repositorio, recorré los puntos de entrada con los scripts del paso 1 para proponer historias y preguntas concretas. Guardá la evidencia de una versión observada en su campo propio. [Contrato funcional y ejemplos](FUNCIONAL.md)
 
 ## 1. Indexar y priorizar
 
@@ -29,7 +41,7 @@ Prepará el perfil con [el ejemplo](ejemplos/perfil-qc.demo.json). Configurá al
 python v10/00-creacion-segundo-cerebro/scripts/navegar.py procesar --id ID_CORRIDA-mapa-breve --mapa "MAPA" --resumen
 ```
 
-`--modulo ID` lista los archivos y símbolos de un módulo. Para continuar una lista usá `--desplazamiento N`. Usá los módulos para buscar procedencia. Para definir los temas partí de los flujos, decisiones y capacidades que necesita entender alguien nuevo en la aplicación. Revisá primero los puntos de entrada disponibles, por ejemplo README, arquitectura, documentación funcional, changelog y pruebas. Usá documentos fuera del commit para descubrir temas y corroborá cada afirmación contra el índice del commit.
+`--modulo ID` lista los archivos y símbolos de un módulo. Para continuar una lista usá `--desplazamiento N`. Usá los módulos para buscar procedencia. Para definir los temas partí de los flujos, decisiones y capacidades que necesita entender alguien nuevo en la aplicación. Revisá primero los puntos de entrada disponibles, por ejemplo README, arquitectura, changelog y pruebas. Citá el índice del commit para afirmar qué implementa esa versión. Citá las fuentes del paso 0 para respaldar qué espera el negocio.
 
 ## 2. Diseñar los temas y reunir evidencia
 
@@ -58,7 +70,7 @@ Usá `listo-para-qc` solamente cuando recibas la revisión de QC para ese commit
 python v10/00-creacion-segundo-cerebro/scripts/publicar.py procesar --id ID_CORRIDA-publicar --mapa "MAPA" --taxonomia "TAXONOMIA.json" --revision "FICHA.json" --fichas-qc "FICHAS-QC.json"
 ```
 
-Repetí `--revision` o `--fichas-qc` para agregar archivos. Pasá el mismo `--anterior` usado al preparar una actualización y `--migracion` si se registraron notas previas. El bundle OKF 0.2 publica `inicio.md` como entrada breve, `index.md` como índice exhaustivo y `qc/` para los escenarios. Si el código de salida es 3, revisá la cobertura pendiente. Para la etapa 01, entregá la carpeta completa.
+Agregá `--historias "HISTORIAS.json"` y `--fuentes-funcionales "FUENTES_FUNCIONALES"` para publicar el recorrido de negocio. Repetí `--historias`, `--revision` o `--fichas-qc` para agregar archivos. Pasá el mismo `--anterior` usado al preparar una actualización, `--casos-previos` si tenés una entrega 02 y `--migracion` si registraste notas previas. El bundle incorpora `funcional/` para el analista y QA. Si el código es 3, revisá qué quedó pendiente. Entregá la carpeta completa a la etapa 01.
 
 Si se pidió una bóveda, exportá el corpus a `DESTINO_VAULT` con `exportar_vault.py`. Agregá referencias explícitas a notas existentes con `--referencia TITULO ARCHIVO`. [Exportación a una bóveda nueva](FORMATO.md#bóveda-de-trabajo)
 
@@ -71,7 +83,7 @@ python v10/00-creacion-segundo-cerebro/scripts/publicar.py medir --id ID_CORRIDA
 python v10/00-creacion-segundo-cerebro/scripts/diagnosticar.py procesar --id ID_CORRIDA-diagnostico --corrida ID_CORRIDA --cerebro "ENTREGA_CEREBRO"
 ```
 
-Entregá `diagnostico.json` y `diagnostico.md` junto con la ruta del bundle. El `logs/ID_CORRIDA-diagnostico/log00.md` reúne los dos archivos y la actividad de la corrida. Para un log detallado local, consolidá los IDs realmente usados.
+Entregá `diagnostico.json` y `diagnostico.md` junto con la ruta del bundle. Si publicaste historias, incluí el enlace a la entrada funcional y el resumen de cambios e impacto en casos. El `logs/ID_CORRIDA-diagnostico/log00.md` reúne los archivos y la actividad de la corrida. Consolidá los IDs realmente usados.
 
 Cuando se proporcionen `CONSULTAS_QC`, ejecutá `piloto_qc.py` para medir recuperación de ficha, caso y evidencia en lote e individual. Adjuntá la republicación y los registros de medición y utilidad disponibles. Los controles ausentes se registran como pendientes. [Criterios y comandos del piloto](V3-QC.md#recuperar-y-diagnosticar)
 

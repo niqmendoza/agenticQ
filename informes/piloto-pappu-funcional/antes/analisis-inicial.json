@@ -1,0 +1,154 @@
+{
+  "revision": "82b3e68299bec6e59f3d82509049b86d5dd194313c5117c98f1d6910f485ea78",
+  "consultas": [
+    {
+      "query": "guardar reabrir presentación persistencia título revisión editor proyecto",
+      "matching_documents": 35,
+      "missing_terms": []
+    },
+    {
+      "query": "exportar presentación descarga HTML offline PDF formato editor",
+      "matching_documents": 26,
+      "missing_terms": [
+        "formato"
+      ]
+    },
+    {
+      "query": "biblioteca fuentes proyecto consultar listar fuentes privacidad editor",
+      "matching_documents": 46,
+      "missing_terms": [
+        "privacidad"
+      ]
+    }
+  ],
+  "extractos": [
+    {
+      "archivo": "D98f3dd78d-1-15.txt",
+      "original": "modulos/web/concepto-ui-editor.md",
+      "sha256_original": "a8990b4152e95fbd8b1f16185e0d0daaedb05cc7c336fe1630d74ba08a964661",
+      "desde": 1,
+      "hasta": 15
+    },
+    {
+      "archivo": "D0919b8821-1-15.txt",
+      "original": "modulos/web/concepto-ui-export.md",
+      "sha256_original": "92713379ec194267d73278882f46bc4acfeb2cf48cf52e7190f2a059277a2394",
+      "desde": 1,
+      "hasta": 15
+    },
+    {
+      "archivo": "D1257dbeaa-1-15.txt",
+      "original": "modulos/web/concepto-ui-sources.md",
+      "sha256_original": "a3293c6098c1d839716538fbfbf383330e69aacfd9b47b2caba8a4995c886a2f",
+      "desde": 1,
+      "hasta": 15
+    },
+    {
+      "archivo": "D82082a0a9-1-39.txt",
+      "original": "modulos/docs/index.md",
+      "sha256_original": "6319d6ff3e72fc2e8a509fa14379ba294d97b697da0b6e41161b5d366f49bc45",
+      "desde": 1,
+      "hasta": 39
+    },
+    {
+      "archivo": "Da4d31aa3a-1-13.txt",
+      "original": "modulos/docs/concepto-api-source-extract.md",
+      "sha256_original": "9f42cbbe65d08345ce57bd1bce38fe302faf964dae4bfa7d7bc11303cdad9f1d",
+      "desde": 1,
+      "hasta": 13
+    },
+    {
+      "archivo": "D90f38faa9-1-13.txt",
+      "original": "modulos/docs/concepto-api-meeting-analysis.md",
+      "sha256_original": "e3fdea5b79500c9a9479a91272233e945d21fde2a7efeaf8a501937b3c342413",
+      "desde": 1,
+      "hasta": 13
+    },
+    {
+      "archivo": "D000c652a9-1-13.txt",
+      "original": "modulos/docs/concepto-api-ai.md",
+      "sha256_original": "68b86876f1013ab0c563240f401e1e25ed10f4ca2ba89d5d0d02259b52184fb0",
+      "desde": 1,
+      "hasta": 13
+    },
+    {
+      "archivo": "D0257eefab-1-17.txt",
+      "original": "modulos/docs/concepto-api-templates-flujo.md",
+      "sha256_original": "2e0abbb457e536bc3edbdbef62c2372ed99515e654e948c779a50dbdafccd763",
+      "desde": 1,
+      "hasta": 17
+    },
+    {
+      "archivo": "D3ecae719d-1-17.txt",
+      "original": "modulos/docs/concepto-api-templates.md",
+      "sha256_original": "017ad46973f7317e5b4b327fb14c0c87754a4a3c95811ec3ef2f9cb4922dcce2",
+      "desde": 1,
+      "hasta": 17
+    }
+  ],
+  "pendientes": [
+    {
+      "path": "modulos/docs/concepto-api-sources-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-pdf-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-pdf.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-meetings-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-revisions-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-datasets.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-projects-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-revisions.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-assets-flujo.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-project-detail.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    },
+    {
+      "path": "modulos/docs/concepto-api-assets.md",
+      "reason": "linked-not-expanded",
+      "support": 0.707
+    }
+  ],
+  "total_pendientes_motor": 56,
+  "cerebro_origen": {
+    "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "app": "PappU",
+    "pendientes": 8,
+    "entrega_sha256": "bc38b7e24be0b6539285581fb723c4cdc557dc44a7253f96f0029575f2d52aa9",
+    "okf_version": "0.2"
+  }
+}

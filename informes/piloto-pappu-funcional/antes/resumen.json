@@ -1,0 +1,111 @@
+{
+  "harness_git": "b1fc51c",
+  "app_commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "bundle": "v10/00-creacion-segundo-cerebro/salidas/pappu-v10-publicado",
+  "bundle_entrega_sha256": "bc38b7e24be0b6539285581fb723c4cdc557dc44a7253f96f0029575f2d52aa9",
+  "aislamiento": "Copia de v10 obtenida con git archive; bundle anterior como única fuente de conocimiento; sin acceso al runtime de PappU.",
+  "modo": "Consulta temática de etapa 01 sobre el corpus real archivado. Las reglas documentadas por el motor no equivalen a aprobación funcional.",
+  "comandos": [
+    "git archive b1fc51c v10 | tar -x -C \"$COPIA\"",
+    "python3 \"$COPIA/v10/01-analisis/scripts/analizar.py\" procesar --id pappu-base-inicial --cerebro \"$BUNDLE\" --encargo \"$EVIDENCIA/encargo.json\" --max-chars 16000 --conservar-indice",
+    "python3 \"$COPIA/v10/01-analisis/scripts/analizar.py\" procesar --id pappu-base-cerrado --base \"$BASE\" --indice \"$INDICE\" --revision \"$EVIDENCIA/revision.json\" --max-chars 4000 --agregar-rango modulos/docs/concepto-api-pdf-flujo.md 1 13 --agregar-rango modulos/docs/concepto-api-pdf.md 1 13 --agregar-rango modulos/docs/concepto-api-projects-flujo.md 1 13 --agregar-rango modulos/docs/concepto-api-revisions-flujo.md 1 13 --agregar-rango modulos/docs/concepto-api-sources-flujo.md 1 13 --agregar-rango modulos/docs/concepto-api-sources.md 1 13 --agregar-rango modulos/web/concepto-ui-sources-flujo.md 1 13"
+  ],
+  "inicial": {
+    "presupuesto_caracteres_paquete_motor": 16000,
+    "caracteres_json_motor": 15927,
+    "bytes_json_motor": 16045,
+    "extractos": 9,
+    "caracteres_texto_extraido": 10380,
+    "candidatos_motor_pendientes": 56,
+    "conceptos_nucleares_recuperados": {
+      "guardar-reabrir": true,
+      "exportar-presentacion": true,
+      "biblioteca-fuentes": true
+    },
+    "rutas": [
+      {
+        "original": "modulos/web/concepto-ui-editor.md",
+        "desde": 1,
+        "hasta": 15
+      },
+      {
+        "original": "modulos/web/concepto-ui-export.md",
+        "desde": 1,
+        "hasta": 15
+      },
+      {
+        "original": "modulos/web/concepto-ui-sources.md",
+        "desde": 1,
+        "hasta": 15
+      },
+      {
+        "original": "modulos/docs/index.md",
+        "desde": 1,
+        "hasta": 39
+      },
+      {
+        "original": "modulos/docs/concepto-api-source-extract.md",
+        "desde": 1,
+        "hasta": 13
+      },
+      {
+        "original": "modulos/docs/concepto-api-meeting-analysis.md",
+        "desde": 1,
+        "hasta": 13
+      },
+      {
+        "original": "modulos/docs/concepto-api-ai.md",
+        "desde": 1,
+        "hasta": 13
+      },
+      {
+        "original": "modulos/docs/concepto-api-templates-flujo.md",
+        "desde": 1,
+        "hasta": 17
+      },
+      {
+        "original": "modulos/docs/concepto-api-templates.md",
+        "desde": 1,
+        "hasta": 17
+      }
+    ],
+    "paquete_motor_sha256": "ba275364b397c4ae0a7a61a94045737b4001ff7b87dd7341b6b9998127f11d5b"
+  },
+  "cerrado": {
+    "ampliaciones": 1,
+    "rangos_nuevos": 7,
+    "rutas_ampliadas": [
+      "modulos/docs/concepto-api-pdf-flujo.md",
+      "modulos/docs/concepto-api-pdf.md",
+      "modulos/docs/concepto-api-projects-flujo.md",
+      "modulos/docs/concepto-api-revisions-flujo.md",
+      "modulos/docs/concepto-api-sources-flujo.md",
+      "modulos/docs/concepto-api-sources.md",
+      "modulos/web/concepto-ui-sources-flujo.md"
+    ],
+    "extractos_totales": 16,
+    "caracteres_texto_extraido_total": 14919,
+    "caracteres_texto_extraido_nuevo": 4539,
+    "reglas_documentadas": 3,
+    "criterios_borrador": 8,
+    "casos_manuales": 8,
+    "casos_disenados": 3,
+    "casos_condicionales": 1,
+    "casos_candidatos": 1,
+    "casos_pendientes": 3,
+    "casos_ejecutados": 0
+  },
+  "telemetria": {
+    "tokens_entrada": null,
+    "tokens_salida": null,
+    "tokens_cache": null,
+    "tokenizador_estatico": null,
+    "motivo": "No hubo exportación nativa. Los intérpretes disponibles no tenían tiktoken para un conteo estático local."
+  },
+  "limites": [
+    "El presupuesto del primer JSON y el texto extraído acumulado son mediciones diferentes.",
+    "Los metadatos, el prompt y el contenido ajeno al paquete no forman parte del conteo de texto.",
+    "Los hechos del bundle estaban en borrador. El nivel de respaldo se indica por criterio.",
+    "Los casos se diseñaron por escrito y no se ejecutaron."
+  ]
+}

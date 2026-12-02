@@ -1,0 +1,170 @@
+{
+  "documentos": {
+    "persistencia": {
+      "id": "persistencia",
+      "archivo": "fuentes/persistencia.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+      "sha256": "fca98a1c74a3a5aea54a1db9f564581182b91b14eadd4bf33bd4f7efde58b408",
+      "redacciones": 0
+    },
+    "persistencia-validacion": {
+      "id": "persistencia-validacion",
+      "archivo": "fuentes/persistencia-validacion.md",
+      "tipo": "observacion",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/project-persistence.md",
+      "sha256": "e56c566abd4c1422913e94653fe3ca27a57254fa0fccf8fcdb25e25b32457f83",
+      "redacciones": 0
+    },
+    "html-decision-export": {
+      "id": "html-decision-export",
+      "archivo": "fuentes/html-decision-export.md",
+      "tipo": "decision",
+      "estado": "aprobada",
+      "version": "d6e4b02ee823 · QA.md",
+      "sha256": "177bca989cc5d307aa54b10da13bc3007ebf6d48ad04fcc13fbf7e6602bf10b2",
+      "redacciones": 0,
+      "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+    },
+    "html-decision-formatos": {
+      "id": "html-decision-formatos",
+      "archivo": "fuentes/html-decision-formatos.md",
+      "tipo": "decision",
+      "estado": "aprobada",
+      "version": "d6e4b02ee823 · QA.md",
+      "sha256": "5558de5db8771d2a9ef8283bb55f11724ac9af98bdf111f09a47747ecfbb0f52",
+      "redacciones": 0,
+      "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+    },
+    "html-contrato": {
+      "id": "html-contrato",
+      "archivo": "fuentes/html-contrato.md",
+      "tipo": "historia",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/poc-spec.md",
+      "sha256": "1e073a0e288fc0784838a27b3f976b944a32609035e96a31470019f6a246e2fe",
+      "redacciones": 0
+    },
+    "html-evaluacion": {
+      "id": "html-evaluacion",
+      "archivo": "fuentes/html-evaluacion.md",
+      "tipo": "historia",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/evaluation.md",
+      "sha256": "77568986ed7de3265fa445a80963f9b25c73ab03f7bfc625313b482e6159c701",
+      "redacciones": 0
+    },
+    "html-qa": {
+      "id": "html-qa",
+      "archivo": "fuentes/html-qa.md",
+      "tipo": "observacion",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/qa-report.md",
+      "sha256": "63d97db154fd2dd1d67bb417853b53f1a9d97c5e306878f9b2df9aa271b189e0",
+      "redacciones": 0
+    },
+    "pdf-hoja-ruta": {
+      "id": "pdf-hoja-ruta",
+      "archivo": "fuentes/pdf-hoja-ruta.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/production-roadmap.md",
+      "sha256": "fd733ba2c1ccdfbb141424440606d91873eaaade8bbefa84796a88cec6ceed7e",
+      "redacciones": 0
+    },
+    "biblioteca-catalogo": {
+      "id": "biblioteca-catalogo",
+      "archivo": "fuentes/biblioteca-catalogo.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+      "sha256": "fcd2407f6ad068d7a6bec4f6450472e9d2636377a58837ffd7b89e8359f1c7ba",
+      "redacciones": 0
+    },
+    "biblioteca-panel": {
+      "id": "biblioteca-panel",
+      "archivo": "fuentes/biblioteca-panel.md",
+      "tipo": "manual",
+      "estado": "referencia",
+      "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md",
+      "sha256": "176ef4ebfa18067ab30f2cc48e4db1ddf52f6f809bf5b7794e6c9208916536ea",
+      "redacciones": 0
+    }
+  },
+  "fragmentos": {
+    "c5548b38c37d00bd76a94930baa1fb2ddbd5536c664ac88ed0ba0dfe56189ac2": {
+      "fuente": "persistencia",
+      "desde": 4,
+      "hasta": 7,
+      "texto": "## Criterios de aceptación\n\n- Crear, editar, recargar y abrir una presentación desde otra sesión de la misma cuenta.\n- Aislamiento entre cuentas y organizaciones, incluido administrador sin propiedad."
+    },
+    "2480fd56026d0a3bf649955cd1acb147743739314ede29665fc6cbd886eeb682": {
+      "fuente": "persistencia-validacion",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "Casos verificados: propietario/admin/organizaciones aislados; dos escrituras sobre la misma base producen un ganador y un conflicto; reintento de creación concurrente o respuesta perdida no duplica revisión; clave reutilizada con otro contenido/proyecto rechazada; validaciones rechazadas conservan documento/historial; límites de body, CSRF y cuenta temporal; borrador/diagnóstico preservados al seguir editando; salida y recarga explícitas; guardar/abrir desde otra sesión; legacy intacto."
+    },
+    "0982a8932a625d6b9b700f0a10438ded54e0883b296001b035475bad09a71372": {
+      "fuente": "persistencia",
+      "desde": 8,
+      "hasta": 10,
+      "texto": "- Revisiones/recibos atómicos, carreras y reintentos sin doble efecto.\n- Red caída o conflicto visibles; no afirmar guardado antes del recibo ni sobrescribir borradores.\n- Navegación/cierre con cambios pendientes protegido; preservar undo/redo local."
+    },
+    "b952cde89a478cfcf1de839fbfd59dce16ac9b8909439c8cbbc75fa662da8ba1": {
+      "fuente": "html-decision-export",
+      "desde": 4,
+      "hasta": 10,
+      "texto": "### Q-027 — ¿El modelo debe interpretar el diseño final para generar el HTML?\n\n- **Estado:** Acordada.\n- **Respuesta:** No como paso de reconstrucción. La IA, las acciones manuales y el inspector modificarán el mismo documento JSON tipado. El renderer mostrará ese documento como HTML durante toda la edición y el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite.\n- **Rol de la IA:** generar la composición inicial, proponer operaciones semánticas y, opcionalmente, revisar problemas como desbordes o contraste. No deberá deducir al final posiciones y estilos desde una captura o DOM libre.\n- **Motivo:** la reinterpretación final sería no determinista y podría mover elementos, perder datos de gráficos, cambiar animaciones o introducir HTML inseguro. Una compilación determinista permite undo/redo, colaboración, versionado, pruebas y fidelidad entre canvas, presentación y exportación.\n- **Control del usuario:** la previsualización HTML interna se actualizará mientras edita, pero no se creará una descarga, publicación ni versión exportada automáticamente. El usuario podrá continuar modificando cuanto quiera y decidirá explícitamente cuándo ejecutar `Exportar HTML`."
+    },
+    "c6aa274a73f2ca0176ab710b265c782ef7a4a02e65e964e0f85e21810359441b": {
+      "fuente": "html-decision-formatos",
+      "desde": 4,
+      "hasta": 7,
+      "texto": "### Q-022 — ¿Qué formatos de salida tendrá el producto?\n\n- **Estado:** Acordada.\n- **Respuesta:** HTML portable como salida principal y PDF plano. La POC sólo implementará el HTML mínimo; PDF se incorporará en un incremento posterior."
+    },
+    "f4e8a8807cb8772ce5d7458b10c704066ccc8912503827c8a8931a261c92ef56": {
+      "fuente": "html-contrato",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "| Exportación | Acción explícita del usuario | Capturar snapshot y descargar HTML autónomo que conserva geometría, recursos y navegación sin Angular ni llamadas de red. |"
+    },
+    "9b6a1614d8f3653e41dd5aa2f116a1755e47a78175e37a31f3208c33f53d24e3": {
+      "fuente": "html-evaluacion",
+      "desde": 7,
+      "hasta": 7,
+      "texto": "| 11  | Abre el HTML descargado sin conexión. Compara una slide con el editor.                 | Render y contenido coinciden; controles editor ausentes. | Fidelidad percibida 1–5, diferencias.         |"
+    },
+    "8bb7bcb0bc685430a0a8f35d53dc5f476ce1faa65e231fb96b9e1cd32a1510a0": {
+      "fuente": "html-qa",
+      "desde": 7,
+      "hasta": 7,
+      "texto": "| QA-11 | Export explícito y offline | Unidad + E2E           | HTML autónomo, sin Angular/overlays/red; contenido y geometría coherentes.                |"
+    },
+    "b43805ad579aff130289e67cd024c818710611a2a8607b8252d20af8b6a3b628": {
+      "fuente": "pdf-hoja-ruta",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "Un segundo corte aislado (Q-064) agrega contrato de job PostgreSQL y descarga privada para PDF, apagado por defecto. Captura una revisión actual autorizada con snapshot/hash, exige latido de worker antes de admitir, limita trabajos activos, y procesa por lease con reintentos automáticos y limpieza de objetos vencidos. La CLI ahora informa el hash de los bytes JSON recibidos además de su hash normalizado, para que el worker verifique exactamente el snapshot canónico del backend. No se aceptan `assetId`/posters privados hasta empaquetado autorizado ni fuentes fuera de Saira. El subprocess recibe HOME/XDG temporal y ruta explícita del bundle Chromium; `APP_ENV=production` rechaza `PDF_EXPORT_ENABLED=true` hasta contar con aislamiento OS. Es preparación de `EXPORT-002/006`, no un despliegue productivo: falta imagen/Compose aislado para Chromium, integración real MinIO/API/navegador, UI, reintento manual y seguridad/fidelidad E2E; no se habilita por defecto."
+    },
+    "30793aa58cc7e8c278e8f10f7fbaf62ec35b733b3edb6f86ce93f9e307ebee03": {
+      "fuente": "biblioteca-panel",
+      "desde": 6,
+      "hasta": 6,
+      "texto": "Un corte frontend aislado (Q-068) incorpora tab de biblioteca cuando `/api/config.features.source_preview=true`, reconsulta catálogo/selección al abrir y tras recarga, y permite preview textual y selección revisionada. El panel no implementa la subida de fuentes ni revocación del asset; el botón «Quitar» sólo retira el pin de selección. Incorporación al contexto de IA, ClamAV real con firmas verificadas, OCR y producción siguen pendientes. `SOURCE_PREVIEW_ENABLED` permanece apagado por defecto y prohibido en `APP_ENV=production`; no marcar `RAG-001/002/004` cerrado con este contrato."
+    },
+    "216f458660cb9f0135d34c25364e2163bb87ac4227d38f72eda06b5f65f2aaca": {
+      "fuente": "biblioteca-catalogo",
+      "desde": 6,
+      "hasta": 11,
+      "texto": "El propietario autenticado del proyecto puede usar estas rutas cuando `SOURCE_PREVIEW_ENABLED=true`:\n\n| Ruta | Resultado |\n| --- | --- |\n| `GET /api/v1/projects/{project_id}/sources?limit=20&cursor=...` | Página de versiones PDF textual/DOCX/Markdown `ready` con atestación `CLEAN`, metadatos de archivo y estado/ID de extracción si existe. Orden keyset `(asset_id, version)`, máximo 50 por página. No incluye clave S3, preview textual ni URL firmada. |\n| `GET /api/v1/projects/{project_id}/source-selection` | Revisión independiente y selecciones guardadas, cada una `active` u `obsolete`; `update_available` avisa una versión más nueva sin invalidar la anterior. |"
+    },
+    "725616ad4da7a8d3fbe151f14697391db94b34e79ddb32d71fcd62df5607f70e": {
+      "fuente": "biblioteca-catalogo",
+      "desde": 16,
+      "hasta": 16,
+      "texto": "El catálogo filtra elegibilidad completa antes de formar la página, con un máximo de 512 candidatas examinadas por petición. Por eso `items` puede estar vacío mientras `next_cursor` no sea `null`: el cliente debe seguir el cursor hasta que sea `null`, sin interpretar una página vacía como fin del listado. El cursor siempre avanza sobre la última candidata examinada o el último ítem publicado; no hay garantía de snapshot estable entre peticiones si cambian versiones concurrentemente."
+    }
+  }
+}

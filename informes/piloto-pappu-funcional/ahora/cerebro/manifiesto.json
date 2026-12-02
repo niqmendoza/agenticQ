@@ -1,0 +1,73 @@
+{
+  "schema": "agentic-qc/cerebro-1",
+  "app": "PappU",
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "commit_base": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "configuracion": "72dba4ce1a2d45df9cfb7b695a23b781f1a8cd95514446cb003a8d04fc6f9141",
+  "corpus": "corpus",
+  "okf_version": "0.2",
+  "huella_raiz": "bda2ac657ca83118cf37f31348847be77e6017c2a23f5d272d317a52a1d4dc2d",
+  "modulos": {
+    "backend": {
+      "huella": "19a7370efac7f2413f7f480d8fbabbd468cbbfafcba5d14c0587ffaf1e3101dd",
+      "estado": "reutilizado",
+      "hechos": 16,
+      "pendientes": 4
+    },
+    "deploy": {
+      "huella": "fce89adfb0b02e856434f3e426a8a70f344662552a0c5517335ea37c7aee5559",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "dir-bdcc6a2a85f645f62724": {
+      "huella": "206d806298874d495af26351e53e34d547576167f780e028b8f371df465ed476",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "docs": {
+      "huella": "a86c4d0162e4f5189daad9ae5fd41479eaccdbdc6b6a1f5951627f6573457cce",
+      "estado": "reutilizado",
+      "hechos": 36,
+      "pendientes": 0
+    },
+    "raiz": {
+      "huella": "bda2ac657ca83118cf37f31348847be77e6017c2a23f5d272d317a52a1d4dc2d",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "scripts": {
+      "huella": "042bf4b698cf50482a6a7a3cc7ab5bfef68a72a3b0d6a9f27ca60d6efcc458d7",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "web": {
+      "huella": "f4e69f757bc862a3068d30fe8a1a370ffe7e490c3cc7516b954157a4242b77a6",
+      "estado": "reutilizado",
+      "hechos": 26,
+      "pendientes": 0
+    }
+  },
+  "hechos": 78,
+  "pendientes": 15,
+  "archivos_indexados": 346,
+  "omisiones": {
+    "archivo_sensible": 3,
+    "dependencia_o_generado": 1,
+    "formato_excluido": 30
+  },
+  "relaciones_pendientes": [],
+  "grafo": {
+    "organizacion": "modulos"
+  },
+  "funcional": {
+    "historias": 3,
+    "criterios": 8,
+    "pendientes": 7,
+    "discrepancias": 0,
+    "casos_a_revisar": 0
+  }
+}

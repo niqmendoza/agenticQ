@@ -1,0 +1,187 @@
+{
+  "app": "PappU",
+  "entorno": "piloto documental PappU",
+  "build": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "build_ref": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "superficies": [
+    "frontend"
+  ],
+  "solo_preflight": true,
+  "diseno_sha256": "c8c23c6c2c2b4476dcdfd5d9d7255c3480d67fd1d07d217663dd33294769c079",
+  "recorridos_solicitados": [
+    {
+      "id": "guardar-reabrir",
+      "superficie": "frontend",
+      "objetivo": "Guardar y reabrir una presentación",
+      "consulta": "guardar y reabrir presentación persistencia confirmar guardado",
+      "historia_funcional": "reabrir proyecto"
+    },
+    {
+      "id": "exportar-presentacion",
+      "superficie": "frontend",
+      "objetivo": "Exportar una presentación",
+      "consulta": "exportar presentación HTML autónomo offline PDF formatos",
+      "historia_funcional": "exportar HTML"
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "superficie": "frontend",
+      "objetivo": "Consultar la biblioteca de fuentes de un proyecto",
+      "consulta": "consultar biblioteca de fuentes proyecto catálogo elegibilidad vista previa",
+      "historia_funcional": "biblioteca de fuentes"
+    }
+  ],
+  "casos_ejecutables": 1,
+  "casos_ui_planificados": [
+    "PILOTO-PAPPU-HTML"
+  ],
+  "casos_ui_con_interaccion_observada": [],
+  "casos_ui_aprobados": [],
+  "pendientes_de_diseno": {
+    "guardar-reabrir": "Los criterios de persistencia siguen propuestos.",
+    "consultar-biblioteca-fuentes": "Los criterios de biblioteca siguen propuestos."
+  },
+  "preflight": {
+    "duracion_tecnica_ms": 1142,
+    "navegador_requerido": true,
+    "navegador": "iniciado",
+    "url_conectividad": "TCP inaccesible",
+    "variables_requeridas": [
+      "PAPPU_PILOTO_EMAIL",
+      "PAPPU_PILOTO_PASSWORD"
+    ],
+    "variables_ausentes": [
+      "PAPPU_PILOTO_EMAIL",
+      "PAPPU_PILOTO_PASSWORD"
+    ],
+    "bloqueos_por_caso": {
+      "PILOTO-PAPPU-HTML": "Variables de credenciales ausentes · PAPPU_PILOTO_EMAIL, PAPPU_PILOTO_PASSWORD URL del perfil · TCP inaccesible."
+    },
+    "interprete": "/Users/nmendoza/Desktop/Code/QA agentizada/v6/.venv/bin/python",
+    "build": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "build_ref": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "grupos_funcionales": {
+      "pappu_qa_admin": {
+        "actor": "propietario_pappu_piloto",
+        "casos": [
+          "PILOTO-PAPPU-HTML"
+        ],
+        "estado": "omitido",
+        "duracion_ms": 0
+      }
+    }
+  },
+  "dictamen": "inconclusa",
+  "intentos": 0,
+  "motivo": "Solo diagnóstico.",
+  "casos_sin_ejecutar": [
+    "PILOTO-PAPPU-HTML"
+  ],
+  "cobertura_funcional": {
+    "guardar-reabrir/reabrir-guardado": {
+      "recorrido": "guardar-reabrir",
+      "criterio": "guardar-reabrir/reabrir-guardado",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+      "resultado_qa": "pendiente"
+    },
+    "guardar-reabrir/guardar-interrumpido": {
+      "recorrido": "guardar-reabrir",
+      "criterio": "guardar-reabrir/guardar-interrumpido",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?",
+      "resultado_qa": "pendiente"
+    },
+    "exportar-presentacion/descarga-html-explicita": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/descarga-html-explicita",
+      "casos": [
+        "PILOTO-PAPPU-HTML"
+      ],
+      "estado": "aprobado",
+      "resultado_qa": "inconcluso"
+    },
+    "exportar-presentacion/html-offline": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/html-offline",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+      "resultado_qa": "pendiente"
+    },
+    "exportar-presentacion/pdf-habilitacion": {
+      "recorrido": "exportar-presentacion",
+      "criterio": "exportar-presentacion/pdf-habilitacion",
+      "casos": [],
+      "estado": "pendiente",
+      "motivo": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.",
+      "resultado_qa": "pendiente"
+    },
+    "consultar-biblioteca-fuentes/biblioteca-capacidad-activa": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/biblioteca-capacidad-activa",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?",
+      "resultado_qa": "pendiente"
+    },
+    "consultar-biblioteca-fuentes/catalogo-versiones-elegibles": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/catalogo-versiones-elegibles",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+      "resultado_qa": "pendiente"
+    },
+    "consultar-biblioteca-fuentes/preview-textual": {
+      "recorrido": "consultar-biblioteca-fuentes",
+      "criterio": "consultar-biblioteca-fuentes/preview-textual",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?",
+      "resultado_qa": "pendiente"
+    }
+  },
+  "cobertura_por_recorrido": {
+    "guardar-reabrir": {
+      "estado": "pendiente",
+      "superficie": "frontend",
+      "bloqueos_preflight": {},
+      "casos": [],
+      "evidencias": []
+    },
+    "exportar-presentacion": {
+      "estado": "inconcluso",
+      "superficie": "frontend",
+      "bloqueos_preflight": {
+        "PILOTO-PAPPU-HTML": "Variables de credenciales ausentes · PAPPU_PILOTO_EMAIL, PAPPU_PILOTO_PASSWORD URL del perfil · TCP inaccesible."
+      },
+      "casos": [
+        "PILOTO-PAPPU-HTML"
+      ],
+      "evidencias": []
+    },
+    "consultar-biblioteca-fuentes": {
+      "estado": "pendiente",
+      "superficie": "frontend",
+      "bloqueos_preflight": {},
+      "casos": [],
+      "evidencias": []
+    }
+  },
+  "cobertura_por_superficie": {
+    "frontend": {
+      "pendiente": 2,
+      "inconcluso": 1
+    }
+  },
+  "alcance": {
+    "solicitados": 3,
+    "con_casos_publicados": 1,
+    "aprobados": 0,
+    "pendientes_de_diseno": 2,
+    "casos_bloqueados_preflight": 1
+  }
+}

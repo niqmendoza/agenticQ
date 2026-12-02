@@ -1,0 +1,74 @@
+{
+  "id": "exportar-presentacion",
+  "titulo": "Exportar una presentación",
+  "actor": "persona que prepara una presentación",
+  "objetivo": "descargar el HTML de la presentación para poder abrirlo sin conexión",
+  "valor": "presentar el contenido sin depender del editor ni de la red",
+  "ruta": "funcional/exportar-presentacion.md",
+  "criterios": {
+    "descarga-html-explicita": {
+      "id": "descarga-html-explicita",
+      "estado": "aprobado",
+      "dado": "La persona tiene una presentación visible en el editor.",
+      "cuando": "Invoca explícitamente la exportación HTML.",
+      "entonces": "El navegador descarga un HTML portable que contiene el estado de la presentación al solicitar la exportación.",
+      "referencias": [
+        {
+          "fragmento": "b952cde89a478cfcf1de839fbfd59dce16ac9b8909439c8cbbc75fa662da8ba1",
+          "fuente": "html-decision-export",
+          "version": "d6e4b02ee823 · QA.md",
+          "localizador": "el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite"
+        },
+        {
+          "fragmento": "c6aa274a73f2ca0176ab710b265c782ef7a4a02e65e964e0f85e21810359441b",
+          "fuente": "html-decision-formatos",
+          "version": "d6e4b02ee823 · QA.md",
+          "localizador": "HTML portable como salida principal"
+        }
+      ],
+      "revisado_por": "Usuario decisor de producto, confirmación histórica registrada en QA.md",
+      "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+      "rango": [
+        18,
+        26
+      ],
+      "linea_esperado": 23
+    }
+  },
+  "fragmentos": {
+    "b952cde89a478cfcf1de839fbfd59dce16ac9b8909439c8cbbc75fa662da8ba1": {
+      "fuente": "html-decision-export",
+      "desde": 4,
+      "hasta": 10,
+      "texto": "### Q-027 — ¿El modelo debe interpretar el diseño final para generar el HTML?\n\n- **Estado:** Acordada.\n- **Respuesta:** No como paso de reconstrucción. La IA, las acciones manuales y el inspector modificarán el mismo documento JSON tipado. El renderer mostrará ese documento como HTML durante toda la edición y el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite.\n- **Rol de la IA:** generar la composición inicial, proponer operaciones semánticas y, opcionalmente, revisar problemas como desbordes o contraste. No deberá deducir al final posiciones y estilos desde una captura o DOM libre.\n- **Motivo:** la reinterpretación final sería no determinista y podría mover elementos, perder datos de gráficos, cambiar animaciones o introducir HTML inseguro. Una compilación determinista permite undo/redo, colaboración, versionado, pruebas y fidelidad entre canvas, presentación y exportación.\n- **Control del usuario:** la previsualización HTML interna se actualizará mientras edita, pero no se creará una descarga, publicación ni versión exportada automáticamente. El usuario podrá continuar modificando cuanto quiera y decidirá explícitamente cuándo ejecutar `Exportar HTML`."
+    },
+    "c6aa274a73f2ca0176ab710b265c782ef7a4a02e65e964e0f85e21810359441b": {
+      "fuente": "html-decision-formatos",
+      "desde": 4,
+      "hasta": 7,
+      "texto": "### Q-022 — ¿Qué formatos de salida tendrá el producto?\n\n- **Estado:** Acordada.\n- **Respuesta:** HTML portable como salida principal y PDF plano. La POC sólo implementará el HTML mínimo; PDF se incorporará en un incremento posterior."
+    }
+  },
+  "documentos": {
+    "html-decision-export": {
+      "id": "html-decision-export",
+      "archivo": "fuentes/html-decision-export.md",
+      "tipo": "decision",
+      "estado": "aprobada",
+      "version": "d6e4b02ee823 · QA.md",
+      "sha256": "177bca989cc5d307aa54b10da13bc3007ebf6d48ad04fcc13fbf7e6602bf10b2",
+      "redacciones": 0,
+      "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+    },
+    "html-decision-formatos": {
+      "id": "html-decision-formatos",
+      "archivo": "fuentes/html-decision-formatos.md",
+      "tipo": "decision",
+      "estado": "aprobada",
+      "version": "d6e4b02ee823 · QA.md",
+      "sha256": "5558de5db8771d2a9ef8283bb55f11724ac9af98bdf111f09a47747ecfbb0f52",
+      "redacciones": 0,
+      "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+---
+type: "Flujo QC"
+title: "Consultar biblioteca de fuentes del proyecto"
+description: "Conservar la distinción entre adjuntos y fuentes elegibles."
+status: "draft"
+qa_flujo: "consultar-biblioteca-fuentes"
+qa_revision: "borrador"
+sources:
+  - {"id": "resultado-observable:contrato", "resource": "Git d6e4b02ee8235702a91c7a6ce17a5324719eb01d · docs/PappU/source-library-contract.md L7-L25", "title": "contrato"}
+---
+
+**Flujo** · consultar-biblioteca-fuentes · borrador
+
+Conservar la distinción entre adjuntos y fuentes elegibles.
+* [producto/consultar-biblioteca-fuentes](../temas/edicion/concepto-consultar-biblioteca-fuentes.md) - Concepto del flujo.
+

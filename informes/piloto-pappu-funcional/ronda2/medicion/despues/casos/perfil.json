@@ -1,0 +1,55 @@
+{
+  "base_url": "http://127.0.0.1:8080",
+  "browser_channel": "chrome",
+  "timeout_seconds": 9,
+  "browser_paths": [
+    "/",
+    "/login"
+  ],
+  "browser_controls": {
+    "correo_login": "[data-testid=\"login-form\"] input[type=email]",
+    "password_login": "[data-testid=\"login-form\"] input[type=password]",
+    "enviar_login": "[data-testid=\"login-form\"] button[type=submit]",
+    "nueva_presentacion": "[data-testid=\"new-presentation\"]",
+    "proyecto_fixture": "a.project-card:has(h3:text-is(\"PappU Piloto Export HTML\"))",
+    "exportar_html": "[data-testid=\"export-html\"]"
+  },
+  "browser_setups": {
+    "pappu_qa_admin": {
+      "actor": "propietario_pappu_piloto",
+      "browser_path": "/login",
+      "timeout_seconds": 9,
+      "browser_steps": [
+        {
+          "id": "correo",
+          "type": "fill",
+          "control": "correo_login",
+          "value_env": "PAPPU_PILOTO_EMAIL"
+        },
+        {
+          "id": "password",
+          "type": "fill",
+          "control": "password_login",
+          "value_env": "PAPPU_PILOTO_PASSWORD"
+        },
+        {
+          "id": "ingresar",
+          "type": "click",
+          "control": "enviar_login"
+        }
+      ],
+      "login": {
+        "step": "ingresar",
+        "method": "POST",
+        "path": "/api/v1/auth/login"
+      },
+      "ready_control": "nueva_presentacion"
+    }
+  },
+  "http_operations": [
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login"
+    }
+  ]
+}

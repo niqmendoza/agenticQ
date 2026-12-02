@@ -1,0 +1,74 @@
+[
+  {
+    "id": "persistencia",
+    "archivo": "fuentes/persistencia.md",
+    "tipo": "manual",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/project-persistence.md"
+  },
+  {
+    "id": "persistencia-validacion",
+    "archivo": "fuentes/persistencia-validacion.md",
+    "tipo": "observacion",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/project-persistence.md"
+  },
+  {
+    "id": "html-decision-export",
+    "archivo": "fuentes/html-decision-export.md",
+    "tipo": "decision",
+    "estado": "aprobada",
+    "version": "d6e4b02ee823 · QA.md",
+    "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+  },
+  {
+    "id": "html-decision-formatos",
+    "archivo": "fuentes/html-decision-formatos.md",
+    "tipo": "decision",
+    "estado": "aprobada",
+    "version": "d6e4b02ee823 · QA.md",
+    "responsable": "Usuario decisor de producto, confirmación histórica registrada en QA.md"
+  },
+  {
+    "id": "html-contrato",
+    "archivo": "fuentes/html-contrato.md",
+    "tipo": "historia",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/poc-spec.md"
+  },
+  {
+    "id": "html-evaluacion",
+    "archivo": "fuentes/html-evaluacion.md",
+    "tipo": "historia",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/evaluation.md"
+  },
+  {
+    "id": "html-qa",
+    "archivo": "fuentes/html-qa.md",
+    "tipo": "observacion",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/qa-report.md"
+  },
+  {
+    "id": "pdf-hoja-ruta",
+    "archivo": "fuentes/pdf-hoja-ruta.md",
+    "tipo": "manual",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/production-roadmap.md"
+  },
+  {
+    "id": "biblioteca-catalogo",
+    "archivo": "fuentes/biblioteca-catalogo.md",
+    "tipo": "manual",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md"
+  },
+  {
+    "id": "biblioteca-panel",
+    "archivo": "fuentes/biblioteca-panel.md",
+    "tipo": "manual",
+    "estado": "referencia",
+    "version": "d6e4b02ee823 · docs/PappU/source-library-contract.md"
+  }
+]

@@ -9,12 +9,17 @@ RAIZ = Path(__file__).resolve().parents[2]
 ETAPAS = {
     "00-creacion-segundo-cerebro": (
         "FORMATO.md",
+        "FUNCIONAL.md",
         "MEDICION.md",
         "V3-QC.md",
         "ejemplos/ficha.demo.json",
         "ejemplos/taxonomia.demo.json",
         "ejemplos/perfil-qc.demo.json",
         "ejemplos/fichas-qc.demo.json",
+        "ejemplos/historias.demo.json",
+        "ejemplos/fuentes-funcionales.demo.json",
+        "ejemplos/fuentes-funcionales/historia.demo.md",
+        "ejemplos/fuentes-funcionales/observacion.demo.md",
         "ejemplos/consultas-qc.demo.json",
         "ejemplos/consultas-qc.coelsa.json",
         "ejemplos/repositorio-demo/api/tramites.py",

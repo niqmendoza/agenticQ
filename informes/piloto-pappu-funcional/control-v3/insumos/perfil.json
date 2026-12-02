@@ -1,0 +1,45 @@
+{
+  "aplicacion": "PappU",
+  "repositorio": "/Users/nmendoza/Desktop/Code/PAPU",
+  "revision": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "flujos_criticos": [
+    {
+      "id": "guardar-reabrir",
+      "titulo": "Guardar y reabrir una presentación",
+      "riesgo": "Relacionar la edición con un guardado confirmado."
+    },
+    {
+      "id": "exportar-presentacion",
+      "titulo": "Exportar una presentación a HTML",
+      "riesgo": "Conservar el contenido visible al compartirlo fuera del editor."
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "titulo": "Consultar biblioteca de fuentes del proyecto",
+      "riesgo": "Conservar la distinción entre adjuntos y fuentes elegibles."
+    }
+  ],
+  "fuentes": [
+    {
+      "prefijo": "docs/PappU/project-persistence.md",
+      "tipo": "contrato"
+    },
+    {
+      "prefijo": "docs/PappU/poc-spec.md",
+      "tipo": "contrato"
+    },
+    {
+      "prefijo": "docs/PappU/source-library-contract.md",
+      "tipo": "contrato"
+    }
+  ],
+  "modulos": {
+    "producto": {
+      "prefijos": [
+        "docs/PappU/project-persistence.md",
+        "docs/PappU/poc-spec.md",
+        "docs/PappU/source-library-contract.md"
+      ]
+    }
+  }
+}

@@ -31,6 +31,7 @@ python v10/03-ejecuciones/scripts/ejecutar.py procesar --id ID_PREFLIGHT --casos
 - Para frontend, abrí la evidencia de Playwright. Comprobá el recorrido, el modelo verificado, los guardas de estado, el turno nuevo, los resultados de adjuntos o la descarga según el caso. Registrá cada caso sin intento por separado.
 - Para API, cotejá método, ruta, actor y respuesta. Para DB, cotejá la lectura autorizada. Si falla un selector, registrá ID, paso, control, causa y coincidencias. Si requiere cambiar el diseño, devolvelo al 02 y ejecutá una entrega nueva.
 - Informá build, resultado de casos, cobertura por superficie y pendientes de diseño. Las aserciones fallidas, los bloqueos previos y lo inconcluso tienen estados distintos. Enlazá evidencia, HTML, JUnit y ZIP cuando se publiquen.
+- Si hay `cobertura_funcional` en `dictamen.json`, incluí los criterios aprobados, fallidos y pendientes. Una corrida con todos sus casos aprobados puede conservar criterios sin cubrir.
 
 Para relacionar dos entregas, usá el script de historial. Si QA aporta una decisión manual, adjuntala con `--disposicion`. Ese registro conserva los dos estados automáticos, las evidencias y la decisión de QA. [Formato de decisiones](../README.md#retest-y-decisión-manual)
 

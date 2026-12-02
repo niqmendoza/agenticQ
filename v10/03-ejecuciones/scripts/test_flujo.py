@@ -158,21 +158,25 @@ class FlujoV10(unittest.TestCase):
             reader = csv.DictReader(f)
             rows = list(reader)
             self.assertEqual(reader.fieldnames, [
-                "ID", "Tipo de elemento de trabajo", "Título", "Ruta de área", "Asignado a", "Estado",
-                "Tipo de caso de prueba", "Funcionalidad", "Tipo de componente", "Tipo",
-                "Paso", "Acción", "Resultado esperado",
+                "ID", "Work Item Type", "Title", "Area Path", "Assigned To", "State",
+                "Type of Test Case", "Type of Component", "Type", "Test Step",
+                "Step Action", "Step Expected",
             ])
+        with (self.c / "plantillas/azure-test-cases.csv").open(encoding="utf-8-sig", newline="") as f:
+            self.assertEqual(next(csv.reader(f)), reader.fieldnames)
         csv_bytes = (paquete / "casos-qa.csv").read_bytes()
         self.assertTrue(csv_bytes.startswith(b"\xef\xbb\xbf"))
         self.assertEqual(csv_bytes.count(b"\r\n"), 4)
         self.assertEqual(
-            (rows[0]["ID"], rows[0]["Tipo de elemento de trabajo"], rows[0]["Estado"], rows[0]["Tipo"]),
-            ("", "test case", "Design", "Functional"),
+            (rows[0]["ID"], rows[0]["Work Item Type"], rows[0]["State"], rows[0]["Type"]),
+            ("", "Test Case", "Pending Revision", "Functional"),
         )
-        self.assertEqual([r["Paso"] for r in rows], ["1", "2", "3"])
-        self.assertTrue(rows[0]["Acción"].startswith("Precondiciones:\n"))
+        self.assertEqual([r["Test Step"] for r in rows], ["1", "2", "3"])
+        self.assertTrue(rows[0]["Step Action"].startswith("Precondiciones:\n"))
+        self.assertEqual(rows[0]["Step Expected"], "")
+        self.assertEqual(rows[0]["Type of Component"], "Interfaz Gráfica")
         self.assertEqual(
-            rows[-1]["Resultado esperado"], self.diseno["casos"][0]["step_expected"][-1]
+            rows[-1]["Step Expected"], self.diseno["casos"][0]["step_expected"][-1]
         )
         self.cli(
             self.c / "scripts/ejecutar.py",
@@ -225,6 +229,74 @@ class FlujoV10(unittest.TestCase):
             paquete,
             codigo=2,
         )
+
+    def test_csv_azure_configurable_en_los_tres_comandos(self):
+        self.analizar()
+        self.diseno.update(assigned_to="diseno@example.test", state="Design")
+        caso = self.diseno["casos"][0]
+        caso["azure"].update(component_type="Web", type="Sanity/Smoke", work_item_id=120)
+        caso["step_expected"][-1] = "Se muestra el trámite, con número.\nLa búsqueda queda disponible."
+        config = ("--assigned-to", "qa@example.test", "--state", "Ready for Test")
+        self.preparar(*config)
+        publicado = self.b / "salidas/casos/casos-qa.csv"
+        with publicado.open(encoding="utf-8-sig", newline="") as stream:
+            filas = list(csv.DictReader(stream))
+        self.assertEqual({fila["ID"] for fila in filas}, {"120"})
+        self.assertEqual({fila["Assigned To"] for fila in filas}, {"qa@example.test"})
+        self.assertEqual({fila["State"] for fila in filas}, {"Ready for Test"})
+        self.assertEqual({fila["Type"] for fila in filas}, {"Sanity/Smoke"})
+        self.assertEqual({fila["Type of Component"] for fila in filas}, {"Interfaz Gráfica"})
+        self.assertEqual(filas[-1]["Step Expected"], caso["step_expected"][-1])
+
+        directo = self.root / "directo.csv"
+        exportador = self.b / "scripts/exportar_azure.py"
+        self.cli(
+            exportador, "--casos", publicado.with_name("casos.json"),
+            "--area-qa", self.diseno["area"], "--salida", directo, *config,
+        )
+        self.assertEqual(directo.read_bytes(), publicado.read_bytes())
+
+        qa = self.c / "scripts/qa.py"
+        self.cli(qa, "init", "--run", "azure", "--title", "Caso Azure")
+        evento = self.root / "evento.json"
+        evento.write_text(json.dumps({**caso, "kind": "case"}), encoding="utf-8")
+        self.cli(qa, "record", "--run", "azure", "--json", evento)
+        resultado = self.cli(qa, "export-azure", "--run", "azure", "--area", self.diseno["area"], *config)
+        self.assertEqual(Path(resultado.stdout.strip()).read_bytes(), publicado.read_bytes())
+
+        caso["azure"].update(
+            area="Proyecto\\Segundo equipo", assigned_to="otro@example.test",
+            state="Revision Observed", test_case_type="Negative", component_type="API",
+        )
+        casos = self.root / "casos.json"
+        casos.write_text(json.dumps([caso]), encoding="utf-8")
+        alternativo = self.root / "alternativo.csv"
+        self.cli(
+            exportador, "--casos", casos, "--area-qa", self.diseno["area"],
+            "--salida", alternativo, *config,
+        )
+        with alternativo.open(encoding="utf-8-sig", newline="") as stream:
+            fila = next(csv.DictReader(stream))
+        self.assertEqual(fila["Area Path"], "Proyecto\\Segundo equipo")
+        self.assertEqual(fila["Assigned To"], "otro@example.test")
+        self.assertEqual(fila["State"], "Revision Observed")
+        self.assertEqual(fila["Type of Test Case"], "Negative")
+        self.assertEqual(fila["Type of Component"], "API")
+
+        invalido = self.root / "invalido.csv"
+        for campo, encabezado in (
+            ("state", "State"), ("type", "Type"),
+            ("test_case_type", "Type of Test Case"), ("component_type", "Type of Component"),
+        ):
+            with self.subTest(campo=campo):
+                azure = {**caso["azure"], campo: "Inexistente"}
+                casos.write_text(json.dumps([{**caso, "azure": azure}]), encoding="utf-8")
+                error = self.cli(
+                    exportador, "--casos", casos, "--area-qa", self.diseno["area"],
+                    "--salida", invalido, codigo=2,
+                )
+                self.assertIn(f"{encabezado} inválido", error.stderr)
+                self.assertFalse(invalido.exists())
 
     def test_playwright_reutiliza_sesion_y_conserva_retest(self):
         with ThreadingHTTPServer(("127.0.0.1", 0), AplicacionQA) as server:

@@ -1,0 +1,35 @@
+{
+  "areas": [
+    {
+      "id": "edicion",
+      "titulo": "Trabajo con presentaciones",
+      "descripcion": "Guardar, exportar y consultar fuentes en un proyecto.",
+      "conceptos": [
+        "producto/guardar-reabrir",
+        "producto/exportar-presentacion",
+        "producto/consultar-biblioteca-fuentes"
+      ]
+    }
+  ],
+  "mocs": [
+    {
+      "id": "navegar",
+      "titulo": "Trabajo de una persona editora",
+      "descripcion": "Ver los tres recorridos del piloto.",
+      "conceptos": [
+        {
+          "destino": "producto/guardar-reabrir",
+          "motivo": "Relacionar la edición con un guardado confirmado."
+        },
+        {
+          "destino": "producto/exportar-presentacion",
+          "motivo": "Conservar el contenido visible al compartirlo fuera del editor."
+        },
+        {
+          "destino": "producto/consultar-biblioteca-fuentes",
+          "motivo": "Conservar la distinción entre adjuntos y fuentes elegibles."
+        }
+      ]
+    }
+  ]
+}

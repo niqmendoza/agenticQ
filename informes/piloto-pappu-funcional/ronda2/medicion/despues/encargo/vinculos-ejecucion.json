@@ -1,0 +1,68 @@
+{
+  "pappu-exportar-html": {
+    "id": "pappu-exportar-html",
+    "historia": "exportar-presentacion",
+    "criterio": "descarga-html-explicita",
+    "controles": {
+      "proyecto_fixture": "a.project-card:has(h3:text-is(\"PappU Piloto Export HTML\"))",
+      "exportar_html": "[data-testid=\"export-html\"]"
+    },
+    "fixture": {
+      "id": "deck-html-sintetico",
+      "precondiciones": [
+        "La cuenta sintética es propietaria de una única presentación llamada PappU Piloto Export HTML.",
+        "Esa presentación contiene dos diapositivas con los textos PAPPU-PILOTO-HTML-UNO y PAPPU-PILOTO-HTML-DOS."
+      ]
+    },
+    "ejecucion": {
+      "browser_path": "/",
+      "browser_setup": "pappu_qa_admin",
+      "browser_steps": [
+        {
+          "id": "abrir-proyecto",
+          "type": "click",
+          "control": "proyecto_fixture"
+        },
+        {
+          "id": "descargar-html",
+          "type": "download",
+          "control": "exportar_html"
+        }
+      ],
+      "criteria": [
+        {
+          "id": "archivo",
+          "expected": "Archivo HTML descargado con los dos marcadores de la presentación.",
+          "check": {
+            "type": "download_file",
+            "step": "descargar-html",
+            "extension": ".html",
+            "contains": [
+              "PAPPU-PILOTO-HTML-UNO",
+              "PAPPU-PILOTO-HTML-DOS"
+            ]
+          }
+        }
+      ]
+    },
+    "evidencia": [
+      {
+        "archivo": "web/src/app/features/dashboard/dashboard.component.html",
+        "desde": 257,
+        "hasta": 289,
+        "localizador": "class=\"project-card\"",
+        "blob": "fe033c1b310a240cfe226bad7d7ccaa4d95ebd6e"
+      },
+      {
+        "archivo": "web/src/app/features/editor/editor.component.html",
+        "desde": 83,
+        "hasta": 88,
+        "localizador": "data-testid=\"export-html\"",
+        "blob": "79633a5d3ec21d7c1b2ef5f66487ee0ac9d0cce6"
+      }
+    ],
+    "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+    "criterio_sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+    "sha256": "cdb396d7f119ddf836be0b68755824d645ec7707571a1c0de052a79013039def"
+  }
+}

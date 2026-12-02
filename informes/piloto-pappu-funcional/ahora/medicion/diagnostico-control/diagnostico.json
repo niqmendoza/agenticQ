@@ -1,0 +1,212 @@
+{
+  "schema": "agentic-qc/diagnostico-cerebro-1",
+  "app": "PappU",
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "okf_version": "0.2",
+  "entrega_sha256": "dd29ff6dfe908e99bbed986d8355dfd8ed3e07a8cc061bc81e429cd74f0b54f4",
+  "corpus_sha256": "34559914c8d86065154aef47d019b6d66ed539a366016039a3134ee826fd27b3",
+  "modulos": {
+    "backend": {
+      "huella": "19a7370efac7f2413f7f480d8fbabbd468cbbfafcba5d14c0587ffaf1e3101dd",
+      "estado": "reutilizado",
+      "hechos": 16,
+      "pendientes": 4
+    },
+    "deploy": {
+      "huella": "fce89adfb0b02e856434f3e426a8a70f344662552a0c5517335ea37c7aee5559",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "dir-bdcc6a2a85f645f62724": {
+      "huella": "206d806298874d495af26351e53e34d547576167f780e028b8f371df465ed476",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "docs": {
+      "huella": "a86c4d0162e4f5189daad9ae5fd41479eaccdbdc6b6a1f5951627f6573457cce",
+      "estado": "reutilizado",
+      "hechos": 36,
+      "pendientes": 0
+    },
+    "raiz": {
+      "huella": "bda2ac657ca83118cf37f31348847be77e6017c2a23f5d272d317a52a1d4dc2d",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "scripts": {
+      "huella": "042bf4b698cf50482a6a7a3cc7ab5bfef68a72a3b0d6a9f27ca60d6efcc458d7",
+      "estado": "pendiente",
+      "hechos": 0,
+      "pendientes": 1
+    },
+    "web": {
+      "huella": "f4e69f757bc862a3068d30fe8a1a370ffe7e490c3cc7516b954157a4242b77a6",
+      "estado": "reutilizado",
+      "hechos": 26,
+      "pendientes": 0
+    }
+  },
+  "pendientes": 8,
+  "modulos_con_hechos": 3,
+  "archivos_indexados": 346,
+  "archivos_omitidos_por_causa": {
+    "archivo_sensible": 3,
+    "dependencia_o_generado": 1,
+    "formato_excluido": 30
+  },
+  "ids_actividad": [
+    "pappu-control"
+  ],
+  "actividad_omitida": [],
+  "duracion_script_s": 0.063,
+  "actividad": [
+    {
+      "id": "pappu-control",
+      "operacion": "publicar",
+      "inicio_utc": "2026-12-02T17:36:42.580+00:00",
+      "fin_utc": "2026-12-02T17:36:42.643+00:00",
+      "codigo": 3,
+      "duracion_segundos": 0.063,
+      "caracteres_fuente": 5055515,
+      "modulos_reutilizados": 3
+    }
+  ],
+  "consumo": {
+    "estado": "sin_medicion",
+    "tokens_entrada": null,
+    "tokens_salida": null,
+    "tokens_total": null,
+    "tokens_cache_lectura": null,
+    "llamadas_observadas": 0,
+    "conversaciones_medidas": 0,
+    "por_modelo": {},
+    "cortes": []
+  },
+  "navegacion": {
+    "contextos_verificados": 0,
+    "caracteres_contexto_publicado": 0,
+    "fragmentos_publicados": 0,
+    "fragmentos_exactos_repetidos": 0,
+    "caracteres_de_fragmentos_repetidos": 0,
+    "busquedas_sin_resultados": [],
+    "contextos_recortados": [],
+    "contextos_sin_integridad": []
+  },
+  "okf": {
+    "documentos_okf": 86,
+    "conceptos_de_qa": 78,
+    "por_tipo": {
+      "Aplicación": 1,
+      "Flujo de aplicación": 27,
+      "Interfaz": 40,
+      "Módulo de aplicación": 7,
+      "Regla funcional": 11
+    },
+    "caracteres_markdown": 81628,
+    "afirmaciones_repetidas": [
+      [
+        "docs/api-project-detail",
+        "docs/api-datasets",
+        "docs/api-meeting-reports"
+      ]
+    ],
+    "incidencias": [],
+    "enlaces_resueltos": 225,
+    "enlaces_sin_resolver": 0,
+    "conceptos_sin_ruta_desde_indice": [],
+    "grafo_tematico": {
+      "estado": "formato_por_modulos"
+    }
+  },
+  "recuperacion": {
+    "origen_pruebas": "titulos_del_bundle",
+    "revision_indice": "82b3e68299bec6e59f3d82509049b86d5dd194313c5117c98f1d6910f485ea78",
+    "version_motor": "2.0.1",
+    "presupuesto_caracteres": 16000,
+    "indexacion_ms": 46,
+    "sondas_ms": 7,
+    "caracteres_paquete_en_lote": 8375,
+    "fragmentos_en_lote": 8,
+    "pendientes_del_motor_en_lote": 83,
+    "recuperadas_en_lote": 3,
+    "recuperadas_individualmente": 3,
+    "casos": [
+      {
+        "id": "sonda-1",
+        "consulta": "backend Usuarios de administración",
+        "concepto": "backend/admin-users",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sonda-2",
+        "consulta": "docs Confirmar el control de acceso anónimo al listado administrativo",
+        "concepto": "docs/api-admin",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              14
+            ],
+            [
+              15,
+              17
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              14
+            ]
+          ]
+        }
+      },
+      {
+        "id": "sonda-3",
+        "consulta": "web Consultar el formulario y estado de MFA administrativo",
+        "concepto": "web/ui-admin-mfa",
+        "en_lote": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        },
+        "individual": {
+          "estado": "recuperado",
+          "rangos_recuperados": [
+            [
+              1,
+              13
+            ]
+          ]
+        }
+      }
+    ]
+  }
+}

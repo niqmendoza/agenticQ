@@ -1,0 +1,35 @@
+{
+  "app": "PappU",
+  "entorno": "piloto documental PappU",
+  "build": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "build_ref": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "superficies": "frontend",
+  "recorridos": [
+    {
+      "id": "guardar-reabrir",
+      "superficie": "frontend",
+      "objetivo": "Guardar y reabrir una presentación",
+      "consulta": "guardar y reabrir presentación persistencia confirmar guardado",
+      "historia_funcional": "reabrir proyecto"
+    },
+    {
+      "id": "exportar-presentacion",
+      "superficie": "frontend",
+      "objetivo": "Exportar una presentación",
+      "consulta": "exportar presentación HTML autónomo offline PDF formatos",
+      "historia_funcional": "exportar HTML"
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "superficie": "frontend",
+      "objetivo": "Consultar la biblioteca de fuentes de un proyecto",
+      "consulta": "consultar biblioteca de fuentes proyecto catálogo elegibilidad vista previa",
+      "historia_funcional": "biblioteca de fuentes"
+    }
+  ],
+  "recorridos_priorizados": [
+    "guardar-reabrir",
+    "exportar-presentacion",
+    "consultar-biblioteca-fuentes"
+  ]
+}

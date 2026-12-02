@@ -1,0 +1,31 @@
+{
+  "etapa": "00-creacion-segundo-cerebro",
+  "id": "pappu-historias-replay",
+  "inicio_utc": "2026-12-02T17:37:29.031+00:00",
+  "estado": "inconclusa",
+  "consumo_agente": "Cortes nativos por conversación en ../consumo-*.json. Sin corte, el consumo es desconocido.",
+  "llamadas_modelo_del_script": 0,
+  "operacion": "publicar",
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "funcional": {
+    "historias": 3,
+    "criterios": 8,
+    "pendientes": 7,
+    "discrepancias": 0,
+    "casos_a_revisar": 0
+  },
+  "hechos": 78,
+  "pendientes": 15,
+  "okf_version": "0.2",
+  "relaciones_pendientes": 0,
+  "organizacion": "modulos",
+  "modulos_reutilizados": 3,
+  "modulos_sin_revision": 4,
+  "caracteres_fuente": 5055515,
+  "caracteres_corpus": 91571,
+  "entrega": "/private/tmp/pappu-ahora.VqJVR3CH/v10/00-creacion-segundo-cerebro/salidas/pappu-historias-replay",
+  "entrega_sha256": "6c4af375dd5ad2875788297017ab030a6390597c032cf3084dff65f0bd3a3245",
+  "fin_utc": "2026-12-02T17:37:29.093+00:00",
+  "duracion_segundos": 0.062,
+  "codigo": 3
+}

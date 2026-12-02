@@ -19,6 +19,7 @@ cargar_motor()
 
 from azure_export import export_azure
 from contracts import BROWSER_FLOWS
+from exportar_azure import ESTADOS, ESTADO_INICIAL
 from json_tools import fixture_variant
 from management_report import export_html
 from mock_data import generate_mock_data
@@ -313,7 +314,7 @@ def main():
         default="",
         help="Identidad válida del proyecto si se asignan los casos",
     )
-    azure.add_argument("--state", default="Design", help="Estado inicial de los casos")
+    azure.add_argument("--state", choices=ESTADOS, default=ESTADO_INICIAL, help="Estado inicial de los casos")
     azure.add_argument("--name", help="ID alternativo de exportación")
     azure.set_defaults(workflow_handler=export_azure)
     mock = sub.add_parser("mock-data", help="Generar datos sintéticos reproducibles")

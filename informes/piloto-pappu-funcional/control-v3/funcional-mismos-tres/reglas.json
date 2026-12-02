@@ -1,0 +1,86 @@
+{
+  "guardar-reabrir": {
+    "estado": "pendiente",
+    "detalle": "Guardar y reabrir una presentación. Como persona propietaria de una presentación, quiero guardar mis cambios y abrir la presentación desde otra sesión de mi cuenta para retomar el mismo trabajo con la versión confirmada.",
+    "funcional": {
+      "historia": "guardar-reabrir",
+      "criterios": {
+        "reabrir-guardado": {
+          "estado": "propuesto",
+          "sha256": "43e05ad7d3df32b34e9c81d4d7052e072fcf02fc3287999fde373297354e6eb8",
+          "fuente": {
+            "path": "funcional/guardar-reabrir.md",
+            "start": 22,
+            "end": 22,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?",
+          "cita": {
+            "path": "R-guardar-reabrir-17.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa"
+          }
+        }
+      }
+    },
+    "citas": []
+  },
+  "exportar-presentacion": {
+    "estado": "pendiente",
+    "detalle": "Exportar una presentación. Como persona que prepara una presentación, quiero descargar el HTML de la presentación para poder abrirlo sin conexión para presentar el contenido sin depender del editor ni de la red.",
+    "funcional": {
+      "historia": "exportar-presentacion",
+      "criterios": {
+        "html-offline": {
+          "estado": "propuesto",
+          "sha256": "50393ab473b79a94625ddcae69d29dbc9bff474822fbf6feb31e1bbad2f35efd",
+          "fuente": {
+            "path": "funcional/exportar-presentacion.md",
+            "start": 35,
+            "end": 35,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+          "cita": {
+            "path": "R-exportar-presentacion-30.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "efc7debf4ee96d00f11bc794643453d5c86a9bf5134e63699bfd7b18097084cd"
+          }
+        }
+      }
+    },
+    "citas": []
+  },
+  "consultar-biblioteca-fuentes": {
+    "estado": "pendiente",
+    "detalle": "Consultar la biblioteca de fuentes de un proyecto. Como persona propietaria del proyecto, quiero consultar las fuentes disponibles y los previews cuando estén listos para identificar qué documentación puedo utilizar para el proyecto.",
+    "funcional": {
+      "historia": "consultar-biblioteca-fuentes",
+      "criterios": {
+        "catalogo-versiones-elegibles": {
+          "estado": "propuesto",
+          "sha256": "4a609baa1e1326f9a9ae1a43fa563f83bd026a32643b0731854e69000c40ee2b",
+          "fuente": {
+            "path": "funcional/consultar-biblioteca-fuentes.md",
+            "start": 31,
+            "end": 31,
+            "locator": "**Entonces**"
+          },
+          "pregunta": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?",
+          "cita": {
+            "path": "R-consultar-biblioteca-fuentes-26.txt",
+            "start": 6,
+            "end": 6,
+            "locator": "**Entonces**",
+            "sha256": "9f92357b0aea32f2c72fefa331216f8ee0f446e5055cb144ec11dbb7ba8a6bcb"
+          }
+        }
+      }
+    },
+    "citas": []
+  }
+}

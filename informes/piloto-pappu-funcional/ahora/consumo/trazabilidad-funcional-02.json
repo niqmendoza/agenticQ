@@ -1,0 +1,63 @@
+{
+  "app": "PappU",
+  "criterios": {
+    "exportacion/descarga-html-explicita": {
+      "recorrido": "exportacion",
+      "criterio": "exportar-presentacion/descarga-html-explicita",
+      "casos": [],
+      "estado": "aprobado",
+      "motivo": "Sin perfil de ejecución y selector de exportación verificado para la versión del piloto."
+    },
+    "exportacion/html-offline": {
+      "recorrido": "exportacion",
+      "criterio": "exportar-presentacion/html-offline",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?"
+    },
+    "exportacion/pdf-habilitacion": {
+      "recorrido": "exportacion",
+      "criterio": "exportar-presentacion/pdf-habilitacion",
+      "casos": [],
+      "estado": "pendiente",
+      "motivo": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI."
+    },
+    "guardado/reabrir-guardado": {
+      "recorrido": "guardado",
+      "criterio": "guardar-reabrir/reabrir-guardado",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El responsable funcional confirma que esta expectativa y el alcance de la demostración se aplican al entorno del piloto?"
+    },
+    "guardado/guardar-interrumpido": {
+      "recorrido": "guardado",
+      "criterio": "guardar-reabrir/guardar-interrumpido",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué señales visibles y opciones de reintento aprueba el responsable funcional para este corte?"
+    },
+    "biblioteca/biblioteca-capacidad-activa": {
+      "recorrido": "biblioteca",
+      "criterio": "consultar-biblioteca-fuentes/biblioteca-capacidad-activa",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Este entorno tiene habilitada la capacidad y qué configuración controla su disponibilidad para el piloto?"
+    },
+    "biblioteca/catalogo-versiones-elegibles": {
+      "recorrido": "biblioteca",
+      "criterio": "consultar-biblioteca-fuentes/catalogo-versiones-elegibles",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿El caso manual debe verificar el catálogo visible y también la paginación en la interfaz?"
+    },
+    "biblioteca/preview-textual": {
+      "recorrido": "biblioteca",
+      "criterio": "consultar-biblioteca-fuentes/preview-textual",
+      "casos": [],
+      "estado": "propuesto",
+      "motivo": "¿Qué fixture y tamaño de texto se consideran representativos para la aceptación de este corte?"
+    }
+  },
+  "casos": {},
+  "referencias_csv": {}
+}

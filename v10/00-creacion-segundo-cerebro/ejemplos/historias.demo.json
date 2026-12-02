@@ -1,0 +1,38 @@
+[
+  {
+    "id": "consulta-tramite",
+    "titulo": "Consultar el estado de un trámite",
+    "actor": "persona solicitante",
+    "objetivo": "consultar el estado de mi trámite",
+    "valor": "saber si requiere alguna acción de mi parte",
+    "alias": ["Estado de solicitud", "Seguimiento de trámite"],
+    "criterios": [
+      {
+        "id": "mostrar-estado-y-referencia",
+        "estado": "aprobado",
+        "revisado_por": "Producto demo",
+        "dado": "Existe el trámite sintético QA-17.",
+        "cuando": "La persona consulta el estado de QA-17.",
+        "entonces": "Ve el estado en revisión y la referencia REG-17.",
+        "referencias": [
+          {"fuente": "historia-demo", "desde": 3, "hasta": 3, "localizador": "muestra la referencia REG-17"}
+        ],
+        "observacion": {
+          "detalle": "El build demo-observado-1 mostró el estado en revisión.",
+          "referencias": [
+            {"fuente": "observacion-demo", "desde": 3, "hasta": 3, "localizador": "sin referencia visible"}
+          ],
+          "discrepancia": "La observación no registró la referencia que sí exige la historia."
+        }
+      },
+      {
+        "id": "tramite-desconocido",
+        "estado": "propuesto",
+        "dado": "La persona dispone de un número que no pertenece a un trámite registrado.",
+        "cuando": "Consulta ese número.",
+        "entonces": "Ve un mensaje indicando que el trámite no se encontró.",
+        "pregunta": "¿Qué mensaje se debe mostrar para un trámite desconocido?"
+      }
+    ]
+  }
+]

@@ -1,0 +1,23 @@
+{
+  "etapa": "00-creacion-segundo-cerebro",
+  "id": "control-base",
+  "archivos": {
+    "corpus/aplicacion.md": "2e864415ab7e574e17439691a7e67b4cacd914920b795e229ac50f71a2243fcd",
+    "corpus/index.md": "f137b06ed97877ecdc78f4725be5a6b894720fe025142fbd48ddd87c276b4979",
+    "corpus/inicio.md": "89b99617ce1779a00df3bd27db58b1c09ba86ae28ecc516d0872aed3142e8f27",
+    "corpus/mocs/navegar.md": "8eee4b02e8946057d072b57160c7f22a0824380686b561cd84927adc713e60cf",
+    "corpus/qc/consultar-biblioteca-fuentes.md": "42d30e794d488b63ee8e2b5cb4f5d1310c830c990fe2e03ad9ec0e35131d6569",
+    "corpus/qc/exportar-presentacion.md": "d969409c51bad3420f141628131b5d237bf8e7332cb649c62f7380a46da95459",
+    "corpus/qc/guardar-reabrir.md": "0e8dbab1c7d8e459fbc775b66f2ca8813fa5793ea7bcf4ca357b0e9023d3a18f",
+    "corpus/qc/index.md": "e09e179720a17d865bd69e7da9b705a1dd2bfba72c363668e8506fa397346ca6",
+    "corpus/temas/edicion/concepto-consultar-biblioteca-fuentes.md": "617dbd8b90440a1745f5da801dfdd2e4fc43f5dc2c1b9ea95fc84ac731d12977",
+    "corpus/temas/edicion/concepto-exportar-presentacion.md": "99bb49e8544fa5b502bdb4ed21d6ffe7f2cc355c016d91722901fa33e1346b29",
+    "corpus/temas/edicion/concepto-guardar-reabrir.md": "bdee5c8855530987bbc9677e89fcc04fd66d0915f9259bff526fa96063fac73f",
+    "corpus/temas/edicion/index.md": "b8b8bb3aadb56fae8a94bf78f2790c764a37dc0af0de0fe3abd6b7b6a9b68cbd",
+    "fichas-qc.json": "39a283adb179b9dc0f467d22c1c2f3d309e087687bf42e033bd4fa929e47949c",
+    "fichas.json": "41809f4c5b0b4f0a0321e527580f93c026138650cdf23f3007ed119671af59e8",
+    "manifiesto.json": "9eeb3e6cd65bd182da21541a63a0772e2919ecab50e8062df753821ec747c51d",
+    "perfil-qc.json": "873e302f03ed2747ced4a725818503171f05d1f6c553b12287078a271e530e9f",
+    "taxonomia.json": "f5d9dbf421bbd787185326c8dab849bdf752068538aaa44fcb7bffc627de8f7b"
+  }
+}

@@ -1,0 +1,8 @@
+## Criterio pdf-habilitacion
+
+**Estado del esperado** · pendiente
+**Dado** · Una persona quiere exportar la misma presentación en PDF.
+**Cuando** · Consulta si su entorno admite la exportación PDF.
+**Entonces** · Pendiente de confirmación.
+**Por confirmar** · ¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.
+* manual · pdf-hoja-ruta L6-L6 · d6e4b02ee823 · docs/PappU/production-roadmap.md [^b43805ad579aff13]

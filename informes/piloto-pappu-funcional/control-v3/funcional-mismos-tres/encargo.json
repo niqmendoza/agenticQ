@@ -1,0 +1,38 @@
+{
+  "app": "PappU",
+  "entorno": "piloto-documental",
+  "build": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "recorridos": [
+    {
+      "id": "guardar-reabrir",
+      "objetivo": "Guardar y reabrir una presentación",
+      "superficie": "frontend",
+      "historia_funcional": "guardar-reabrir",
+      "criterios_funcionales": [
+        "reabrir-guardado"
+      ]
+    },
+    {
+      "id": "exportar-presentacion",
+      "objetivo": "Exportar una presentación a HTML",
+      "superficie": "frontend",
+      "historia_funcional": "exportar-presentacion",
+      "criterios_funcionales": [
+        "html-offline"
+      ]
+    },
+    {
+      "id": "consultar-biblioteca-fuentes",
+      "objetivo": "Consultar biblioteca de fuentes del proyecto",
+      "superficie": "frontend",
+      "historia_funcional": "consultar-biblioteca-fuentes",
+      "criterios_funcionales": [
+        "catalogo-versiones-elegibles"
+      ]
+    }
+  ],
+  "app_id": "PappU",
+  "superficies": [
+    "frontend"
+  ]
+}

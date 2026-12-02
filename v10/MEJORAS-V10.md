@@ -18,7 +18,7 @@ La base es V9. La implementación conserva sus tres etapas, los scripts heredado
 | 12 | 02 | XLSX y PDF reproducibles con estructura verificada, semilla y SHA-256. | Repetir pruebas de adjuntos con el mismo archivo. |
 | 13 | 03 | Historial entre entregas verificadas con estados automáticos, entradas, evidencia y disposición manual. | Preservar el primer resultado y el del retest junto con el criterio de QA. |
 | 14 | 01, 02, 03 | Métricas por ID con tiempos, reintentos, causas y último corte nativo por conversación. | Comparar corridas equivalentes y localizar dónde se concentra la espera. |
-| CSV | 02 | Exportador determinista en `exportar_azure.py` con el contrato de QA de V9. | Mantener la importación actual y dejar un punto de cambio cuando cambie el contrato. |
+| CSV | 02 | Exportador determinista en `exportar_azure.py` con las 12 columnas y clasificaciones de QA para Azure Test Plans. | Mantener las reglas de importación en un script compartido. |
 
 La etapa 00 incorporada después de estas 14 mejoras genera un bundle OKF 0.2 desde un commit Git. Los scripts inventarían el código localmente, entregan contexto acotado a Copilot y reutilizan fichas de módulos vigentes. [Formato del segundo cerebro](00-creacion-segundo-cerebro/FORMATO.md)
 

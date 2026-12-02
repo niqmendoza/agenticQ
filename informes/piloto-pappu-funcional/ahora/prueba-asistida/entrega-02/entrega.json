@@ -1,0 +1,26 @@
+{
+  "etapa": "02-casos",
+  "id": "pappu-html-asistido",
+  "archivos": {
+    "casos-qa.csv": "81661572289e6da4d8f6587c21e302559d341026cdbd8f2048b178691ab83064",
+    "casos.json": "336af04fe5fe3fa297d2c9961e614db8b16f3eff08ae23c0a00ed86a0734474f",
+    "encargo.json": "45092b7f6cc8598c8fe19ad18a63d44537c6c7aeb62e2fb8986ef8c92f6795a2",
+    "fuentes/R-consultar-biblioteca-fuentes-15.txt": "b03145448644ead469af70c8eda2c3165846f292a2611d2250c4ad5f5606eccc",
+    "fuentes/R-consultar-biblioteca-fuentes-24.txt": "9f92357b0aea32f2c72fefa331216f8ee0f446e5055cb144ec11dbb7ba8a6bcb",
+    "fuentes/R-consultar-biblioteca-fuentes-34.txt": "9c50285187188ed6c0f5e0e28ca6cfdd0058d0cd677af978df00499d7cab0b86",
+    "fuentes/R-exportar-presentacion-18.txt": "8f713bf1e41fdb931637d1615c194e6da622b852ad8629009466d93b274b8ebd",
+    "fuentes/R-exportar-presentacion-28.txt": "efc7debf4ee96d00f11bc794643453d5c86a9bf5134e63699bfd7b18097084cd",
+    "fuentes/R-exportar-presentacion-40.txt": "ecd6cab5561e283cb67166742dc82d74cc367fd922b03bbbfcc6d0a88c056a41",
+    "fuentes/R-guardar-reabrir-15.txt": "5e91e49afc8472e6eabfe43246346b16b3196cff94e41d26ec21ae7654c7afaa",
+    "fuentes/R-guardar-reabrir-26.txt": "79e6c81f8402891d02e9085b06f89f1a2b75e79202f64859f1f641b136dbe468",
+    "origen-fuentes.json": "bb6b779f72cd10b35ab085b2affdb21a92815082e9fa0208f19b4b9b365df6e6",
+    "pasos.json": "36f4592ec8bb27d31263d6259adbd44d6306ac35d821f5fb15d5ee7b112ac889",
+    "pendientes-detalle.json": "723c70ddc62bfbcc1c6f05b1bab5708200d12d8aef70771f329dfbe36d9337ea",
+    "pendientes.json": "f183759d7689ffb71c1fcfdc5d4d567cc2b862346a2cec90ebd47807eb7fefe9",
+    "perfil.json": "cc71df79565256723a6f4e58d58408dc8f9e596d1afe4103e5ab7fa734896b39",
+    "reglas.json": "dc5e6e0d87babcdf5b4e8ac3242b91caec9a2aa5dff14a16cff5536bbb2b2865",
+    "requisitos.json": "41ef273d5538e8a064a33b2eab9442232f1dba3c0dd2eb47cdd0ae39a77c865a",
+    "suite.json": "fe49aa95944060f3bad197e53e25162f1c57408996f54fc45c5c3022271f0488",
+    "trazabilidad-funcional.json": "7732e12d742521748f97137f12cdb9a09623588f500044a587d66479e98b53ef"
+  }
+}

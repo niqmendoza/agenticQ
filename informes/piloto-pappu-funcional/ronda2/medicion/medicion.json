@@ -1,0 +1,531 @@
+{
+  "commit": "d6e4b02ee8235702a91c7a6ce17a5324719eb01d",
+  "repeticiones": 5,
+  "antes_actualizado": false,
+  "presupuesto_caracteres": 16000,
+  "python": "3.14.6",
+  "paquetes_sha256": {
+    "antes": "6f44429bbfabc2e6b101eb026f7827dddd6f58efcfa6c9876adb7a8d0392634d",
+    "despues": "41722da47ab7ed51772b631fa820ee1b56cad537bed5f86a279ad92a4c4d3c51"
+  },
+  "insumos_sha256": {
+    "perfil": "082707afe33d13b48f596e60000695e8667b1e2274c74eb861f5ea9985d29c21",
+    "fuentes": "ffc664c27e23796bc1188e2b4faa1cee97cbd9a296f7e28d1ac23ed6e00c9f72",
+    "taxonomia": "f5d9dbf421bbd787185326c8dab849bdf752068538aaa44fcb7bffc627de8f7b",
+    "revision": "c6849377fc4b5c961b7884390a8807d5eb5f76683a6c35019c74377fa3928b26",
+    "fichas_qc": "e2df760bc5898cbe6471620c0d3b8634ae7ee09d3bf5b56bfe09151dc901d3ff",
+    "historias": "7390e62ed6bad1fe8bf7ca61ce9b82708d9881f8028921588f36f42feafb7883",
+    "vinculos": "bfe90c19b3e6183011f8de9ddd2c304689138d1a3bd6f85d03031d1afd2ed136",
+    "encargo": "9e73fccd66b3403d9c88fd86b224cef85db9610babe809acdb91c669a0a9e9f1",
+    "encargo_compartido": "c15f3260e15e8e7d172033f47a0f3fbf64db72968d5b51e59e0372005be77bbd",
+    "diseno": "c165c3b71f1f2841794ee5e06610ad300d290020d1c2df1ff184ca049d35e6eb"
+  },
+  "tokens_nativos": null,
+  "rondas": {
+    "antes": [
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 424.155
+        },
+        "00_fuentes": {
+          "invocaciones": 12,
+          "fragmentos": 12,
+          "caracteres_contexto": 52190,
+          "milisegundos": 645.405
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 88.019,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 60.815,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 12640
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 59.066,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 12,
+            "extractos": 3,
+            "caracteres_contexto": 16000
+          }
+        },
+        "02_diseno": {
+          "codigo": 2,
+          "milisegundos": 92.191,
+          "error": "Se requiere una lista de criterios.",
+          "casos_publicados": 0,
+          "casos_con_vinculo": 0
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 407.861
+        },
+        "00_fuentes": {
+          "invocaciones": 12,
+          "fragmentos": 12,
+          "caracteres_contexto": 52190,
+          "milisegundos": 597.252
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 84.248,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 62.238,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 12640
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 60.966,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 12,
+            "extractos": 3,
+            "caracteres_contexto": 16000
+          }
+        },
+        "02_diseno": {
+          "codigo": 2,
+          "milisegundos": 89.208,
+          "error": "Se requiere una lista de criterios.",
+          "casos_publicados": 0,
+          "casos_con_vinculo": 0
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 410.099
+        },
+        "00_fuentes": {
+          "invocaciones": 12,
+          "fragmentos": 12,
+          "caracteres_contexto": 52190,
+          "milisegundos": 611.217
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 86.481,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 62.489,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 12640
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 60.738,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 12,
+            "extractos": 3,
+            "caracteres_contexto": 16000
+          }
+        },
+        "02_diseno": {
+          "codigo": 2,
+          "milisegundos": 89.527,
+          "error": "Se requiere una lista de criterios.",
+          "casos_publicados": 0,
+          "casos_con_vinculo": 0
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 418.05
+        },
+        "00_fuentes": {
+          "invocaciones": 12,
+          "fragmentos": 12,
+          "caracteres_contexto": 52190,
+          "milisegundos": 608.02
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 83.971,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 63.09,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 12640
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 61.015,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 12,
+            "extractos": 3,
+            "caracteres_contexto": 16000
+          }
+        },
+        "02_diseno": {
+          "codigo": 2,
+          "milisegundos": 91.571,
+          "error": "Se requiere una lista de criterios.",
+          "casos_publicados": 0,
+          "casos_con_vinculo": 0
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 416.039
+        },
+        "00_fuentes": {
+          "invocaciones": 12,
+          "fragmentos": 12,
+          "caracteres_contexto": 52190,
+          "milisegundos": 619.395
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 86.457,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 62.224,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 12640
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 60.516,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 12,
+            "extractos": 3,
+            "caracteres_contexto": 16000
+          }
+        },
+        "02_diseno": {
+          "codigo": 2,
+          "milisegundos": 89.646,
+          "error": "Se requiere una lista de criterios.",
+          "casos_publicados": 0,
+          "casos_con_vinculo": 0
+        }
+      }
+    ],
+    "despues": [
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 405.515
+        },
+        "00_fuentes": {
+          "invocaciones": 1,
+          "fragmentos": 12,
+          "caracteres_contexto": 10967,
+          "milisegundos": 52.064
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 84.22,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 62.728,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 11718
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 59.61,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 56,
+            "extractos": 7,
+            "caracteres_contexto": 15091
+          }
+        },
+        "02_diseno": {
+          "codigo": 3,
+          "milisegundos": 97.684,
+          "casos_publicados": 1,
+          "casos_con_vinculo": 1
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 410.265
+        },
+        "00_fuentes": {
+          "invocaciones": 1,
+          "fragmentos": 12,
+          "caracteres_contexto": 10967,
+          "milisegundos": 54.73
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 83.085,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 62.429,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 11718
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 60.614,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 56,
+            "extractos": 7,
+            "caracteres_contexto": 15091
+          }
+        },
+        "02_diseno": {
+          "codigo": 3,
+          "milisegundos": 97.349,
+          "casos_publicados": 1,
+          "casos_con_vinculo": 1
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 414.463
+        },
+        "00_fuentes": {
+          "invocaciones": 1,
+          "fragmentos": 12,
+          "caracteres_contexto": 10967,
+          "milisegundos": 58.397
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 89.78,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 65.909,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 11718
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 62.408,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 56,
+            "extractos": 7,
+            "caracteres_contexto": 15091
+          }
+        },
+        "02_diseno": {
+          "codigo": 3,
+          "milisegundos": 140.491,
+          "casos_publicados": 1,
+          "casos_con_vinculo": 1
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 417.566
+        },
+        "00_fuentes": {
+          "invocaciones": 1,
+          "fragmentos": 12,
+          "caracteres_contexto": 10967,
+          "milisegundos": 54.533
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 84.666,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 63.193,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 11718
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 60.138,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 56,
+            "extractos": 7,
+            "caracteres_contexto": 15091
+          }
+        },
+        "02_diseno": {
+          "codigo": 3,
+          "milisegundos": 97.956,
+          "casos_publicados": 1,
+          "casos_con_vinculo": 1
+        }
+      },
+      {
+        "00_mapa": {
+          "codigo": 0,
+          "milisegundos": 418.548
+        },
+        "00_fuentes": {
+          "invocaciones": 1,
+          "fragmentos": 12,
+          "caracteres_contexto": 10967,
+          "milisegundos": 53.805
+        },
+        "00_publicacion": {
+          "codigo": 3,
+          "milisegundos": 84.534,
+          "historias": 3,
+          "criterios": 8
+        },
+        "01_consumo": {
+          "encargo": {
+            "codigo": 3,
+            "milisegundos": 63.593,
+            "criterios_solicitados": 8,
+            "criterios_recuperados": 8,
+            "extractos": 8,
+            "caracteres_contexto": 11718
+          },
+          "encargo_compartido": {
+            "codigo": 3,
+            "milisegundos": 61.88,
+            "criterios_solicitados": 64,
+            "criterios_recuperados": 56,
+            "extractos": 7,
+            "caracteres_contexto": 15091
+          }
+        },
+        "02_diseno": {
+          "codigo": 3,
+          "milisegundos": 98.407,
+          "casos_publicados": 1,
+          "casos_con_vinculo": 1
+        }
+      }
+    ]
+  },
+  "medianas": {
+    "antes": {
+      "00_mapa": {
+        "milisegundos": 416.039
+      },
+      "00_fuentes": {
+        "invocaciones": 12,
+        "fragmentos": 12,
+        "caracteres_contexto": 52190,
+        "milisegundos": 611.217
+      },
+      "00_publicacion": {
+        "milisegundos": 86.457,
+        "historias": 3,
+        "criterios": 8
+      },
+      "01_consumo": {
+        "encargo": {
+          "milisegundos": 62.238,
+          "criterios_solicitados": 8,
+          "criterios_recuperados": 8,
+          "extractos": 8,
+          "caracteres_contexto": 12640
+        },
+        "encargo_compartido": {
+          "milisegundos": 60.738,
+          "criterios_solicitados": 64,
+          "criterios_recuperados": 12,
+          "extractos": 3,
+          "caracteres_contexto": 16000
+        }
+      },
+      "02_diseno": {
+        "milisegundos": 89.646,
+        "casos_publicados": 0,
+        "casos_con_vinculo": 0
+      }
+    },
+    "despues": {
+      "00_mapa": {
+        "milisegundos": 414.463
+      },
+      "00_fuentes": {
+        "invocaciones": 1,
+        "fragmentos": 12,
+        "caracteres_contexto": 10967,
+        "milisegundos": 54.533
+      },
+      "00_publicacion": {
+        "milisegundos": 84.534,
+        "historias": 3,
+        "criterios": 8
+      },
+      "01_consumo": {
+        "encargo": {
+          "milisegundos": 63.193,
+          "criterios_solicitados": 8,
+          "criterios_recuperados": 8,
+          "extractos": 8,
+          "caracteres_contexto": 11718
+        },
+        "encargo_compartido": {
+          "milisegundos": 60.614,
+          "criterios_solicitados": 64,
+          "criterios_recuperados": 56,
+          "extractos": 7,
+          "caracteres_contexto": 15091
+        }
+      },
+      "02_diseno": {
+        "milisegundos": 97.956,
+        "casos_publicados": 1,
+        "casos_con_vinculo": 1
+      }
+    }
+  }
+}

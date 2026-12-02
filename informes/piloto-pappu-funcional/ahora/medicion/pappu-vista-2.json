@@ -1,0 +1,99 @@
+{
+  "id": "exportar-presentacion",
+  "titulo": "Exportar una presentación",
+  "actor": "persona que prepara una presentación",
+  "objetivo": "descargar el HTML de la presentación para poder abrirlo sin conexión",
+  "valor": "presentar el contenido sin depender del editor ni de la red",
+  "ruta": "funcional/exportar-presentacion.md",
+  "criterios": {
+    "descarga-html-explicita": {
+      "id": "descarga-html-explicita",
+      "estado": "aprobado",
+      "dado": "La persona tiene una presentación visible en el editor.",
+      "cuando": "Invoca explícitamente la exportación HTML.",
+      "entonces": "El navegador descarga un HTML portable que contiene el estado de la presentación al solicitar la exportación.",
+      "referencias": [
+        {
+          "fragmento": "b952cde89a478cfcf1de839fbfd59dce16ac9b8909439c8cbbc75fa662da8ba1",
+          "fuente": "html-decision-export",
+          "version": "d6e4b02ee823 · QA.md",
+          "localizador": "el exportador empaquetará exactamente ese mismo estado cuando el usuario lo solicite"
+        },
+        {
+          "fragmento": "c6aa274a73f2ca0176ab710b265c782ef7a4a02e65e964e0f85e21810359441b",
+          "fuente": "html-decision-formatos",
+          "version": "d6e4b02ee823 · QA.md",
+          "localizador": "HTML portable como salida principal"
+        }
+      ],
+      "revisado_por": "Usuario decisor de producto, confirmación histórica registrada en QA.md",
+      "sha256": "01c4c81187bf6e1c66d1d7e396c3b8b8f6eb938a1740d528b0c2e216bea71b89",
+      "rango": [
+        18,
+        26
+      ],
+      "linea_esperado": 23
+    },
+    "html-offline": {
+      "id": "html-offline",
+      "estado": "propuesto",
+      "dado": "La persona dispone de la descarga HTML y de una diapositiva de referencia.",
+      "cuando": "Abre la descarga sin conexión y compara la misma diapositiva.",
+      "entonces": "El contenido y la geometría coinciden con la referencia, la navegación está disponible y los controles del editor no aparecen.",
+      "referencias": [
+        {
+          "fragmento": "f4e8a8807cb8772ce5d7458b10c704066ccc8912503827c8a8931a261c92ef56",
+          "fuente": "html-contrato",
+          "version": "d6e4b02ee823 · docs/PappU/poc-spec.md",
+          "localizador": "conserva geometría, recursos y navegación"
+        },
+        {
+          "fragmento": "9b6a1614d8f3653e41dd5aa2f116a1755e47a78175e37a31f3208c33f53d24e3",
+          "fuente": "html-evaluacion",
+          "version": "d6e4b02ee823 · docs/PappU/evaluation.md",
+          "localizador": "controles editor ausentes"
+        }
+      ],
+      "pregunta": "¿Con qué tolerancia visual y qué ejemplos de recursos se certifica esta fidelidad?",
+      "sha256": "50393ab473b79a94625ddcae69d29dbc9bff474822fbf6feb31e1bbad2f35efd",
+      "observacion": {
+        "detalle": "El reporte histórico registra cobertura unitaria y E2E del HTML explícito y autónomo; la prueba no se repitió en este piloto.",
+        "referencias": [
+          {
+            "fragmento": "8bb7bcb0bc685430a0a8f35d53dc5f476ce1faa65e231fb96b9e1cd32a1510a0",
+            "fuente": "html-qa",
+            "version": "d6e4b02ee823 · docs/PappU/qa-report.md",
+            "localizador": "Export explícito y offline"
+          }
+        ]
+      },
+      "rango": [
+        28,
+        38
+      ],
+      "linea_esperado": 33
+    },
+    "pdf-habilitacion": {
+      "id": "pdf-habilitacion",
+      "estado": "pendiente",
+      "dado": "Una persona quiere exportar la misma presentación en PDF.",
+      "cuando": "Consulta si su entorno admite la exportación PDF.",
+      "entonces": "Pendiente de confirmación.",
+      "referencias": [
+        {
+          "fragmento": "b43805ad579aff130289e67cd024c818710611a2a8607b8252d20af8b6a3b628",
+          "fuente": "pdf-hoja-ruta",
+          "version": "d6e4b02ee823 · docs/PappU/production-roadmap.md",
+          "localizador": "apagado por defecto"
+        }
+      ],
+      "pregunta": "¿Se habilita PDF y por qué canal en este entorno? La hoja de ruta registra un corte aislado apagado por defecto, sin compromiso general de UI.",
+      "sha256": "9c89371308db417dcfe824c210be725088a211408bb11a6b02a37d076c771a28",
+      "rango": [
+        40,
+        47
+      ],
+      "linea_esperado": 45
+    }
+  }
+}
